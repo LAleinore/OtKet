@@ -1,0 +1,244 @@
+{
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-04T17:34:19.401490Z",
+  "sklearn_version": "1.9.1",
+  "random_seed": 42,
+  "window_seconds": 60.0,
+  "feature_names": [
+    "temp_current",
+    "smoke_current",
+    "temp_delta",
+    "smoke_delta",
+    "temp_rate",
+    "smoke_rate",
+    "temp_mean",
+    "smoke_mean",
+    "temp_max",
+    "temp_std",
+    "smoke_max",
+    "temp_availability",
+    "smoke_availability",
+    "invalid_ratio",
+    "heat_smoke_index"
+  ],
+  "classes": [
+    "NORMAL",
+    "WARNING",
+    "CRITICAL",
+    "SENSOR_FAULT"
+  ],
+  "dataset": {
+    "synthetic": true,
+    "note": "Synthetic, scenario-generated data. Not a substitute for real fire certification data.",
+    "total_samples": 10000,
+    "train_samples": 7500,
+    "test_samples": 2500,
+    "class_counts": {
+      "NORMAL": 2500,
+      "WARNING": 2500,
+      "CRITICAL": 2500,
+      "SENSOR_FAULT": 2500
+    }
+  },
+  "classifier": {
+    "algorithm": "RandomForestClassifier",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 14,
+      "min_samples_leaf": 2,
+      "class_weight": "balanced"
+    },
+    "accuracy": 0.9928,
+    "precision_macro": 0.9928821178821179,
+    "recall_macro": 0.9927999999999999,
+    "f1_macro": 0.9928049692042444,
+    "cv_accuracy_mean": 0.9896,
+    "cv_accuracy_std": 0.0023701851779508298,
+    "per_class": {
+      "NORMAL": {
+        "precision": 0.978021978021978,
+        "recall": 0.9968,
+        "f1": 0.9873217115689382,
+        "support": 625
+      },
+      "WARNING": {
+        "precision": 0.9935064935064936,
+        "recall": 0.9792,
+        "f1": 0.9863013698630136,
+        "support": 625
+      },
+      "CRITICAL": {
+        "precision": 1.0,
+        "recall": 0.9968,
+        "f1": 0.9983974358974359,
+        "support": 625
+      },
+      "SENSOR_FAULT": {
+        "precision": 1.0,
+        "recall": 0.9984,
+        "f1": 0.9991993594875901,
+        "support": 625
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "NORMAL",
+        "WARNING",
+        "CRITICAL",
+        "SENSOR_FAULT"
+      ],
+      "matrix": [
+        [
+          623,
+          2,
+          0,
+          0
+        ],
+        [
+          13,
+          612,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          623,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          624
+        ]
+      ]
+    },
+    "feature_importances": [
+      {
+        "feature": "heat_smoke_index",
+        "importance": 0.12679540523846455
+      },
+      {
+        "feature": "smoke_availability",
+        "importance": 0.12541973576959084
+      },
+      {
+        "feature": "temp_availability",
+        "importance": 0.10596160369729415
+      },
+      {
+        "feature": "temp_std",
+        "importance": 0.092970436144259
+      },
+      {
+        "feature": "smoke_current",
+        "importance": 0.08689433404647942
+      },
+      {
+        "feature": "temp_rate",
+        "importance": 0.07121459269213994
+      },
+      {
+        "feature": "smoke_max",
+        "importance": 0.06512564617793903
+      },
+      {
+        "feature": "temp_max",
+        "importance": 0.061986108049272876
+      },
+      {
+        "feature": "temp_current",
+        "importance": 0.0608315269561075
+      },
+      {
+        "feature": "temp_delta",
+        "importance": 0.04734491633506497
+      },
+      {
+        "feature": "smoke_mean",
+        "importance": 0.043766478501221
+      },
+      {
+        "feature": "smoke_rate",
+        "importance": 0.03942880554393229
+      },
+      {
+        "feature": "temp_mean",
+        "importance": 0.03187566536465915
+      },
+      {
+        "feature": "smoke_delta",
+        "importance": 0.03035683854078233
+      },
+      {
+        "feature": "invalid_ratio",
+        "importance": 0.010027906942793008
+      }
+    ]
+  },
+  "anomaly_detector": {
+    "algorithm": "IsolationForest",
+    "preprocessing": "StandardScaler (fit on NORMAL training windows)",
+    "params": {
+      "n_estimators": 300,
+      "contamination": 0.03
+    },
+    "trained_on": 1875,
+    "calibration": {
+      "raw_p50_normal": 0.4320529977954875,
+      "raw_p95_critical": 0.7341065344862038,
+      "raw_threshold": 0.5593064115566946
+    },
+    "metrics": {
+      "evaluated_as": "binary: NORMAL vs any non-normal class, on the held-out test split",
+      "precision": 0.9945904173106646,
+      "recall": 0.6864,
+      "f1": 0.8122436099715997,
+      "roc_auc": 0.9709107199999999,
+      "flag_rate_by_class": {
+        "NORMAL": 0.0112,
+        "WARNING": 0.6784,
+        "CRITICAL": 0.9984,
+        "SENSOR_FAULT": 0.3824
+      },
+      "false_positive_rate_normal": 0.0112
+    }
+  },
+  "normal_reference": {
+    "mean": {
+      "temp_current": 24.037492989181352,
+      "smoke_current": 0.05028341838220257,
+      "temp_delta": 0.0008541645121840627,
+      "smoke_delta": -7.224236303129469e-05,
+      "temp_rate": 0.01740060502136759,
+      "smoke_rate": -8.660239837257064e-05,
+      "temp_mean": 24.040643882255043,
+      "smoke_mean": 0.05025378574569624,
+      "temp_max": 24.53343512336814,
+      "temp_std": 0.26449955811018755,
+      "smoke_max": 0.060457558933874944,
+      "temp_availability": 0.9899683281311392,
+      "smoke_availability": 1.0,
+      "invalid_ratio": 0.0,
+      "heat_smoke_index": 0.06291537739322486
+    },
+    "std": {
+      "temp_current": 3.4536310058908923,
+      "smoke_current": 0.02481704004400815,
+      "temp_delta": 0.4962527532314477,
+      "smoke_delta": 0.00859839943938086,
+      "temp_rate": 0.947561213381077,
+      "smoke_rate": 0.017522809852128333,
+      "temp_mean": 3.432186296496094,
+      "smoke_mean": 0.024420182583604417,
+      "temp_max": 3.4364648771132504,
+      "temp_std": 0.11091485134302208,
+      "smoke_max": 0.026714518715039604,
+      "temp_availability": 0.03050481847684153,
+      "smoke_availability": 1e-06,
+      "invalid_ratio": 1e-06,
+      "heat_smoke_index": 0.031015617366870595
+    }
+  }
+}

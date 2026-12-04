@@ -1,0 +1,33 @@
+# FireGuard 360 with PostgreSQL.
+#   cp .env.example .env   (then set SECRET_KEY and POSTGRES_PASSWORD)
+#   docker compose up --build
+# App: http://localhost:8000
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: fireguard360
+      POSTGRES_USER: fireguard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fireguard -d fireguard360"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://fireguard:${POSTGRES_PASSWORD}@db:5432/fireguard360
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:

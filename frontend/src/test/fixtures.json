@@ -1,0 +1,3671 @@
+{
+ "/api/state": {
+  "type": "tick",
+  "ts": "2026-12-04T17:34:55.515742Z",
+  "tick_no": 125,
+  "rooms": [
+   {
+    "id": 1,
+    "code": "F1-R01",
+    "name": "Main Office",
+    "room_type": "office",
+    "floor_number": 1,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 21.88,
+    "smoke": 0.0237,
+    "risk_score": 0.1,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9949,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9949,
+     "SENSOR_FAULT": 0.0038,
+     "WARNING": 0.0013
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 1,
+      "code": "TMP-F1-R01",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 21.88,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 2,
+      "code": "SMK-F1-R01",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0237,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "code": "F1-R02",
+    "name": "Meeting Room",
+    "room_type": "meeting",
+    "floor_number": 1,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 21.86,
+    "smoke": 0.0254,
+    "risk_score": 0.0,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9942,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9942,
+     "SENSOR_FAULT": 0.0045,
+     "WARNING": 0.0013
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 3,
+      "code": "TMP-F1-R02",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 21.86,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 4,
+      "code": "SMK-F1-R02",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0254,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "code": "F1-R03",
+    "name": "Server Room",
+    "room_type": "server",
+    "floor_number": 1,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 23.92,
+    "smoke": 0.0179,
+    "risk_score": 0.1,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9963,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9963,
+     "SENSOR_FAULT": 0.0018,
+     "WARNING": 0.0019
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 5,
+      "code": "TMP-F1-R03",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 23.92,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 6,
+      "code": "SMK-F1-R03",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0179,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "code": "F1-R04",
+    "name": "Reception",
+    "room_type": "reception",
+    "floor_number": 1,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 21.6,
+    "smoke": 0.0323,
+    "risk_score": 0.1,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9859,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9859,
+     "SENSOR_FAULT": 0.0107,
+     "WARNING": 0.0034
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 7,
+      "code": "TMP-F1-R04",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 21.6,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 8,
+      "code": "SMK-F1-R04",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0323,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "code": "F1-R05",
+    "name": "Electrical Room",
+    "room_type": "electrical",
+    "floor_number": 1,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 26.46,
+    "smoke": 0.0311,
+    "risk_score": 0.1,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9947,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9947,
+     "SENSOR_FAULT": 0.0033,
+     "WARNING": 0.002
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 9,
+      "code": "TMP-F1-R05",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 26.46,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 10,
+      "code": "SMK-F1-R05",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0311,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "code": "F2-R01",
+    "name": "Office A",
+    "room_type": "office",
+    "floor_number": 2,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 22.1,
+    "smoke": 0.0262,
+    "risk_score": 0.1,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9949,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9949,
+     "SENSOR_FAULT": 0.0036,
+     "WARNING": 0.0015
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 11,
+      "code": "TMP-F2-R01",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 22.1,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 12,
+      "code": "SMK-F2-R01",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0262,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "code": "F2-R02",
+    "name": "Office B",
+    "room_type": "office",
+    "floor_number": 2,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 22.11,
+    "smoke": 0.0264,
+    "risk_score": 0.2,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9917,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9917,
+     "SENSOR_FAULT": 0.0029,
+     "WARNING": 0.0054
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 13,
+      "code": "TMP-F2-R02",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 22.11,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 14,
+      "code": "SMK-F2-R02",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0264,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "code": "F2-R03",
+    "name": "Conference Room",
+    "room_type": "meeting",
+    "floor_number": 2,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 21.97,
+    "smoke": 0.0293,
+    "risk_score": 0.1,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9939,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9939,
+     "SENSOR_FAULT": 0.0046,
+     "WARNING": 0.0015
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 15,
+      "code": "TMP-F2-R03",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 21.97,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 16,
+      "code": "SMK-F2-R03",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0293,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "code": "F2-R04",
+    "name": "Archive",
+    "room_type": "archive",
+    "floor_number": 2,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 19.86,
+    "smoke": 0.0367,
+    "risk_score": 0.1,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9959,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9959,
+     "SENSOR_FAULT": 0.002,
+     "WARNING": 0.0021
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 17,
+      "code": "TMP-F2-R04",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 19.86,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 18,
+      "code": "SMK-F2-R04",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0367,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 10,
+    "code": "F2-R05",
+    "name": "Technical Room",
+    "room_type": "technical",
+    "floor_number": 2,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 24.69,
+    "smoke": 0.0282,
+    "risk_score": 0.1,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9948,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9948,
+     "SENSOR_FAULT": 0.0028,
+     "WARNING": 0.0024
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 19,
+      "code": "TMP-F2-R05",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 24.69,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 20,
+      "code": "SMK-F2-R05",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0282,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 11,
+    "code": "F3-R01",
+    "name": "Executive Office",
+    "room_type": "office",
+    "floor_number": 3,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 22.26,
+    "smoke": 0.0326,
+    "risk_score": 0.1,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9951,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9951,
+     "SENSOR_FAULT": 0.0032,
+     "WARNING": 0.0017
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 21,
+      "code": "TMP-F3-R01",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 22.26,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 22,
+      "code": "SMK-F3-R01",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0326,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 12,
+    "code": "F3-R02",
+    "name": "Open Workspace",
+    "room_type": "workspace",
+    "floor_number": 3,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 22.52,
+    "smoke": 0.0298,
+    "risk_score": 0.1,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9961,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9961,
+     "SENSOR_FAULT": 0.0024,
+     "WARNING": 0.0015
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 23,
+      "code": "TMP-F3-R02",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 22.52,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 24,
+      "code": "SMK-F3-R02",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0298,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 13,
+    "code": "F3-R03",
+    "name": "Kitchen",
+    "room_type": "kitchen",
+    "floor_number": 3,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 25.29,
+    "smoke": 0.0576,
+    "risk_score": 0.1,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.996,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.996,
+     "SENSOR_FAULT": 0.0023,
+     "WARNING": 0.0017
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 25,
+      "code": "TMP-F3-R03",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 25.29,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 26,
+      "code": "SMK-F3-R03",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0576,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 14,
+    "code": "F3-R04",
+    "name": "Storage Room",
+    "room_type": "storage",
+    "floor_number": 3,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 20.58,
+    "smoke": 0.0368,
+    "risk_score": 0.0,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9947,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9947,
+     "SENSOR_FAULT": 0.0044,
+     "WARNING": 0.0009
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 27,
+      "code": "TMP-F3-R04",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 20.58,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 28,
+      "code": "SMK-F3-R04",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0368,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   },
+   {
+    "id": 15,
+    "code": "F3-R05",
+    "name": "Mechanical Room",
+    "room_type": "mechanical",
+    "floor_number": 3,
+    "status": "NORMAL",
+    "scenario": "normal",
+    "scenario_label": "Normal operation",
+    "temperature": 27.24,
+    "smoke": 0.0463,
+    "risk_score": 0.2,
+    "ai_prediction": "NORMAL",
+    "confidence": 0.9923,
+    "anomaly_score": 0.0,
+    "is_anomaly": false,
+    "rule_status": "NORMAL",
+    "probabilities": {
+     "CRITICAL": 0.0,
+     "NORMAL": 0.9923,
+     "SENSOR_FAULT": 0.0024,
+     "WARNING": 0.0053
+    },
+    "last_update": "2026-12-04T17:34:54.630455Z",
+    "sensors": [
+     {
+      "id": 29,
+      "code": "TMP-F3-R05",
+      "sensor_type": "temperature",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 27.24,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     },
+     {
+      "id": 30,
+      "code": "SMK-F3-R05",
+      "sensor_type": "smoke",
+      "status": "online",
+      "enabled": true,
+      "fault": null,
+      "last_value": 0.0463,
+      "last_seen": "2026-12-04T17:34:54.630455Z"
+     }
+    ]
+   }
+  ],
+  "summary": {
+   "building_name": "FireGuard Business Center",
+   "total_rooms": 15,
+   "total_sensors": 30,
+   "active_sensors": 30,
+   "normal_sensors": 30,
+   "warning_sensors": 0,
+   "critical_sensor_count": 0,
+   "rooms_by_status": {
+    "NORMAL": 15,
+    "WARNING": 0,
+    "CRITICAL": 0,
+    "SENSOR_FAULT": 0
+   },
+   "system_status": "NORMAL",
+   "max_risk": 0.2,
+   "critical_alerts": 1,
+   "open_incidents": 3
+  },
+  "simulation": {
+   "loop_running": true,
+   "tick_seconds": 2.0,
+   "tick_no": 125,
+   "last_tick_ms": 79.0,
+   "active_scenarios": [],
+   "demo": {
+    "active": false,
+    "room_id": null,
+    "elapsed_seconds": 0,
+    "incident_id": null,
+    "steps": [
+     {
+      "key": "healthy",
+      "label": "Healthy building - all rooms normal",
+      "done_at": null
+     },
+     {
+      "key": "normal_readings",
+      "label": "Normal sensor readings streaming",
+      "done_at": null
+     },
+     {
+      "key": "gradual_anomaly",
+      "label": "Gradual temperature anomaly begins",
+      "done_at": null
+     },
+     {
+      "key": "ai_classification",
+      "label": "AI classification raises early WARNING",
+      "done_at": null
+     },
+     {
+      "key": "ai_anomaly",
+      "label": "Isolation Forest detects anomalous pattern",
+      "done_at": null
+     },
+     {
+      "key": "rule_critical",
+      "label": "Independent safety rule triggers CRITICAL",
+      "done_at": null
+     },
+     {
+      "key": "room_red",
+      "label": "Room highlighted red on the building model",
+      "done_at": null
+     },
+     {
+      "key": "notification",
+      "label": "Emergency notification generated",
+      "done_at": null
+     },
+     {
+      "key": "explanation",
+      "label": "AI explanation of the threat produced",
+      "done_at": null
+     },
+     {
+      "key": "incident_saved",
+      "label": "Incident saved to the database",
+      "done_at": null
+     }
+    ],
+    "completed": false
+   },
+   "scenarios": [
+    {
+     "key": "normal",
+     "label": "Normal operation"
+    },
+    {
+     "key": "gradual_overheat",
+     "label": "Gradual overheating"
+    },
+    {
+     "key": "rapid_overheat",
+     "label": "Rapid temperature increase"
+    },
+    {
+     "key": "smoke_gradual",
+     "label": "Gradual smoke increase"
+    },
+    {
+     "key": "smoke_sudden",
+     "label": "Sudden smoke increase"
+    },
+    {
+     "key": "combined_fire",
+     "label": "Combined fire scenario (heat + smoke)"
+    },
+    {
+     "key": "sensor_malfunction",
+     "label": "Sensor malfunction"
+    },
+    {
+     "key": "sensor_disconnect",
+     "label": "Sensor disconnection"
+    }
+   ]
+  }
+ },
+ "/api/activity": [
+  {
+   "id": 31,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": 6,
+   "event_type": "emergency_alert",
+   "severity": "CRITICAL",
+   "message": "CRITICAL: possible fire condition in Server Room (INC-00006).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:27:38.418332Z"
+  },
+  {
+   "id": 30,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "CRITICAL",
+   "message": "AI risk classification updated for Server Room: WARNING -> CRITICAL (91% confidence, risk 93).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:27:38.413480Z"
+  },
+  {
+   "id": 29,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": null,
+   "event_type": "smoke_increase",
+   "severity": "WARNING",
+   "message": "Smoke level increased in Server Room: index 0.10 (+0.08 over the window).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:27:36.372297Z"
+  },
+  {
+   "id": 28,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": 5,
+   "event_type": "anomaly_detected",
+   "severity": "INFO",
+   "message": "AI anomaly detected in Server Room (INC-00005).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:27:22.312104Z"
+  },
+  {
+   "id": 27,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": null,
+   "event_type": "temperature_anomaly",
+   "severity": "WARNING",
+   "message": "Temperature anomaly in Server Room: +3.1 \u00b0C over the window (+6.8 \u00b0C/min), now 27.0 \u00b0C.",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:26:58.234529Z"
+  },
+  {
+   "id": 26,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": 4,
+   "event_type": "warning_alert",
+   "severity": "WARNING",
+   "message": "Warning: abnormal conditions in Server Room (INC-00004).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:26:44.193954Z"
+  },
+  {
+   "id": 25,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "WARNING",
+   "message": "AI risk classification updated for Server Room: NORMAL -> WARNING (99% confidence, risk 44).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:26:44.188191Z"
+  },
+  {
+   "id": 24,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": null,
+   "event_type": "fire_simulation",
+   "severity": "INFO",
+   "message": "[DEMO MODE] Guided fire scenario started in Server Room (floor 1) by admin.",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:26:24.273943Z"
+  },
+  {
+   "id": 23,
+   "room_id": null,
+   "room_name": null,
+   "incident_id": null,
+   "event_type": "simulation_reset",
+   "severity": "INFO",
+   "message": "[SIMULATION] Reset by admin: all rooms restored to normal, 3 open incident(s) closed. History preserved.",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:26:24.265207Z"
+  },
+  {
+   "id": 22,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": 3,
+   "event_type": "emergency_alert",
+   "severity": "CRITICAL",
+   "message": "CRITICAL: possible fire condition in Server Room (INC-00003).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:12:10.246768Z"
+  },
+  {
+   "id": 21,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "CRITICAL",
+   "message": "AI risk classification updated for Server Room: WARNING -> CRITICAL (85% confidence, risk 90).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:12:08.246299Z"
+  },
+  {
+   "id": 20,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": null,
+   "event_type": "smoke_increase",
+   "severity": "WARNING",
+   "message": "Smoke level increased in Server Room: index 0.09 (+0.07 over the window).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:12:06.237243Z"
+  },
+  {
+   "id": 19,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": 2,
+   "event_type": "anomaly_detected",
+   "severity": "INFO",
+   "message": "AI anomaly detected in Server Room (INC-00002).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:11:54.175588Z"
+  },
+  {
+   "id": 18,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": null,
+   "event_type": "temperature_anomaly",
+   "severity": "WARNING",
+   "message": "Temperature anomaly in Server Room: +3.2 \u00b0C over the window (+5.1 \u00b0C/min), now 27.3 \u00b0C.",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:11:34.115210Z"
+  },
+  {
+   "id": 17,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": 1,
+   "event_type": "warning_alert",
+   "severity": "WARNING",
+   "message": "Warning: abnormal conditions in Server Room (INC-00001).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:11:22.082790Z"
+  },
+  {
+   "id": 16,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "WARNING",
+   "message": "AI risk classification updated for Server Room: NORMAL -> WARNING (91% confidence, risk 40).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:11:20.074645Z"
+  },
+  {
+   "id": 15,
+   "room_id": 3,
+   "room_name": "Server Room",
+   "incident_id": null,
+   "event_type": "fire_simulation",
+   "severity": "INFO",
+   "message": "[DEMO MODE] Guided fire scenario started in Server Room (floor 1) by admin.",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:10:52.367435Z"
+  },
+  {
+   "id": 14,
+   "room_id": null,
+   "room_name": null,
+   "incident_id": null,
+   "event_type": "simulation_reset",
+   "severity": "INFO",
+   "message": "[SIMULATION] Reset by admin: all rooms restored to normal, 0 open incident(s) closed. History preserved.",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:10:52.364622Z"
+  },
+  {
+   "id": 13,
+   "room_id": 7,
+   "room_name": "Office B",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "INFO",
+   "message": "AI risk classification updated for Office B: WARNING -> NORMAL (76% confidence, risk 9).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:09:43.853008Z"
+  },
+  {
+   "id": 12,
+   "room_id": 2,
+   "room_name": "Meeting Room",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "INFO",
+   "message": "AI risk classification updated for Meeting Room: WARNING -> NORMAL (97% confidence, risk 1).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:09:31.820365Z"
+  },
+  {
+   "id": 11,
+   "room_id": 12,
+   "room_name": "Open Workspace",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "INFO",
+   "message": "AI risk classification updated for Open Workspace: WARNING -> NORMAL (88% confidence, risk 4).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:09:29.804029Z"
+  },
+  {
+   "id": 10,
+   "room_id": 2,
+   "room_name": "Meeting Room",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "WARNING",
+   "message": "AI risk classification updated for Meeting Room: NORMAL -> WARNING (45% confidence, risk 23).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:09:27.798230Z"
+  },
+  {
+   "id": 9,
+   "room_id": 1,
+   "room_name": "Main Office",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "INFO",
+   "message": "AI risk classification updated for Main Office: WARNING -> NORMAL (98% confidence, risk 0).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:09:27.798119Z"
+  },
+  {
+   "id": 8,
+   "room_id": 9,
+   "room_name": "Archive",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "INFO",
+   "message": "AI risk classification updated for Archive: WARNING -> NORMAL (99% confidence, risk 0).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:09:25.787561Z"
+  },
+  {
+   "id": 7,
+   "room_id": 6,
+   "room_name": "Office A",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "INFO",
+   "message": "AI risk classification updated for Office A: WARNING -> NORMAL (99% confidence, risk 0).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:09:21.770055Z"
+  },
+  {
+   "id": 6,
+   "room_id": 1,
+   "room_name": "Main Office",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "WARNING",
+   "message": "AI risk classification updated for Main Office: NORMAL -> WARNING (53% confidence, risk 21).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:09:21.769560Z"
+  },
+  {
+   "id": 5,
+   "room_id": 9,
+   "room_name": "Archive",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "WARNING",
+   "message": "AI risk classification updated for Archive: NORMAL -> WARNING (47% confidence, risk 21).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:09:19.760083Z"
+  },
+  {
+   "id": 4,
+   "room_id": 7,
+   "room_name": "Office B",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "WARNING",
+   "message": "AI risk classification updated for Office B: NORMAL -> WARNING (41% confidence, risk 22).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:09:19.759921Z"
+  },
+  {
+   "id": 3,
+   "room_id": 6,
+   "room_name": "Office A",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "WARNING",
+   "message": "AI risk classification updated for Office A: NORMAL -> WARNING (55% confidence, risk 22).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:09:17.756100Z"
+  },
+  {
+   "id": 2,
+   "room_id": 12,
+   "room_name": "Open Workspace",
+   "incident_id": null,
+   "event_type": "ai_classification",
+   "severity": "WARNING",
+   "message": "AI risk classification updated for Open Workspace: NORMAL -> WARNING (49% confidence, risk 22).",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:09:15.747899Z"
+  },
+  {
+   "id": 1,
+   "room_id": null,
+   "room_name": null,
+   "incident_id": null,
+   "event_type": "system",
+   "severity": "INFO",
+   "message": "FireGuard Business Center registered with 3 floors, 15 rooms and 30 sensors.",
+   "is_simulated": false,
+   "timestamp": "2026-12-04T17:09:10.364258Z"
+  }
+ ],
+ "/api/dashboard/summary": {
+  "building_name": "FireGuard Business Center",
+  "total_rooms": 15,
+  "total_sensors": 30,
+  "active_sensors": 30,
+  "normal_sensors": 30,
+  "warning_sensors": 0,
+  "critical_sensor_count": 0,
+  "rooms_by_status": {
+   "NORMAL": 15,
+   "WARNING": 0,
+   "CRITICAL": 0,
+   "SENSOR_FAULT": 0
+  },
+  "system_status": "NORMAL",
+  "max_risk": 0.2,
+  "total_buildings": 1,
+  "total_floors": 3,
+  "critical_alerts": 1,
+  "open_incidents": 3
+ },
+ "/api/buildings": [
+  {
+   "id": 1,
+   "name": "FireGuard Business Center",
+   "address": "Demo Avenue 1, Kyzylorda, Kazakhstan",
+   "floors_count": 3,
+   "created_at": "2026-12-04T17:09:10.347775Z"
+  }
+ ],
+ "/api/sensors": [
+  {
+   "id": 1,
+   "code": "TMP-F1-R01",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 21.88,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 1,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Main Office",
+   "room_code": "F1-R01",
+   "floor_number": 1,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 2,
+   "code": "SMK-F1-R01",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0237,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 1,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Main Office",
+   "room_code": "F1-R01",
+   "floor_number": 1,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 3,
+   "code": "TMP-F1-R02",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 21.86,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 2,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Meeting Room",
+   "room_code": "F1-R02",
+   "floor_number": 1,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 4,
+   "code": "SMK-F1-R02",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0254,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 2,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Meeting Room",
+   "room_code": "F1-R02",
+   "floor_number": 1,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 5,
+   "code": "TMP-F1-R03",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 23.92,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 3,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Server Room",
+   "room_code": "F1-R03",
+   "floor_number": 1,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 6,
+   "code": "SMK-F1-R03",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0179,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 3,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Server Room",
+   "room_code": "F1-R03",
+   "floor_number": 1,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 7,
+   "code": "TMP-F1-R04",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 21.6,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 4,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Reception",
+   "room_code": "F1-R04",
+   "floor_number": 1,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 8,
+   "code": "SMK-F1-R04",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0323,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 4,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Reception",
+   "room_code": "F1-R04",
+   "floor_number": 1,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 9,
+   "code": "TMP-F1-R05",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 26.46,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 5,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Electrical Room",
+   "room_code": "F1-R05",
+   "floor_number": 1,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 10,
+   "code": "SMK-F1-R05",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0311,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 5,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Electrical Room",
+   "room_code": "F1-R05",
+   "floor_number": 1,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 11,
+   "code": "TMP-F2-R01",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 22.1,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 6,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Office A",
+   "room_code": "F2-R01",
+   "floor_number": 2,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 12,
+   "code": "SMK-F2-R01",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0262,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 6,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Office A",
+   "room_code": "F2-R01",
+   "floor_number": 2,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 13,
+   "code": "TMP-F2-R02",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 22.11,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 7,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Office B",
+   "room_code": "F2-R02",
+   "floor_number": 2,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 14,
+   "code": "SMK-F2-R02",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0264,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 7,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Office B",
+   "room_code": "F2-R02",
+   "floor_number": 2,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 15,
+   "code": "TMP-F2-R03",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 21.97,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 8,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Conference Room",
+   "room_code": "F2-R03",
+   "floor_number": 2,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 16,
+   "code": "SMK-F2-R03",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0293,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 8,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Conference Room",
+   "room_code": "F2-R03",
+   "floor_number": 2,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 17,
+   "code": "TMP-F2-R04",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 19.86,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 9,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Archive",
+   "room_code": "F2-R04",
+   "floor_number": 2,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 18,
+   "code": "SMK-F2-R04",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0367,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 9,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Archive",
+   "room_code": "F2-R04",
+   "floor_number": 2,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 19,
+   "code": "TMP-F2-R05",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 24.69,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 10,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Technical Room",
+   "room_code": "F2-R05",
+   "floor_number": 2,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 20,
+   "code": "SMK-F2-R05",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0282,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 10,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Technical Room",
+   "room_code": "F2-R05",
+   "floor_number": 2,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 21,
+   "code": "TMP-F3-R01",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 22.26,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 11,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Executive Office",
+   "room_code": "F3-R01",
+   "floor_number": 3,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 22,
+   "code": "SMK-F3-R01",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0326,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 11,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Executive Office",
+   "room_code": "F3-R01",
+   "floor_number": 3,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 23,
+   "code": "TMP-F3-R02",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 22.52,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 12,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Open Workspace",
+   "room_code": "F3-R02",
+   "floor_number": 3,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 24,
+   "code": "SMK-F3-R02",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0298,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 12,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Open Workspace",
+   "room_code": "F3-R02",
+   "floor_number": 3,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 25,
+   "code": "TMP-F3-R03",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 25.29,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 13,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Kitchen",
+   "room_code": "F3-R03",
+   "floor_number": 3,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 26,
+   "code": "SMK-F3-R03",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0576,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 13,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Kitchen",
+   "room_code": "F3-R03",
+   "floor_number": 3,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 27,
+   "code": "TMP-F3-R04",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 20.58,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 14,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Storage Room",
+   "room_code": "F3-R04",
+   "floor_number": 3,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 28,
+   "code": "SMK-F3-R04",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0368,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 14,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Storage Room",
+   "room_code": "F3-R04",
+   "floor_number": 3,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 29,
+   "code": "TMP-F3-R05",
+   "sensor_type": "temperature",
+   "status": "online",
+   "enabled": true,
+   "last_value": 27.24,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 15,
+   "unit": "\u00b0C",
+   "fault": null,
+   "room_name": "Mechanical Room",
+   "room_code": "F3-R05",
+   "floor_number": 3,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  },
+  {
+   "id": 30,
+   "code": "SMK-F3-R05",
+   "sensor_type": "smoke",
+   "status": "online",
+   "enabled": true,
+   "last_value": 0.0463,
+   "last_seen": "2026-12-04T17:34:54.630455Z",
+   "room_id": 15,
+   "unit": "index (simulated)",
+   "fault": null,
+   "room_name": "Mechanical Room",
+   "room_code": "F3-R05",
+   "floor_number": 3,
+   "building_name": "FireGuard Business Center",
+   "room_status": "NORMAL"
+  }
+ ],
+ "/api/ai/status": {
+  "available": true,
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-04T17:09:55.104846Z",
+  "sklearn_version": "1.9.1",
+  "dataset": {
+   "synthetic": true,
+   "note": "Synthetic, scenario-generated data. Not a substitute for real fire certification data.",
+   "total_samples": 10000,
+   "train_samples": 7500,
+   "test_samples": 2500,
+   "class_counts": {
+    "NORMAL": 2500,
+    "WARNING": 2500,
+    "CRITICAL": 2500,
+    "SENSOR_FAULT": 2500
+   }
+  },
+  "window_seconds": 60.0,
+  "feature_names": [
+   "temp_current",
+   "smoke_current",
+   "temp_delta",
+   "smoke_delta",
+   "temp_rate",
+   "smoke_rate",
+   "temp_mean",
+   "smoke_mean",
+   "temp_max",
+   "temp_std",
+   "smoke_max",
+   "temp_availability",
+   "smoke_availability",
+   "invalid_ratio",
+   "heat_smoke_index"
+  ],
+  "feature_labels": {
+   "temp_current": "Current temperature",
+   "smoke_current": "Current smoke index",
+   "temp_delta": "Temperature change in window",
+   "smoke_delta": "Smoke change in window",
+   "temp_rate": "Temperature rate of rise",
+   "smoke_rate": "Smoke rate of rise",
+   "temp_mean": "Temperature moving average",
+   "smoke_mean": "Smoke moving average",
+   "temp_max": "Recent maximum temperature",
+   "temp_std": "Temperature variability",
+   "smoke_max": "Recent maximum smoke",
+   "temp_availability": "Temperature sensor availability",
+   "smoke_availability": "Smoke sensor availability",
+   "invalid_ratio": "Impossible-value ratio",
+   "heat_smoke_index": "Combined heat-smoke indicator"
+  },
+  "classes": [
+   "NORMAL",
+   "WARNING",
+   "CRITICAL",
+   "SENSOR_FAULT"
+  ],
+  "models": [
+   {
+    "name": "Isolation Forest",
+    "purpose": "Anomaly detection on sensor windows",
+    "params": {
+     "n_estimators": 300,
+     "contamination": 0.03
+    },
+    "trained_on": 1875
+   },
+   {
+    "name": "Random Forest Classifier",
+    "purpose": "Fire risk classification (4 classes)",
+    "params": {
+     "n_estimators": 200,
+     "max_depth": 14,
+     "min_samples_leaf": 2,
+     "class_weight": "balanced"
+    },
+    "trained_on": 7500
+   }
+  ],
+  "headline": {
+   "accuracy": 0.9924,
+   "f1_macro": 0.9924046489480396,
+   "anomaly_roc_auc": 0.9709056
+  }
+ },
+ "/api/ai/metrics": {
+  "classifier": {
+   "algorithm": "RandomForestClassifier",
+   "params": {
+    "n_estimators": 200,
+    "max_depth": 14,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced"
+   },
+   "accuracy": 0.9924,
+   "precision_macro": 0.9924814768564769,
+   "recall_macro": 0.9924,
+   "f1_macro": 0.9924046489480396,
+   "cv_accuracy_mean": 0.9897333333333334,
+   "cv_accuracy_std": 0.003086889840744044,
+   "per_class": {
+    "NORMAL": {
+     "precision": 0.978021978021978,
+     "recall": 0.9968,
+     "f1": 0.9873217115689382,
+     "support": 625
+    },
+    "WARNING": {
+     "precision": 0.9935064935064936,
+     "recall": 0.9792,
+     "f1": 0.9863013698630136,
+     "support": 625
+    },
+    "CRITICAL": {
+     "precision": 0.9983974358974359,
+     "recall": 0.9968,
+     "f1": 0.9975980784627703,
+     "support": 625
+    },
+    "SENSOR_FAULT": {
+     "precision": 1.0,
+     "recall": 0.9968,
+     "f1": 0.9983974358974359,
+     "support": 625
+    }
+   },
+   "confusion_matrix": {
+    "labels": [
+     "NORMAL",
+     "WARNING",
+     "CRITICAL",
+     "SENSOR_FAULT"
+    ],
+    "matrix": [
+     [
+      623,
+      2,
+      0,
+      0
+     ],
+     [
+      13,
+      612,
+      0,
+      0
+     ],
+     [
+      0,
+      2,
+      623,
+      0
+     ],
+     [
+      1,
+      0,
+      1,
+      623
+     ]
+    ]
+   },
+   "feature_importances": [
+    {
+     "feature": "smoke_availability",
+     "importance": 0.12541798745701926
+    },
+    {
+     "feature": "heat_smoke_index",
+     "importance": 0.12187749233969136
+    },
+    {
+     "feature": "temp_availability",
+     "importance": 0.10589950850521367
+    },
+    {
+     "feature": "temp_std",
+     "importance": 0.0961269218755586
+    },
+    {
+     "feature": "smoke_current",
+     "importance": 0.0853187575117304
+    },
+    {
+     "feature": "temp_rate",
+     "importance": 0.0689381468209797
+    },
+    {
+     "feature": "smoke_max",
+     "importance": 0.06736259444432151
+    },
+    {
+     "feature": "temp_max",
+     "importance": 0.05870040237671491
+    },
+    {
+     "feature": "temp_current",
+     "importance": 0.0582239293079284
+    },
+    {
+     "feature": "temp_delta",
+     "importance": 0.051157393653751264
+    },
+    {
+     "feature": "smoke_mean",
+     "importance": 0.048702968203241735
+    },
+    {
+     "feature": "smoke_rate",
+     "importance": 0.040764501599281695
+    },
+    {
+     "feature": "smoke_delta",
+     "importance": 0.03316641651056267
+    },
+    {
+     "feature": "temp_mean",
+     "importance": 0.028742141878500983
+    },
+    {
+     "feature": "invalid_ratio",
+     "importance": 0.009600837515503976
+    }
+   ]
+  },
+  "anomaly_detector": {
+   "algorithm": "IsolationForest",
+   "preprocessing": "StandardScaler (fit on NORMAL training windows)",
+   "params": {
+    "n_estimators": 300,
+    "contamination": 0.03
+   },
+   "trained_on": 1875,
+   "calibration": {
+    "raw_p50_normal": 0.4320529977954875,
+    "raw_p95_critical": 0.7341065344862038,
+    "raw_threshold": 0.5593064115566946
+   },
+   "metrics": {
+    "evaluated_as": "binary: NORMAL vs any non-normal class, on the held-out test split",
+    "precision": 0.9945904173106646,
+    "recall": 0.6864,
+    "f1": 0.8122436099715997,
+    "roc_auc": 0.9709056,
+    "flag_rate_by_class": {
+     "NORMAL": 0.0112,
+     "WARNING": 0.6784,
+     "CRITICAL": 0.9984,
+     "SENSOR_FAULT": 0.3824
+    },
+    "false_positive_rate_normal": 0.0112
+   }
+  },
+  "dataset": {
+   "synthetic": true,
+   "note": "Synthetic, scenario-generated data. Not a substitute for real fire certification data.",
+   "total_samples": 10000,
+   "train_samples": 7500,
+   "test_samples": 2500,
+   "class_counts": {
+    "NORMAL": 2500,
+    "WARNING": 2500,
+    "CRITICAL": 2500,
+    "SENSOR_FAULT": 2500
+   }
+  },
+  "trained_at": "2026-12-04T17:09:55.104846Z",
+  "model_version": "1.0.0"
+ },
+ "/api/simulation/status": {
+  "loop_running": true,
+  "tick_seconds": 2.0,
+  "tick_no": 125,
+  "last_tick_ms": 79.0,
+  "active_scenarios": [],
+  "demo": {
+   "active": false,
+   "room_id": null,
+   "elapsed_seconds": 0,
+   "incident_id": null,
+   "steps": [
+    {
+     "key": "healthy",
+     "label": "Healthy building - all rooms normal",
+     "done_at": null
+    },
+    {
+     "key": "normal_readings",
+     "label": "Normal sensor readings streaming",
+     "done_at": null
+    },
+    {
+     "key": "gradual_anomaly",
+     "label": "Gradual temperature anomaly begins",
+     "done_at": null
+    },
+    {
+     "key": "ai_classification",
+     "label": "AI classification raises early WARNING",
+     "done_at": null
+    },
+    {
+     "key": "ai_anomaly",
+     "label": "Isolation Forest detects anomalous pattern",
+     "done_at": null
+    },
+    {
+     "key": "rule_critical",
+     "label": "Independent safety rule triggers CRITICAL",
+     "done_at": null
+    },
+    {
+     "key": "room_red",
+     "label": "Room highlighted red on the building model",
+     "done_at": null
+    },
+    {
+     "key": "notification",
+     "label": "Emergency notification generated",
+     "done_at": null
+    },
+    {
+     "key": "explanation",
+     "label": "AI explanation of the threat produced",
+     "done_at": null
+    },
+    {
+     "key": "incident_saved",
+     "label": "Incident saved to the database",
+     "done_at": null
+    }
+   ],
+   "completed": false
+  },
+  "scenarios": [
+   {
+    "key": "normal",
+    "label": "Normal operation"
+   },
+   {
+    "key": "gradual_overheat",
+    "label": "Gradual overheating"
+   },
+   {
+    "key": "rapid_overheat",
+    "label": "Rapid temperature increase"
+   },
+   {
+    "key": "smoke_gradual",
+    "label": "Gradual smoke increase"
+   },
+   {
+    "key": "smoke_sudden",
+    "label": "Sudden smoke increase"
+   },
+   {
+    "key": "combined_fire",
+    "label": "Combined fire scenario (heat + smoke)"
+   },
+   {
+    "key": "sensor_malfunction",
+    "label": "Sensor malfunction"
+   },
+   {
+    "key": "sensor_disconnect",
+    "label": "Sensor disconnection"
+   }
+  ]
+ },
+ "/api/settings/thresholds": {
+  "values": {
+   "temp_warning": 45.0,
+   "temp_critical": 60.0,
+   "smoke_warning": 0.2,
+   "smoke_critical": 0.45,
+   "temp_rate_critical": 10.0,
+   "stale_after_seconds": 15.0
+  },
+  "defaults": {
+   "temp_warning": 45.0,
+   "temp_critical": 60.0,
+   "smoke_warning": 0.2,
+   "smoke_critical": 0.45,
+   "temp_rate_critical": 10.0,
+   "stale_after_seconds": 15.0
+  }
+ },
+ "/api/buildings/1": {
+  "id": 1,
+  "name": "FireGuard Business Center",
+  "address": "Demo Avenue 1, Kyzylorda, Kazakhstan",
+  "floors_count": 3,
+  "plan": {
+   "width": 20,
+   "depth": 8,
+   "corridor": {
+    "y": 3.4,
+    "h": 1.4
+   },
+   "stairs": {
+    "x": 0,
+    "y": 4.8,
+    "w": 3.5,
+    "h": 3.2
+   }
+  },
+  "floors": [
+   {
+    "id": 1,
+    "floor_number": 1,
+    "name": "Ground Floor",
+    "rooms": [
+     {
+      "id": 1,
+      "code": "F1-R01",
+      "name": "Main Office",
+      "room_type": "office",
+      "floor_id": 1,
+      "layout": {
+       "x": 0.0,
+       "y": 0.0,
+       "w": 8.0,
+       "h": 3.4
+      },
+      "status": "NORMAL",
+      "temperature": 21.88,
+      "smoke": 0.0237,
+      "risk_score": 0.1,
+      "sensors": [
+       {
+        "id": 1,
+        "code": "TMP-F1-R01",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 21.88,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 1,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 2,
+        "code": "SMK-F1-R01",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0237,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 1,
+        "unit": "index (simulated)"
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "code": "F1-R02",
+      "name": "Meeting Room",
+      "room_type": "meeting",
+      "floor_id": 1,
+      "layout": {
+       "x": 8.0,
+       "y": 0.0,
+       "w": 6.0,
+       "h": 3.4
+      },
+      "status": "NORMAL",
+      "temperature": 21.86,
+      "smoke": 0.0254,
+      "risk_score": 0.0,
+      "sensors": [
+       {
+        "id": 3,
+        "code": "TMP-F1-R02",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 21.86,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 2,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 4,
+        "code": "SMK-F1-R02",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0254,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 2,
+        "unit": "index (simulated)"
+       }
+      ]
+     },
+     {
+      "id": 3,
+      "code": "F1-R03",
+      "name": "Server Room",
+      "room_type": "server",
+      "floor_id": 1,
+      "layout": {
+       "x": 14.0,
+       "y": 0.0,
+       "w": 6.0,
+       "h": 3.4
+      },
+      "status": "NORMAL",
+      "temperature": 23.92,
+      "smoke": 0.0179,
+      "risk_score": 0.1,
+      "sensors": [
+       {
+        "id": 5,
+        "code": "TMP-F1-R03",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 23.92,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 3,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 6,
+        "code": "SMK-F1-R03",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0179,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 3,
+        "unit": "index (simulated)"
+       }
+      ]
+     },
+     {
+      "id": 4,
+      "code": "F1-R04",
+      "name": "Reception",
+      "room_type": "reception",
+      "floor_id": 1,
+      "layout": {
+       "x": 3.5,
+       "y": 4.8,
+       "w": 9.5,
+       "h": 3.2
+      },
+      "status": "NORMAL",
+      "temperature": 21.6,
+      "smoke": 0.0323,
+      "risk_score": 0.1,
+      "sensors": [
+       {
+        "id": 7,
+        "code": "TMP-F1-R04",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 21.6,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 4,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 8,
+        "code": "SMK-F1-R04",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0323,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 4,
+        "unit": "index (simulated)"
+       }
+      ]
+     },
+     {
+      "id": 5,
+      "code": "F1-R05",
+      "name": "Electrical Room",
+      "room_type": "electrical",
+      "floor_id": 1,
+      "layout": {
+       "x": 13.0,
+       "y": 4.8,
+       "w": 7.0,
+       "h": 3.2
+      },
+      "status": "NORMAL",
+      "temperature": 26.46,
+      "smoke": 0.0311,
+      "risk_score": 0.1,
+      "sensors": [
+       {
+        "id": 9,
+        "code": "TMP-F1-R05",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 26.46,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 5,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 10,
+        "code": "SMK-F1-R05",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0311,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 5,
+        "unit": "index (simulated)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "floor_number": 2,
+    "name": "Second Floor",
+    "rooms": [
+     {
+      "id": 6,
+      "code": "F2-R01",
+      "name": "Office A",
+      "room_type": "office",
+      "floor_id": 2,
+      "layout": {
+       "x": 0.0,
+       "y": 0.0,
+       "w": 6.5,
+       "h": 3.4
+      },
+      "status": "NORMAL",
+      "temperature": 22.1,
+      "smoke": 0.0262,
+      "risk_score": 0.1,
+      "sensors": [
+       {
+        "id": 11,
+        "code": "TMP-F2-R01",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 22.1,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 6,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 12,
+        "code": "SMK-F2-R01",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0262,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 6,
+        "unit": "index (simulated)"
+       }
+      ]
+     },
+     {
+      "id": 7,
+      "code": "F2-R02",
+      "name": "Office B",
+      "room_type": "office",
+      "floor_id": 2,
+      "layout": {
+       "x": 6.5,
+       "y": 0.0,
+       "w": 6.5,
+       "h": 3.4
+      },
+      "status": "NORMAL",
+      "temperature": 22.11,
+      "smoke": 0.0264,
+      "risk_score": 0.2,
+      "sensors": [
+       {
+        "id": 13,
+        "code": "TMP-F2-R02",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 22.11,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 7,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 14,
+        "code": "SMK-F2-R02",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0264,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 7,
+        "unit": "index (simulated)"
+       }
+      ]
+     },
+     {
+      "id": 8,
+      "code": "F2-R03",
+      "name": "Conference Room",
+      "room_type": "meeting",
+      "floor_id": 2,
+      "layout": {
+       "x": 13.0,
+       "y": 0.0,
+       "w": 7.0,
+       "h": 3.4
+      },
+      "status": "NORMAL",
+      "temperature": 21.97,
+      "smoke": 0.0293,
+      "risk_score": 0.1,
+      "sensors": [
+       {
+        "id": 15,
+        "code": "TMP-F2-R03",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 21.97,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 8,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 16,
+        "code": "SMK-F2-R03",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0293,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 8,
+        "unit": "index (simulated)"
+       }
+      ]
+     },
+     {
+      "id": 9,
+      "code": "F2-R04",
+      "name": "Archive",
+      "room_type": "archive",
+      "floor_id": 2,
+      "layout": {
+       "x": 3.5,
+       "y": 4.8,
+       "w": 8.0,
+       "h": 3.2
+      },
+      "status": "NORMAL",
+      "temperature": 19.86,
+      "smoke": 0.0367,
+      "risk_score": 0.1,
+      "sensors": [
+       {
+        "id": 17,
+        "code": "TMP-F2-R04",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 19.86,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 9,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 18,
+        "code": "SMK-F2-R04",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0367,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 9,
+        "unit": "index (simulated)"
+       }
+      ]
+     },
+     {
+      "id": 10,
+      "code": "F2-R05",
+      "name": "Technical Room",
+      "room_type": "technical",
+      "floor_id": 2,
+      "layout": {
+       "x": 11.5,
+       "y": 4.8,
+       "w": 8.5,
+       "h": 3.2
+      },
+      "status": "NORMAL",
+      "temperature": 24.69,
+      "smoke": 0.0282,
+      "risk_score": 0.1,
+      "sensors": [
+       {
+        "id": 19,
+        "code": "TMP-F2-R05",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 24.69,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 10,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 20,
+        "code": "SMK-F2-R05",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0282,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 10,
+        "unit": "index (simulated)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "floor_number": 3,
+    "name": "Third Floor",
+    "rooms": [
+     {
+      "id": 11,
+      "code": "F3-R01",
+      "name": "Executive Office",
+      "room_type": "office",
+      "floor_id": 3,
+      "layout": {
+       "x": 0.0,
+       "y": 0.0,
+       "w": 7.0,
+       "h": 3.4
+      },
+      "status": "NORMAL",
+      "temperature": 22.26,
+      "smoke": 0.0326,
+      "risk_score": 0.1,
+      "sensors": [
+       {
+        "id": 21,
+        "code": "TMP-F3-R01",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 22.26,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 11,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 22,
+        "code": "SMK-F3-R01",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0326,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 11,
+        "unit": "index (simulated)"
+       }
+      ]
+     },
+     {
+      "id": 12,
+      "code": "F3-R02",
+      "name": "Open Workspace",
+      "room_type": "workspace",
+      "floor_id": 3,
+      "layout": {
+       "x": 7.0,
+       "y": 0.0,
+       "w": 9.0,
+       "h": 3.4
+      },
+      "status": "NORMAL",
+      "temperature": 22.52,
+      "smoke": 0.0298,
+      "risk_score": 0.1,
+      "sensors": [
+       {
+        "id": 23,
+        "code": "TMP-F3-R02",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 22.52,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 12,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 24,
+        "code": "SMK-F3-R02",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0298,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 12,
+        "unit": "index (simulated)"
+       }
+      ]
+     },
+     {
+      "id": 13,
+      "code": "F3-R03",
+      "name": "Kitchen",
+      "room_type": "kitchen",
+      "floor_id": 3,
+      "layout": {
+       "x": 16.0,
+       "y": 0.0,
+       "w": 4.0,
+       "h": 3.4
+      },
+      "status": "NORMAL",
+      "temperature": 25.29,
+      "smoke": 0.0576,
+      "risk_score": 0.1,
+      "sensors": [
+       {
+        "id": 25,
+        "code": "TMP-F3-R03",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 25.29,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 13,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 26,
+        "code": "SMK-F3-R03",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0576,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 13,
+        "unit": "index (simulated)"
+       }
+      ]
+     },
+     {
+      "id": 14,
+      "code": "F3-R04",
+      "name": "Storage Room",
+      "room_type": "storage",
+      "floor_id": 3,
+      "layout": {
+       "x": 3.5,
+       "y": 4.8,
+       "w": 7.0,
+       "h": 3.2
+      },
+      "status": "NORMAL",
+      "temperature": 20.58,
+      "smoke": 0.0368,
+      "risk_score": 0.0,
+      "sensors": [
+       {
+        "id": 27,
+        "code": "TMP-F3-R04",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 20.58,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 14,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 28,
+        "code": "SMK-F3-R04",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0368,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 14,
+        "unit": "index (simulated)"
+       }
+      ]
+     },
+     {
+      "id": 15,
+      "code": "F3-R05",
+      "name": "Mechanical Room",
+      "room_type": "mechanical",
+      "floor_id": 3,
+      "layout": {
+       "x": 10.5,
+       "y": 4.8,
+       "w": 9.5,
+       "h": 3.2
+      },
+      "status": "NORMAL",
+      "temperature": 27.24,
+      "smoke": 0.0463,
+      "risk_score": 0.2,
+      "sensors": [
+       {
+        "id": 29,
+        "code": "TMP-F3-R05",
+        "sensor_type": "temperature",
+        "status": "online",
+        "enabled": true,
+        "last_value": 27.24,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 15,
+        "unit": "\u00b0C"
+       },
+       {
+        "id": 30,
+        "code": "SMK-F3-R05",
+        "sensor_type": "smoke",
+        "status": "online",
+        "enabled": true,
+        "last_value": 0.0463,
+        "last_seen": "2026-12-04T17:34:54.630455Z",
+        "room_id": 15,
+        "unit": "index (simulated)"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "/api/rooms/3": {
+  "id": 3,
+  "code": "F1-R03",
+  "name": "Server Room",
+  "room_type": "server",
+  "floor_number": 1,
+  "status": "NORMAL",
+  "scenario": "normal",
+  "scenario_label": "Normal operation",
+  "temperature": 23.92,
+  "smoke": 0.0179,
+  "risk_score": 0.1,
+  "ai_prediction": "NORMAL",
+  "confidence": 0.9963,
+  "anomaly_score": 0.0,
+  "is_anomaly": false,
+  "rule_status": "NORMAL",
+  "probabilities": {
+   "CRITICAL": 0.0,
+   "NORMAL": 0.9963,
+   "SENSOR_FAULT": 0.0018,
+   "WARNING": 0.0019
+  },
+  "last_update": "2026-12-04T17:34:54.630455Z",
+  "sensors": [
+   {
+    "id": 5,
+    "code": "TMP-F1-R03",
+    "sensor_type": "temperature",
+    "status": "online",
+    "enabled": true,
+    "fault": null,
+    "last_value": 23.92,
+    "last_seen": "2026-12-04T17:34:54.630455Z"
+   },
+   {
+    "id": 6,
+    "code": "SMK-F1-R03",
+    "sensor_type": "smoke",
+    "status": "online",
+    "enabled": true,
+    "fault": null,
+    "last_value": 0.0179,
+    "last_seen": "2026-12-04T17:34:54.630455Z"
+   }
+  ],
+  "analysis": {
+   "features": {
+    "temp_current": 23.92,
+    "smoke_current": 0.0179,
+    "temp_delta": -0.28,
+    "smoke_delta": -0.0075,
+    "temp_rate": -0.2371,
+    "smoke_rate": -0.0063,
+    "temp_mean": 23.942,
+    "smoke_mean": 0.0192,
+    "temp_max": 24.3,
+    "temp_std": 0.1561,
+    "smoke_max": 0.0269,
+    "temp_availability": 1.0,
+    "smoke_availability": 1.0,
+    "invalid_ratio": 0.0,
+    "heat_smoke_index": 0.0224
+   },
+   "ai_prediction": "NORMAL",
+   "probabilities": {
+    "CRITICAL": 0.0,
+    "NORMAL": 0.9963,
+    "SENSOR_FAULT": 0.0018,
+    "WARNING": 0.0019
+   },
+   "confidence": 0.9963,
+   "anomaly_score": 0.0,
+   "anomaly_raw": 0.4242,
+   "is_anomaly": false,
+   "rule_status": "NORMAL",
+   "rule_reasons": [],
+   "final_status": "NORMAL",
+   "risk_score": 0.1,
+   "risk_components": [
+    {
+     "component": "AI class probabilities",
+     "points": 0.1,
+     "detail": "85 x (0.45 x P(WARNING)=0.00 + P(CRITICAL)=0.00)"
+    },
+    {
+     "component": "Anomaly score",
+     "points": 0.0,
+     "detail": "15 x anomaly score 0.00"
+    }
+   ],
+   "contributions": [
+    {
+     "feature": "heat_smoke_index",
+     "value": 0.0224,
+     "z_score": -1.31,
+     "weight": 0.2476,
+     "direction": "below normal"
+    },
+    {
+     "feature": "smoke_current",
+     "value": 0.0179,
+     "z_score": -1.3,
+     "weight": 0.1731,
+     "direction": "below normal"
+    },
+    {
+     "feature": "temp_std",
+     "value": 0.1561,
+     "z_score": -0.98,
+     "weight": 0.146,
+     "direction": "below normal"
+    },
+    {
+     "feature": "smoke_max",
+     "value": 0.0269,
+     "z_score": -1.26,
+     "weight": 0.1315,
+     "direction": "below normal"
+    },
+    {
+     "feature": "smoke_mean",
+     "value": 0.0192,
+     "z_score": -1.27,
+     "weight": 0.0963,
+     "direction": "below normal"
+    },
+    {
+     "feature": "temp_availability",
+     "value": 1.0,
+     "z_score": 0.33,
+     "weight": 0.0541,
+     "direction": "above normal"
+    }
+   ],
+   "factors": [
+    {
+     "factor": "Temperature increase",
+     "level": "LOW",
+     "detail": "-0.3 \u00b0C in window, -0.2 \u00b0C/min"
+    },
+    {
+     "factor": "Temperature level",
+     "level": "LOW",
+     "detail": "23.9 \u00b0C"
+    },
+    {
+     "factor": "Smoke level / increase",
+     "level": "LOW",
+     "detail": "index 0.02, -0.01/min"
+    },
+    {
+     "factor": "Sensor reliability",
+     "level": "NORMAL",
+     "detail": "availability 100%, invalid readings 0%"
+    },
+    {
+     "factor": "Combined heat + smoke pattern",
+     "level": "NOT DETECTED",
+     "detail": "heat-smoke index 0.02"
+    },
+    {
+     "factor": "Isolation Forest anomaly",
+     "level": "NOT DETECTED",
+     "detail": "pattern consistent with normal"
+    }
+   ],
+   "explanation": "All readings are within normal operating ranges. Random Forest prediction: NORMAL (100% confidence).",
+   "recommended_action": "No action required. Continue routine monitoring.",
+   "window_summary": {
+    "temp_first": 24.2,
+    "temp_last": 23.92,
+    "smoke_first": 0.0254,
+    "smoke_last": 0.0179,
+    "span_seconds": 58.2,
+    "n_points": 30
+   },
+   "temperature": 23.92,
+   "smoke": 0.0179,
+   "display_status": "NORMAL"
+  },
+  "history": [
+   {
+    "t": "2026-12-04T17:31:55.896079Z",
+    "temperature": 23.95,
+    "smoke": 0.0167,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:31:57.898112Z",
+    "temperature": 23.87,
+    "smoke": 0.0255,
+    "risk": 0.2
+   },
+   {
+    "t": "2026-12-04T17:31:59.913662Z",
+    "temperature": 23.89,
+    "smoke": 0.0209,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:01.925473Z",
+    "temperature": 23.89,
+    "smoke": 0.0255,
+    "risk": 0.2
+   },
+   {
+    "t": "2026-12-04T17:32:03.930899Z",
+    "temperature": 23.86,
+    "smoke": 0.0211,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:05.932889Z",
+    "temperature": 23.98,
+    "smoke": 0.0219,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:07.945475Z",
+    "temperature": 23.84,
+    "smoke": 0.0164,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:09.960333Z",
+    "temperature": 24.02,
+    "smoke": 0.0209,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:11.973160Z",
+    "temperature": 24.08,
+    "smoke": 0.0217,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:13.981914Z",
+    "temperature": 24.12,
+    "smoke": 0.0195,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:15.991584Z",
+    "temperature": 24.14,
+    "smoke": 0.0195,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:18.003795Z",
+    "temperature": 24.14,
+    "smoke": 0.0197,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:20.012435Z",
+    "temperature": 23.92,
+    "smoke": 0.0198,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:22.020028Z",
+    "temperature": 23.69,
+    "smoke": 0.0247,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:24.026321Z",
+    "temperature": 23.94,
+    "smoke": 0.0237,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:26.040652Z",
+    "temperature": 23.97,
+    "smoke": 0.0268,
+    "risk": 0.3
+   },
+   {
+    "t": "2026-12-04T17:32:28.052168Z",
+    "temperature": 23.89,
+    "smoke": 0.0231,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:30.055993Z",
+    "temperature": 23.81,
+    "smoke": 0.0252,
+    "risk": 0.2
+   },
+   {
+    "t": "2026-12-04T17:32:32.065231Z",
+    "temperature": 23.88,
+    "smoke": 0.0271,
+    "risk": 0.3
+   },
+   {
+    "t": "2026-12-04T17:32:34.068213Z",
+    "temperature": 23.69,
+    "smoke": 0.0274,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:36.080416Z",
+    "temperature": 23.8,
+    "smoke": 0.0208,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:38.093720Z",
+    "temperature": 23.98,
+    "smoke": 0.0219,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:40.095780Z",
+    "temperature": 24.09,
+    "smoke": 0.0142,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:42.108150Z",
+    "temperature": 24.07,
+    "smoke": 0.0135,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:44.121121Z",
+    "temperature": 24.36,
+    "smoke": 0.0167,
+    "risk": 0.2
+   },
+   {
+    "t": "2026-12-04T17:32:46.123463Z",
+    "temperature": 24.19,
+    "smoke": 0.0189,
+    "risk": 0.2
+   },
+   {
+    "t": "2026-12-04T17:32:48.136754Z",
+    "temperature": 24.17,
+    "smoke": 0.019,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:50.151424Z",
+    "temperature": 24.22,
+    "smoke": 0.0149,
+    "risk": 0.2
+   },
+   {
+    "t": "2026-12-04T17:32:52.153146Z",
+    "temperature": 23.98,
+    "smoke": 0.0185,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:54.161188Z",
+    "temperature": 23.99,
+    "smoke": 0.0197,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:56.171704Z",
+    "temperature": 23.93,
+    "smoke": 0.0216,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:32:58.187881Z",
+    "temperature": 23.99,
+    "smoke": 0.0181,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:00.196269Z",
+    "temperature": 23.85,
+    "smoke": 0.0176,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:02.199072Z",
+    "temperature": 23.84,
+    "smoke": 0.0216,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:04.203108Z",
+    "temperature": 24.16,
+    "smoke": 0.0248,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:06.218897Z",
+    "temperature": 23.91,
+    "smoke": 0.0205,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:08.224040Z",
+    "temperature": 23.91,
+    "smoke": 0.0185,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:10.236895Z",
+    "temperature": 24.05,
+    "smoke": 0.0182,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:12.249838Z",
+    "temperature": 23.97,
+    "smoke": 0.0221,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:14.259128Z",
+    "temperature": 23.96,
+    "smoke": 0.0217,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:16.266914Z",
+    "temperature": 24.04,
+    "smoke": 0.0229,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:18.267786Z",
+    "temperature": 23.78,
+    "smoke": 0.0195,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:20.271997Z",
+    "temperature": 23.68,
+    "smoke": 0.0197,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:22.274982Z",
+    "temperature": 23.59,
+    "smoke": 0.0219,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:24.275265Z",
+    "temperature": 23.84,
+    "smoke": 0.0209,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:26.284170Z",
+    "temperature": 24.01,
+    "smoke": 0.0183,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:28.296607Z",
+    "temperature": 23.92,
+    "smoke": 0.0242,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:30.303182Z",
+    "temperature": 24.19,
+    "smoke": 0.0178,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:32.317878Z",
+    "temperature": 24.23,
+    "smoke": 0.0173,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:34.320404Z",
+    "temperature": 24.18,
+    "smoke": 0.0195,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:36.327440Z",
+    "temperature": 24.11,
+    "smoke": 0.0265,
+    "risk": 0.3
+   },
+   {
+    "t": "2026-12-04T17:33:38.335504Z",
+    "temperature": 24.16,
+    "smoke": 0.0284,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:40.350376Z",
+    "temperature": 24.09,
+    "smoke": 0.0213,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:42.353190Z",
+    "temperature": 24.02,
+    "smoke": 0.024,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:44.354283Z",
+    "temperature": 24.1,
+    "smoke": 0.0244,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:46.366550Z",
+    "temperature": 23.97,
+    "smoke": 0.0201,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:48.369999Z",
+    "temperature": 24.14,
+    "smoke": 0.0212,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:50.381213Z",
+    "temperature": 24.25,
+    "smoke": 0.0238,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:52.394698Z",
+    "temperature": 24.3,
+    "smoke": 0.0248,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:54.407915Z",
+    "temperature": 24.28,
+    "smoke": 0.0209,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:56.420877Z",
+    "temperature": 24.2,
+    "smoke": 0.0254,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:33:58.425100Z",
+    "temperature": 24.06,
+    "smoke": 0.0254,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:00.425288Z",
+    "temperature": 24.05,
+    "smoke": 0.0269,
+    "risk": 0.2
+   },
+   {
+    "t": "2026-12-04T17:34:02.428834Z",
+    "temperature": 23.91,
+    "smoke": 0.0224,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:04.431702Z",
+    "temperature": 23.99,
+    "smoke": 0.0179,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:06.436368Z",
+    "temperature": 24.03,
+    "smoke": 0.0116,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:08.442008Z",
+    "temperature": 24.0,
+    "smoke": 0.0131,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:10.446301Z",
+    "temperature": 23.91,
+    "smoke": 0.0172,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:12.453093Z",
+    "temperature": 24.12,
+    "smoke": 0.0185,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:14.454847Z",
+    "temperature": 23.93,
+    "smoke": 0.0186,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:16.464035Z",
+    "temperature": 23.87,
+    "smoke": 0.0206,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:18.472628Z",
+    "temperature": 23.98,
+    "smoke": 0.0175,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:20.477678Z",
+    "temperature": 23.81,
+    "smoke": 0.0183,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:22.492873Z",
+    "temperature": 23.96,
+    "smoke": 0.0191,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:24.504836Z",
+    "temperature": 24.04,
+    "smoke": 0.0205,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:26.518861Z",
+    "temperature": 23.99,
+    "smoke": 0.0228,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:28.523214Z",
+    "temperature": 24.06,
+    "smoke": 0.0251,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:30.537262Z",
+    "temperature": 23.82,
+    "smoke": 0.0262,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:32.549421Z",
+    "temperature": 23.9,
+    "smoke": 0.0195,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:34.558113Z",
+    "temperature": 24.01,
+    "smoke": 0.0236,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:36.569283Z",
+    "temperature": 24.3,
+    "smoke": 0.0225,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:38.571137Z",
+    "temperature": 24.05,
+    "smoke": 0.0237,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:40.585343Z",
+    "temperature": 23.67,
+    "smoke": 0.0228,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:42.590855Z",
+    "temperature": 23.8,
+    "smoke": 0.0167,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:44.594175Z",
+    "temperature": 23.6,
+    "smoke": 0.0166,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:46.599693Z",
+    "temperature": 23.61,
+    "smoke": 0.0144,
+    "risk": 0.1
+   },
+   {
+    "t": "2026-12-04T17:34:48.608933Z",
+    "temperature": 23.71,
+    "smoke": 0.0089,
+    "risk": 2.4
+   },
+   {
+    "t": "2026-12-04T17:34:50.616867Z",
+    "temperature": 24.01,
+    "smoke": 0.0097,
+    "risk": 1.7
+   },
+   {
+    "t": "2026-12-04T17:34:52.624328Z",
+    "temperature": 23.95,
+    "smoke": 0.0119,
+    "risk": 0.5
+   },
+   {
+    "t": "2026-12-04T17:34:54.630455Z",
+    "temperature": 23.92,
+    "smoke": 0.0179,
+    "risk": 0.1
+   }
+  ],
+  "floor_id": 1,
+  "building_name": "FireGuard Business Center",
+  "layout": {
+   "x": 14.0,
+   "y": 0.0,
+   "w": 6.0,
+   "h": 3.4
+  }
+ },
+ "/api/incidents": [
+  {
+   "id": 6,
+   "code": "INC-00006",
+   "room_id": 3,
+   "room_name": "Server Room",
+   "room_code": "F1-R03",
+   "floor_number": 1,
+   "building_name": "FireGuard Business Center",
+   "severity": "CRITICAL",
+   "event_type": "critical_alert",
+   "title": "CRITICAL: possible fire condition in Server Room",
+   "description": "CRITICAL: possible fire condition in Server Room. Location: FireGuard Business Center, floor 1, Server Room. Generated from simulated sensor data.",
+   "status": "ACTIVE",
+   "temperature": 68.12,
+   "smoke": 0.7505,
+   "ai_prediction": "CRITICAL",
+   "ai_confidence": 1.0,
+   "anomaly_score": 1.0,
+   "risk_score": 100.0,
+   "rule_result": "CRITICAL",
+   "rule_reasons": [
+    {
+     "severity": "CRITICAL",
+     "code": "TEMP_CRITICAL",
+     "message": "Temperature 68.1 \u00b0C reached the critical threshold (60 \u00b0C)."
+    },
+    {
+     "severity": "CRITICAL",
+     "code": "TEMP_RATE_OF_RISE",
+     "message": "Rate-of-rise 26.4 \u00b0C/min exceeds 10 \u00b0C/min."
+    },
+    {
+     "severity": "CRITICAL",
+     "code": "SMOKE_CRITICAL",
+     "message": "Smoke index 0.75 reached the critical threshold (0.45)."
+    }
+   ],
+   "explanation": "Temperature increased from 42.5 \u00b0C to 68.1 \u00b0C within the last 58 seconds (+26.4 \u00b0C/min). Smoke readings also increased from 0.25 to 0.75 (simulated smoke index). Safety rule: Temperature 68.1 \u00b0C reached the critical threshold (60 \u00b0C). Safety rule: Rate-of-rise 26.4 \u00b0C/min exceeds 10 \u00b0C/min. Safety rule: Smoke index 0.75 reached the critical threshold (0.45). Random Forest prediction: CRITICAL (100% confidence). Isolation Forest flagged the pattern as anomalous (score 1.00). Most influential inputs: combined heat-smoke indicator, temperature variability, current smoke index. The system recommends immediate verification.",
+   "recommended_action": "Immediate verification required. Dispatch on-site staff to the room, follow the building's evacuation procedure if fire or smoke is confirmed, and contact emergency services (112/101) manually. FireGuard 360 does not contact emergency services automatically.",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:27:38.414501Z",
+   "acknowledged_at": null,
+   "acknowledged_by": null,
+   "resolved_at": null,
+   "resolved_by": null,
+   "resolution_note": ""
+  },
+  {
+   "id": 5,
+   "code": "INC-00005",
+   "room_id": 3,
+   "room_name": "Server Room",
+   "room_code": "F1-R03",
+   "floor_number": 1,
+   "building_name": "FireGuard Business Center",
+   "severity": "INFO",
+   "event_type": "ai_anomaly",
+   "title": "AI anomaly detected in Server Room",
+   "description": "AI anomaly detected in Server Room. Location: FireGuard Business Center, floor 1, Server Room. Generated from simulated sensor data.",
+   "status": "ACTIVE",
+   "temperature": 29.92,
+   "smoke": 0.0209,
+   "ai_prediction": "WARNING",
+   "ai_confidence": 0.9781,
+   "anomaly_score": 0.4471,
+   "risk_score": 45.2,
+   "rule_result": "NORMAL",
+   "rule_reasons": [],
+   "explanation": "Temperature increased from 23.9 \u00b0C to 29.9 \u00b0C within the last 56 seconds (+7.2 \u00b0C/min). Random Forest prediction: WARNING (98% confidence). Isolation Forest flagged the pattern as anomalous (score 0.45). Most influential inputs: temperature variability, temperature rate of rise, temperature change in window. The system recommends on-site verification.",
+   "recommended_action": "Verify conditions on site: inspect equipment, ventilation and possible heat or smoke sources. Keep the room under close observation until readings return to normal.",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:27:22.309940Z",
+   "acknowledged_at": null,
+   "acknowledged_by": null,
+   "resolved_at": null,
+   "resolved_by": null,
+   "resolution_note": ""
+  },
+  {
+   "id": 4,
+   "code": "INC-00004",
+   "room_id": 3,
+   "room_name": "Server Room",
+   "room_code": "F1-R03",
+   "floor_number": 1,
+   "building_name": "FireGuard Business Center",
+   "severity": "WARNING",
+   "event_type": "warning",
+   "title": "Warning: abnormal conditions in Server Room",
+   "description": "Warning: abnormal conditions in Server Room. Location: FireGuard Business Center, floor 1, Server Room. Generated from simulated sensor data.",
+   "status": "ACTIVE",
+   "temperature": 34.26,
+   "smoke": 0.0966,
+   "ai_prediction": "CRITICAL",
+   "ai_confidence": 0.6815,
+   "anomaly_score": 0.7642,
+   "risk_score": 81.2,
+   "rule_result": "NORMAL",
+   "rule_reasons": [],
+   "explanation": "Temperature increased from 24.4 \u00b0C to 34.3 \u00b0C within the last 58 seconds (+8.4 \u00b0C/min). Smoke readings also increased from 0.01 to 0.10 (simulated smoke index). Random Forest prediction: CRITICAL (68% confidence). Isolation Forest flagged the pattern as anomalous (score 0.76). Most influential inputs: temperature variability, combined heat-smoke indicator, temperature rate of rise. The system recommends immediate verification.",
+   "recommended_action": "Immediate verification required. Dispatch on-site staff to the room, follow the building's evacuation procedure if fire or smoke is confirmed, and contact emergency services (112/101) manually. FireGuard 360 does not contact emergency services automatically.",
+   "is_simulated": true,
+   "timestamp": "2026-12-04T17:26:44.190543Z",
+   "acknowledged_at": null,
+   "acknowledged_by": null,
+   "resolved_at": null,
+   "resolved_by": null,
+   "resolution_note": ""
+  }
+ ],
+ "/api/incidents/6": {
+  "id": 6,
+  "code": "INC-00006",
+  "room_id": 3,
+  "room_name": "Server Room",
+  "room_code": "F1-R03",
+  "floor_number": 1,
+  "building_name": "FireGuard Business Center",
+  "severity": "CRITICAL",
+  "event_type": "critical_alert",
+  "title": "CRITICAL: possible fire condition in Server Room",
+  "description": "CRITICAL: possible fire condition in Server Room. Location: FireGuard Business Center, floor 1, Server Room. Generated from simulated sensor data.",
+  "status": "ACTIVE",
+  "temperature": 68.12,
+  "smoke": 0.7505,
+  "ai_prediction": "CRITICAL",
+  "ai_confidence": 1.0,
+  "anomaly_score": 1.0,
+  "risk_score": 100.0,
+  "rule_result": "CRITICAL",
+  "rule_reasons": [
+   {
+    "severity": "CRITICAL",
+    "code": "TEMP_CRITICAL",
+    "message": "Temperature 68.1 \u00b0C reached the critical threshold (60 \u00b0C)."
+   },
+   {
+    "severity": "CRITICAL",
+    "code": "TEMP_RATE_OF_RISE",
+    "message": "Rate-of-rise 26.4 \u00b0C/min exceeds 10 \u00b0C/min."
+   },
+   {
+    "severity": "CRITICAL",
+    "code": "SMOKE_CRITICAL",
+    "message": "Smoke index 0.75 reached the critical threshold (0.45)."
+   }
+  ],
+  "explanation": "Temperature increased from 42.5 \u00b0C to 68.1 \u00b0C within the last 58 seconds (+26.4 \u00b0C/min). Smoke readings also increased from 0.25 to 0.75 (simulated smoke index). Safety rule: Temperature 68.1 \u00b0C reached the critical threshold (60 \u00b0C). Safety rule: Rate-of-rise 26.4 \u00b0C/min exceeds 10 \u00b0C/min. Safety rule: Smoke index 0.75 reached the critical threshold (0.45). Random Forest prediction: CRITICAL (100% confidence). Isolation Forest flagged the pattern as anomalous (score 1.00). Most influential inputs: combined heat-smoke indicator, temperature variability, current smoke index. The system recommends immediate verification.",
+  "recommended_action": "Immediate verification required. Dispatch on-site staff to the room, follow the building's evacuation procedure if fire or smoke is confirmed, and contact emergency services (112/101) manually. FireGuard 360 does not contact emergency services automatically.",
+  "is_simulated": true,
+  "timestamp": "2026-12-04T17:27:38.414501Z",
+  "acknowledged_at": null,
+  "acknowledged_by": null,
+  "resolved_at": null,
+  "resolved_by": null,
+  "resolution_note": "",
+  "timeline": [
+   {
+    "id": 31,
+    "room_id": 3,
+    "room_name": "Server Room",
+    "incident_id": 6,
+    "event_type": "emergency_alert",
+    "severity": "CRITICAL",
+    "message": "CRITICAL: possible fire condition in Server Room (INC-00006).",
+    "is_simulated": true,
+    "timestamp": "2026-12-04T17:27:38.418332Z"
+   }
+  ]
+ },
+ "_meta": {
+  "server_room_id": 3,
+  "building_id": 1,
+  "note": "Captured from a local FireGuard 360 run (simulated data)."
+ }
+}
