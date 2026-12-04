@@ -101,6 +101,32 @@ def patch_building(building_id: int, body: BuildingPatch, request: Request, db: 
     return building_dict(db, b)
 
 
+@router.delete("/buildings/{building_id}", tags=["building designer"])
+def delete_building(building_id: int, request: Request, db: Session = Depends(get_db),
+                    user: User = Depends(require_role("ADMIN"))):
+    """Delete an imported building (e.g. a rehearsal import). The demo building and buildings with
+    incident history cannot be deleted, so the safety record is never lost."""
+    from app.models import Incident
+
+    b = _building(db, building_id)
+    if b.is_demo:
+        raise HTTPException(409, "The demonstration building cannot be deleted.")
+    incidents = db.scalar(select(func.count(Incident.id)).join(Room, Incident.room_id == Room.id)
+                          .join(Floor, Room.floor_id == Floor.id).where(Floor.building_id == b.id)) or 0
+    if incidents:
+        raise HTTPException(409, f"This building has {incidents} incident record(s) and cannot be deleted.")
+    name = b.name
+    db.delete(b)
+    audit(db, user, "building.delete", "building", building_id, {"name": name}, _ip(request))
+    db.commit()
+    import shutil
+
+    shutil.rmtree(Path(get_settings().upload_dir) / str(building_id), ignore_errors=True)  # stored drawings
+    engine.sync()
+    hub.publish(engine.snapshot_message())
+    return {"deleted": building_id}
+
+
 @router.get("/buildings/{building_id}/blueprints", tags=["building designer"])
 def list_blueprints(building_id: int, db: Session = Depends(get_db), _: User = Depends(require_role("OPERATOR"))):
     _building(db, building_id)

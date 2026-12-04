@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { RoomState } from '../../types';
 import type { BObject, EvacPlan, FloorModel, RouteInfo, XY } from '../../types/advanced';
+import { useT } from '../../i18n';
 import { roomVisualStatus } from '../../utils/format';
 import { centroid, ptsAttr, ROUTE, SENSOR_GLYPH } from './planUtils';
 
@@ -25,6 +26,7 @@ interface Props {
 }
 
 export default function FloorPlan2D({ floor, live, plan, route, selectedRoomId, onSelectRoom, blockMode, onSpaceClick, imageUrl, height }: Props) {
+  const t = useT();
   const W = floor.plan_width;
   const H = floor.plan_height;
   const pad = Math.max(W, H) * 0.04;
@@ -103,16 +105,17 @@ export default function FloorPlan2D({ floor, live, plan, route, selectedRoomId, 
                 <line x1={p[1]?.[0]} y1={p[1]?.[1]} x2={p[3]?.[0]} y2={p[3]?.[1]} vectorEffect="non-scaling-stroke" />
               </g>
             )}
-            <text x={c[0]} y={c[1]} fontSize={fs} textAnchor="middle" dominantBaseline="middle" fill={o.object_type === 'room' ? '#F4F7FC' : '#7F9BBD'} fontWeight={o.object_type === 'room' ? 600 : 400} pointerEvents="none">
+            {/* room label above and temperature below the centroid, where the route start and sensors sit */}
+            <text x={c[0]} y={c[1] - (o.object_type === 'room' ? fs * 1.05 : 0)} fontSize={fs} textAnchor="middle" dominantBaseline="middle" fill={o.object_type === 'room' ? '#F4F7FC' : '#7F9BBD'} fontWeight={o.object_type === 'room' ? 600 : 400} pointerEvents="none" stroke="#0B1626" strokeWidth={fs * 0.18} strokeOpacity={0.7} paintOrder="stroke">
               {o.properties.name ?? o.object_type}
             </text>
             {o.object_type === 'room' && lv?.temperature != null && (
-              <text x={c[0]} y={c[1] + fs * 1.2} fontSize={fs * 0.85} textAnchor="middle" dominantBaseline="middle" fill={vis === 'NORMAL' ? '#94A7BC' : STATUS_FILL[vis]} fontFamily="JetBrains Mono, monospace" pointerEvents="none">
+              <text x={c[0]} y={c[1] + fs * 1.15} fontSize={fs * 0.85} textAnchor="middle" dominantBaseline="middle" fill={vis === 'NORMAL' ? '#94A7BC' : STATUS_FILL[vis]} fontFamily="JetBrains Mono, monospace" pointerEvents="none">
                 {lv.temperature.toFixed(1)}°C
               </text>
             )}
             {st === 'BLOCKED' && (
-              <text x={c[0]} y={c[1] - fs * 1.3} fontSize={fs * 0.8} textAnchor="middle" fill={ROUTE.blocked} fontWeight={700} pointerEvents="none">⛔ BLOCKED</text>
+              <text x={c[0]} y={c[1] - fs * 2.3} fontSize={fs * 0.8} textAnchor="middle" fill={ROUTE.blocked} fontWeight={700} pointerEvents="none">⛔ {t('twin.blocked')}</text>
             )}
           </g>
         );

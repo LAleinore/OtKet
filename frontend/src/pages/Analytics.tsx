@@ -31,7 +31,7 @@ const PRESETS = [
   { k: '24h', label: '24 h', ms: 24 * 3600e3 },
   { k: '7d', label: '7 days', ms: 7 * 86400e3 },
 ];
-const FLOOR_COLORS = ['#36D5F2', '#168BFF', '#A78BFA'];
+const FLOOR_COLORS = ['#36D5F2', '#168BFF', '#A78BFA', '#21C98B', '#FFBD45', '#FF8A3D', '#F472B6', '#94A7BC'];
 const SEV_COLORS: Record<string, string> = { CRITICAL: '#FF4B4B', WARNING: '#FFBD45', INFO: '#36D5F2' };
 const AV_COLORS: Record<string, string> = { online: '#21C98B', offline: '#FF4B4B', maintenance: '#FFBD45', disabled: '#7C8BA1', faulty: '#FF8A3D' };
 
@@ -63,25 +63,25 @@ export default function Analytics() {
     <div className="space-y-5">
       <PageHeader
         title={t('analytics.title')}
-        subtitle="All charts are computed from the database (simulated sensor readings, AI analyses and incidents)."
+        subtitle={t('an.subtitle')}
         actions={
           <>
             <div className="flex rounded-lg border border-line bg-panel/70 p-0.5">
               {PRESETS.map((p) => (
                 <button key={p.k} onClick={() => setPreset(p.k)} className={`rounded-md px-3 py-1.5 text-xs ${preset === p.k ? 'bg-primary text-white' : 'text-muted hover:text-ink'}`}>
-                  {p.label}
+                  {t(`an.p.${p.k}`)}
                 </button>
               ))}
             </div>
-            <input type="datetime-local" className="input w-auto py-1.5 text-xs" aria-label="From" value={custom.from} onChange={(e) => { setCustom({ ...custom, from: e.target.value }); setPreset('custom'); }} max={toLocalInput(new Date())} />
-            <input type="datetime-local" className="input w-auto py-1.5 text-xs" aria-label="To" value={custom.to} onChange={(e) => { setCustom({ ...custom, to: e.target.value }); setPreset('custom'); }} />
-            <button className="btn-ghost text-xs" onClick={() => setNonce((n) => n + 1)} aria-label="Refresh">
+            <input type="datetime-local" className="input w-auto py-1.5 text-xs" aria-label={t('common.from')} value={custom.from} onChange={(e) => { setCustom({ ...custom, from: e.target.value }); setPreset('custom'); }} max={toLocalInput(new Date())} />
+            <input type="datetime-local" className="input w-auto py-1.5 text-xs" aria-label={t('common.to')} value={custom.to} onChange={(e) => { setCustom({ ...custom, to: e.target.value }); setPreset('custom'); }} />
+            <button className="btn-ghost text-xs" onClick={() => setNonce((n) => n + 1)} aria-label={t('an.refresh')}>
               <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
             </button>
             <div className="flex gap-1">
               {(['readings', 'analyses', 'incidents'] as const).map((k) => (
                 <button key={k} className="btn-ghost text-xs" onClick={() => download(`/api/analytics/export?kind=${k}&${qs}`, `fireguard360_${k}.csv`)}>
-                  <Download size={13} /> {k}
+                  <Download size={13} /> {t(`an.export.${k}`)}
                 </button>
               ))}
             </div>
@@ -90,16 +90,16 @@ export default function Analytics() {
       />
       {error && <div className="rounded-md bg-crit/10 px-3 py-2 text-sm text-crit">{error}</div>}
 
-      <Card title="System performance summary">
+      <Card title={t('an.summary')}>
         {s ? (
           <div className="grid grid-cols-2 gap-5 md:grid-cols-5">
-            <Stat label="Readings stored" value={s.total_readings.toLocaleString()} sub={`bucket ${data?.range.bucket}`} />
-            <Stat label="AI analyses" value={s.total_analyses.toLocaleString()} sub={`avg risk ${s.avg_risk ?? '—'}`} />
-            <Stat label="Incidents" value={s.total_incidents} sub={`${s.critical_incidents} critical`} color={s.critical_incidents ? '#FF4B4B' : undefined} />
-            <Stat label="Anomalies flagged" value={s.anomalies_detected} sub="Isolation Forest" />
-            <Stat label="Sensors online" value={fmtPct(s.sensor_online_ratio)} sub={`data completeness ${fmtPct(s.data_completeness)}`} />
-            <Stat label="Mean time to acknowledge" value={fmtDuration(s.mean_time_to_acknowledge_s)} sub="operator actions only" />
-            <Stat label="Mean time to resolve" value={fmtDuration(s.mean_time_to_resolve_s)} sub="operator actions only" />
+            <Stat label={t('an.readings')} value={s.total_readings.toLocaleString()} sub={t('an.bucket', { b: data?.range.bucket ?? '' })} />
+            <Stat label={t('an.analyses')} value={s.total_analyses.toLocaleString()} sub={t('an.avgRisk', { v: s.avg_risk ?? '—' })} />
+            <Stat label={t('an.incidents')} value={s.total_incidents} sub={t('an.critical', { n: s.critical_incidents })} color={s.critical_incidents ? '#FF4B4B' : undefined} />
+            <Stat label={t('an.anomalies')} value={s.anomalies_detected} sub="Isolation Forest" />
+            <Stat label={t('an.online')} value={fmtPct(s.sensor_online_ratio)} sub={t('an.completeness', { v: fmtPct(s.data_completeness) })} />
+            <Stat label={t('an.mtta')} value={fmtDuration(s.mean_time_to_acknowledge_s)} sub={t('an.operatorOnly')} />
+            <Stat label={t('an.mttr')} value={fmtDuration(s.mean_time_to_resolve_s)} sub={t('an.operatorOnly')} />
           </div>
         ) : (
           <Empty>{t('common.loading')}</Empty>
@@ -107,31 +107,31 @@ export default function Analytics() {
       </Card>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <ChartCard title="Temperature trends (avg per floor, °C)" empty={!data?.temperature_trend.length}>
+        <ChartCard title={t('an.tempTrend')} empty={!data?.temperature_trend.length}>
           <LineChart data={data?.temperature_trend} margin={{ top: 4, right: 8, left: -14, bottom: 0 }}>
             <CartesianGrid stroke="#22364F" strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="t" tickFormatter={fmtT} tick={{ fill: '#94A7BC', fontSize: 10 }} minTickGap={50} />
             <YAxis tick={{ fill: '#94A7BC', fontSize: 10 }} domain={['auto', 'auto']} />
             <Tooltip {...chartTooltip} labelFormatter={(v) => fmtTime(String(v), true)} />
             <Legend wrapperStyle={{ fontSize: 11 }} />
-            {[1, 2, 3].map((f, i) => (
-              <Line key={f} dataKey={`floor${f}`} name={`Floor ${f}`} stroke={FLOOR_COLORS[i]} dot={false} strokeWidth={2} connectNulls isAnimationActive={false} />
+            {floorKeys(data?.temperature_trend).map((f, i) => (
+              <Line key={f} dataKey={`floor${f}`} name={`${t('common.floor')} ${f}`} stroke={FLOOR_COLORS[i % FLOOR_COLORS.length]} dot={false} strokeWidth={2} connectNulls isAnimationActive={false} />
             ))}
           </LineChart>
         </ChartCard>
-        <ChartCard title="Smoke trends (avg per floor, simulated index)" empty={!data?.smoke_trend.length}>
+        <ChartCard title={t('an.smokeTrend')} empty={!data?.smoke_trend.length}>
           <LineChart data={data?.smoke_trend} margin={{ top: 4, right: 8, left: -14, bottom: 0 }}>
             <CartesianGrid stroke="#22364F" strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="t" tickFormatter={fmtT} tick={{ fill: '#94A7BC', fontSize: 10 }} minTickGap={50} />
             <YAxis tick={{ fill: '#94A7BC', fontSize: 10 }} />
             <Tooltip {...chartTooltip} labelFormatter={(v) => fmtTime(String(v), true)} />
             <Legend wrapperStyle={{ fontSize: 11 }} />
-            {[1, 2, 3].map((f, i) => (
-              <Line key={f} dataKey={`floor${f}`} name={`Floor ${f}`} stroke={FLOOR_COLORS[i]} dot={false} strokeWidth={2} connectNulls isAnimationActive={false} />
+            {floorKeys(data?.smoke_trend).map((f, i) => (
+              <Line key={f} dataKey={`floor${f}`} name={`${t('common.floor')} ${f}`} stroke={FLOOR_COLORS[i % FLOOR_COLORS.length]} dot={false} strokeWidth={2} connectNulls isAnimationActive={false} />
             ))}
           </LineChart>
         </ChartCard>
-        <ChartCard title="Historical risk scores (all rooms)" empty={!data?.risk_history.length}>
+        <ChartCard title={t('an.riskHistory')} empty={!data?.risk_history.length}>
           <AreaChart data={data?.risk_history} margin={{ top: 4, right: 8, left: -14, bottom: 0 }}>
             <defs>
               <linearGradient id="rmax" x1="0" y1="0" x2="0" y2="1">
@@ -144,23 +144,23 @@ export default function Analytics() {
             <YAxis domain={[0, 100]} tick={{ fill: '#94A7BC', fontSize: 10 }} />
             <Tooltip {...chartTooltip} labelFormatter={(v) => fmtTime(String(v), true)} />
             <Legend wrapperStyle={{ fontSize: 11 }} />
-            <Area dataKey="max" name="Max risk" stroke="#FF4B4B" fill="url(#rmax)" isAnimationActive={false} />
-            <Area dataKey="avg" name="Average risk" stroke="#36D5F2" fill="transparent" isAnimationActive={false} />
+            <Area dataKey="max" name={t('an.maxRisk')} stroke="#FF4B4B" fill="url(#rmax)" isAnimationActive={false} />
+            <Area dataKey="avg" name={t('an.avgRiskLine')} stroke="#36D5F2" fill="transparent" isAnimationActive={false} />
           </AreaChart>
         </ChartCard>
-        <ChartCard title="Anomaly frequency (flagged analyses per bucket)" empty={!data?.anomaly_frequency.length}>
+        <ChartCard title={t('an.anomalyFreq')} empty={!data?.anomaly_frequency.length}>
           <BarChart data={data?.anomaly_frequency} margin={{ top: 4, right: 8, left: -14, bottom: 0 }}>
             <CartesianGrid stroke="#22364F" strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="t" tickFormatter={fmtT} tick={{ fill: '#94A7BC', fontSize: 10 }} minTickGap={50} />
             <YAxis allowDecimals={false} tick={{ fill: '#94A7BC', fontSize: 10 }} />
             <Tooltip {...chartTooltip} labelFormatter={(v) => fmtTime(String(v), true)} />
-            <Bar dataKey="anomalies" name="Anomalies" fill="#FF8A3D" radius={[3, 3, 0, 0]} />
+            <Bar dataKey="anomalies" name={t('an.anomaliesBar')} fill="#FF8A3D" radius={[3, 3, 0, 0]} />
           </BarChart>
         </ChartCard>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-3">
-        <ChartCard title="Alerts by severity" height={220} empty={!data || !data.alerts_by_severity.some((a) => a.count)}>
+        <ChartCard title={t('an.bySeverity')} height={220} empty={!data || !data.alerts_by_severity.some((a) => a.count)}>
           <PieChart>
             <Pie data={data?.alerts_by_severity} dataKey="count" nameKey="severity" innerRadius={50} outerRadius={80} paddingAngle={2} stroke="none">
               {data?.alerts_by_severity.map((a) => <Cell key={a.severity} fill={SEV_COLORS[a.severity]} />)}
@@ -169,7 +169,7 @@ export default function Analytics() {
             <Legend wrapperStyle={{ fontSize: 11 }} />
           </PieChart>
         </ChartCard>
-        <ChartCard title="Incidents by floor" height={220} empty={!data?.incidents_by_floor.length}>
+        <ChartCard title={t('an.byFloor')} height={220} empty={!data?.incidents_by_floor.length}>
           <BarChart data={data?.incidents_by_floor} margin={{ top: 4, right: 8, left: -18, bottom: 0 }}>
             <CartesianGrid stroke="#22364F" strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="floor" tick={{ fill: '#94A7BC', fontSize: 11 }} />
@@ -181,7 +181,7 @@ export default function Analytics() {
             ))}
           </BarChart>
         </ChartCard>
-        <ChartCard title="Sensor availability (current)" height={220} empty={!data}>
+        <ChartCard title={t('an.availability')} height={220} empty={!data}>
           <BarChart data={data?.sensor_availability} layout="vertical" margin={{ top: 4, right: 24, left: 10, bottom: 0 }}>
             <XAxis type="number" allowDecimals={false} tick={{ fill: '#94A7BC', fontSize: 10 }} />
             <YAxis type="category" dataKey="state" tick={{ fill: '#94A7BC', fontSize: 11 }} width={80} />
@@ -196,10 +196,17 @@ export default function Analytics() {
   );
 }
 
+function floorKeys(rows?: Record<string, unknown>[] | null): number[] {
+  const s = new Set<number>();
+  (rows ?? []).forEach((r) => Object.keys(r).forEach((k) => { const m = /^floor(-?\d+)$/.exec(k); if (m) s.add(Number(m[1])); }));
+  return [...s].sort((a, b) => a - b);
+}
+
 function ChartCard({ title, children, empty, height = 260 }: { title: string; children: React.ReactElement; empty?: boolean; height?: number }) {
+  const t = useT();
   return (
     <Card title={title}>
-      <div style={{ height }}>{empty ? <Empty>No data in the selected range.</Empty> : <ResponsiveContainer>{children}</ResponsiveContainer>}</div>
+      <div style={{ height }}>{empty ? <Empty>{t('an.noData')}</Empty> : <ResponsiveContainer>{children}</ResponsiveContainer>}</div>
     </Card>
   );
 }

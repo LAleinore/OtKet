@@ -2,7 +2,7 @@ import { Ban, Navigation, Route } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useFetch, useLiveRooms } from '../../hooks/useData';
 import { roleAtLeast, useStore } from '../../hooks/useStore';
-import { useT } from '../../i18n';
+import { useT, type TFn } from '../../i18n';
 import { api, ApiError } from '../../services/api';
 import type { BObject, BuildingModel, EvacPlan, RouteResult, XY } from '../../types/advanced';
 import FloorPlan2D from './FloorPlan2D';
@@ -53,7 +53,12 @@ export default function EvacuationTwin({ selectedRoomId, onSelectRoom }: { selec
   // Recompute when the route inputs or the hazard picture change.
   const hazardKey = plan ? [plan.danger_rooms.map((d) => d.room_id).join(','), plan.caution_rooms.map((d) => d.room_id).join(','), plan.edges.filter((e) => e.status !== 'OPEN').map((e) => e.id + e.status).join(',')].join('|') : '';
   useEffect(() => {
-    if (!bid || !routeRoom || !plan?.available) return;
+    if (!routeRoom) {
+      setRoute(null);
+      setRouteErr(null);
+      return;
+    }
+    if (!bid || !plan?.available) return;
     let alive = true;
     api<RouteResult>(`/api/buildings/${bid}/evacuation/route?room_id=${routeRoom}&algorithm=${algorithm}&accessible=${accessible}&compare=true`)
       .then((r) => {
@@ -75,7 +80,7 @@ export default function EvacuationTwin({ selectedRoomId, onSelectRoom }: { selec
     requireAuth(async () => {
       const cur = plan?.manual_space_status?.[String(o.id)]?.status;
       const next = cur === 'BLOCKED' ? 'OPEN' : 'BLOCKED';
-      const reason = next === 'BLOCKED' ? window.prompt(`Block "${o.properties.name ?? o.object_type}" for evacuation routing. Reason:`, 'Reported blocked by staff') : 'Re-opened by operator';
+      const reason = next === 'BLOCKED' ? window.prompt(t('twin.blockPrompt', { name: o.properties.name ?? o.object_type }), t('twin.blockDefault')) : t('twin.reopened');
       if (reason === null) return;
       try {
         await api(`/api/buildings/${bid}/evacuation/space-status`, { method: 'POST', json: { object_id: o.id, status: next, reason } });
@@ -91,7 +96,10 @@ export default function EvacuationTwin({ selectedRoomId, onSelectRoom }: { selec
   if (!floors.length) return <div className="grid h-[300px] place-items-center text-sm text-muted">{t('des.noFloors')}</div>;
 
   const start: XY | null = route?.primary?.segments[0]?.points[0] ?? null;
-  const fmtTime = (s: number) => (s >= 60 ? `${Math.floor(s / 60)} min ${Math.round(s % 60)} s` : `${Math.round(s)} s`);
+  const fmtTime = (s: number) => {
+    const total = Math.round(s);
+    return total >= 60 ? `${Math.floor(total / 60)} ${t('twin.min')} ${total % 60} ${t('twin.sec')}` : `${total} ${t('twin.sec')}`;
+  };
 
   return (
     <div className="space-y-3">
@@ -189,12 +197,11 @@ export default function EvacuationTwin({ selectedRoomId, onSelectRoom }: { selec
                   <div className="flex flex-wrap gap-x-4 gap-y-0.5 border-t border-line pt-2 font-mono text-[11px] text-muted">
                     {Object.entries(route.comparison).map(([k, v]) => (
                       <span key={k}>
-                        {k === 'astar' ? 'A*' : 'Dijkstra'}: {v.distance_m.toFixed(1)} m · {v.expanded_nodes} nodes expanded
+                        {k === 'astar' ? 'A*' : 'Dijkstra'}: {v.distance_m.toFixed(1)} m · {t('twin.nodesExpanded', { n: v.expanded_nodes })}
                       </span>
                     ))}
                   </div>
                 )}
-                {route.notice && <p className="text-[11px] text-muted">{route.notice}</p>}
               </div>
             )}
           </div>
@@ -204,7 +211,7 @@ export default function EvacuationTwin({ selectedRoomId, onSelectRoom }: { selec
   );
 }
 
-function RouteLine({ color, label, r, fmtTime, t, dashed }: { color: string; label: string; r: NonNullable<RouteResult['primary']>; fmtTime: (s: number) => string; t: (k: string) => string; dashed?: boolean }) {
+function RouteLine({ color, label, r, fmtTime, t, dashed }: { color: string; label: string; r: NonNullable<RouteResult['primary']>; fmtTime: (s: number) => string; t: TFn; dashed?: boolean }) {
   return (
     <div className="rounded-md bg-white/[0.03] px-3 py-2">
       <div className="flex items-center gap-2">
@@ -217,8 +224,8 @@ function RouteLine({ color, label, r, fmtTime, t, dashed }: { color: string; lab
       <div className="mt-1 flex flex-wrap gap-x-4 text-xs text-muted">
         <span>{t('twin.distance')}: <b className="text-ink">{r.distance_m.toFixed(1)} m</b></span>
         <span>{t('twin.time')}: <b className="text-ink">{fmtTime(r.estimated_time_s)}</b></span>
-        {r.floors_descended > 0 && <span>↓ {r.floors_descended} floor(s) by stairs</span>}
-        {r.passes_caution && <span className="text-warn">⚠ {r.caution_reasons.join('; ') || 'passes a caution area'}</span>}
+        {r.floors_descended > 0 && <span>{t('twin.byStairs', { n: r.floors_descended })}</span>}
+        {r.passes_caution && <span className="text-warn">⚠ {r.caution_reasons.join('; ') || t('twin.passesCaution')}</span>}
       </div>
     </div>
   );

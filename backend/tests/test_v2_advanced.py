@@ -137,6 +137,32 @@ def test_upload_rejections(client, admin):
     assert empty.status_code == 422
 
 
+def test_delete_building_rules(client, admin, operator):
+    demo = _demo(client)
+    assert client.delete(f"/api/buildings/{demo}", headers=admin).status_code == 409
+    b = client.post("/api/buildings", json={"name": "Rehearsal"}, headers=admin).json()
+    assert client.post(f"/api/buildings/{b['id']}/blueprints/sample", json={"kind": "svg"}, headers=admin).status_code == 200
+    assert client.delete(f"/api/buildings/{b['id']}", headers=operator).status_code == 403
+    assert client.delete(f"/api/buildings/{b['id']}", headers=admin).status_code == 200
+    assert all(x["id"] != b["id"] for x in client.get("/api/buildings").json())
+    assert client.get(f"/api/buildings/{b['id']}/model").status_code == 404
+
+
+def test_demo_recipients_for_new_building(client, admin, operator):
+    b = client.post("/api/buildings", json={"name": "Alert rehearsal"}, headers=admin).json()
+    url = f"/api/buildings/{b['id']}/recipients/demo"
+    assert client.post(url, headers=operator).status_code == 403
+    r = client.post(url, headers=admin).json()
+    assert r["created"] > 10 and r["simulated"] is True
+    assert client.post(url, headers=admin).json()["created"] == 0          # idempotent
+    items = client.get(f"/api/buildings/{b['id']}/recipients", headers=admin).json()["items"]
+    assert items and all(i["is_simulated"] for i in items)
+    assert all(i["phone"].startswith("+7700") for i in items if i["phone"])
+    zones = {g["zone_type"] for g in client.get(f"/api/buildings/{b['id']}/geofences").json()["geofences"]}
+    assert "INSIDE_BUILDING" in zones
+    assert client.delete(f"/api/buildings/{b['id']}", headers=admin).status_code == 200
+
+
 @pytest.fixture(scope="module")
 def imported(client, admin):
     """A building imported from the generated sample PDF (3 floors)."""
@@ -180,17 +206,13 @@ def test_edit_marks_manually_corrected(client, admin, imported):
 
 def test_publish_after_review_enables_monitoring_and_routing(client, admin, operator, imported):
     assert client.post(f"/api/buildings/{imported}/approve-all", json={"confirm": True}, headers=admin).status_code == 200
+    # The sample drawing is a complete plan: after review it publishes without manual fixes
+    # (this is the judges' demo path - every room, including the store under the lift, has a door).
     v = client.get(f"/api/buildings/{imported}/validation", headers=operator).json()
-    if not v["ok"]:
-        # The administrator resolves what validation reports: unlabeled spaces without a door are not occupiable.
-        m = client.get(f"/api/buildings/{imported}/model", params={"include_walls": False}).json()
-        for f in m["floors"]:
-            for o in f["objects"]:
-                if o["object_type"] == "room" and o["properties"].get("name", "").startswith("Room "):
-                    client.patch(f"/api/objects/{o['id']}", headers=admin,
-                                 json={"properties": {"occupiable": False}, "verification_status": "APPROVED"})
-        v = client.get(f"/api/buildings/{imported}/validation", headers=operator).json()
     assert v["ok"], v["errors"]
+    m = client.get(f"/api/buildings/{imported}/model", params={"include_walls": False}).json()
+    names = {o["properties"].get("name", "").upper() for f in m["floors"] for o in f["objects"] if o["object_type"] == "room"}
+    assert "STORE" in names and not any(n.startswith("ROOM ") for n in names), names
     r = client.post(f"/api/buildings/{imported}/publish", json={"confirm": True}, headers=admin)
     assert r.status_code == 200, r.text
     res = r.json()

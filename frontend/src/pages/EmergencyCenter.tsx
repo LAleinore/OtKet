@@ -6,7 +6,7 @@ import EmergencyComms from '../components/emergency/EmergencyComms';
 import { Card, Empty, IncidentStatusBadge, PageHeader, RiskBar, SeverityBadge, SimTag, StatusBadge } from '../components/ui';
 import { useFetch } from '../hooks/useData';
 import { roleAtLeast, useStore } from '../hooks/useStore';
-import { useT } from '../i18n';
+import { useLocale, useT } from '../i18n';
 import { api } from '../services/api';
 import type { Incident } from '../types';
 import { eventLabel, fmtSmoke, fmtTemp, fmtTime, timeAgo } from '../utils/format';
@@ -27,8 +27,26 @@ const GUIDANCE: Record<string, string[]> = {
   INFO: ['Review the AI anomaly in the AI Intelligence Center.', 'No immediate action required unless other indicators rise.'],
 };
 
+const GUIDANCE_RU: Record<string, string[]> = {
+  CRITICAL: [
+    'Немедленно направьте обученный персонал для проверки на месте.',
+    'Если пожар или дым подтверждены: включите сигнализацию здания и начните эвакуацию по плану этажа.',
+    'Вызовите экстренные службы вручную (112 / 101). Система не вызывает их автоматически.',
+    'Не пользуйтесь лифтами. Держите двери лестничных клеток закрытыми.',
+    'Подтвердите тревогу, чтобы другие операторы знали, что ею занимаются.',
+  ],
+  WARNING: [
+    'Проверьте условия на месте: оборудование, вентиляцию, возможные источники тепла или дыма.',
+    'Продолжайте наблюдение за помещением; эскалируйте, если показания растут.',
+    'Подтвердите тревогу, затем закройте её с комментарием, когда причина ясна.',
+  ],
+  INFO: ['Изучите аномалию в ИИ-центре.', 'Срочных действий не требуется, если другие показатели не растут.'],
+};
+
 export default function EmergencyCenter() {
   const t = useT();
+  const locale = useLocale((s) => s.locale);
+  const guidance = locale === 'ru' ? GUIDANCE_RU : GUIDANCE;
   const { user, requireAuth, incidentsVersion, rooms: allRooms, simulation, buildingId } = useStore();
   const rooms = useMemo(() => allRooms.filter((r) => r.building_id == null || buildingId == null || r.building_id === buildingId), [allRooms, buildingId]);
   useEffect(() => setRoomId(null), [buildingId]);
@@ -65,7 +83,7 @@ export default function EmergencyCenter() {
 
   const room = rooms.find((r) => r.id === roomId);
   const start = (scenario: string, label: string) =>
-    run(scenario, () => api('/api/simulation/start', { method: 'POST', json: { room_id: roomId, scenario } }), `${label} started in ${room?.name}. Watch the building model.`);
+    run(scenario, () => api('/api/simulation/start', { method: 'POST', json: { room_id: roomId, scenario } }), t('emg.startedIn', { label, room: room?.name ?? '' }));
 
   const sorted = useMemo(() => sortIncidents(incidents ?? []), [incidents]);
   const canOperate = !user || roleAtLeast(user, 'OPERATOR');
@@ -83,7 +101,7 @@ export default function EmergencyCenter() {
               <select id="sim-room" className="input" value={roomId ?? ''} onChange={(e) => setRoomId(Number(e.target.value))}>
                 {rooms.map((r) => (
                   <option key={r.id} value={r.id}>
-                    Floor {r.floor_number} · {r.name} ({r.status})
+                    {t('building.floor')} {r.floor_number} · {r.name} ({t(`status.${r.status}`)})
                   </option>
                 ))}
               </select>
@@ -92,7 +110,7 @@ export default function EmergencyCenter() {
               data-testid="simulate-fire"
               className="btn h-[52px] min-w-[220px] bg-gradient-to-r from-[#FF6B3D] to-crit text-base font-bold tracking-wider text-white shadow-[0_0_24px_rgba(255,75,75,0.3)] hover:brightness-110"
               disabled={!!busy || !roomId}
-              onClick={() => start('combined_fire', 'Fire simulation')}
+              onClick={() => start('combined_fire', t('sim.combined'))}
             >
               <Flame size={20} /> {t('sim.fire')}
             </button>
@@ -108,7 +126,7 @@ export default function EmergencyCenter() {
             <SimBtn
               icon={<Square size={15} />}
               label={t('sim.stop')}
-              onClick={() => run('stop', () => api('/api/simulation/stop', { method: 'POST', json: {} }), 'All simulations stopped; rooms are cooling down. Open incidents stay open.')}
+              onClick={() => run('stop', () => api('/api/simulation/stop', { method: 'POST', json: {} }), t('emg.stopped'))}
               busy={busy === 'stop'}
               tone="warn"
             />
@@ -132,7 +150,7 @@ export default function EmergencyCenter() {
               className="btn-ghost text-xs"
               data-testid="reset-simulation"
               disabled={!!busy}
-              onClick={() => run('reset', () => api('/api/simulation/reset', { method: 'POST' }), 'Simulation reset. Initial demo state restored; history preserved.')}
+              onClick={() => run('reset', () => api('/api/simulation/reset', { method: 'POST' }), t('emg.resetDone'))}
             >
               <RotateCcw size={14} /> {t('sim.reset')}
             </button>
@@ -146,7 +164,7 @@ export default function EmergencyCenter() {
             <button
               className="btn-primary mt-3 w-full"
               disabled={!!busy}
-              onClick={() => run('demo', () => api('/api/simulation/demo', { method: 'POST', json: {} }), 'Demo started in the Server Room. It reaches the critical stage in about 80 seconds.')}
+              onClick={() => run('demo', () => api('/api/simulation/demo', { method: 'POST', json: {} }), t('emg.demoStarted'))}
             >
               <PlayCircle size={16} /> {t('top.demo')}
             </button>
@@ -208,11 +226,11 @@ export default function EmergencyCenter() {
                 {canOperate && detail.status !== 'RESOLVED' && (
                   <div className="flex gap-2">
                     {detail.status === 'ACTIVE' && (
-                      <button className="btn-warn" onClick={() => run('ack', () => api(`/api/incidents/${detail.id}/acknowledge`, { method: 'POST' }).then(reloadDetail), `${detail.code} acknowledged.`)}>
+                      <button className="btn-warn" onClick={() => run('ack', () => api(`/api/incidents/${detail.id}/acknowledge`, { method: 'POST' }).then(reloadDetail), t('emg.acked', { code: detail.code }))}>
                         <CheckCheck size={15} /> {t('emg.ack')}
                       </button>
                     )}
-                    <button className="btn-primary" onClick={() => run('resolve', () => api(`/api/incidents/${detail.id}/resolve`, { method: 'POST', json: { note } }).then(() => { setNote(''); reloadDetail(); }), `${detail.code} resolved.`)}>
+                    <button className="btn-primary" onClick={() => run('resolve', () => api(`/api/incidents/${detail.id}/resolve`, { method: 'POST', json: { note } }).then(() => { setNote(''); reloadDetail(); }), t('emg.resolved', { code: detail.code }))}>
                       {t('emg.resolve')}
                     </button>
                   </div>
@@ -226,8 +244,8 @@ export default function EmergencyCenter() {
                 <KV k={t('common.time')} v={fmtTime(detail.timestamp)} />
                 <KV k={t('room.temperature')} v={fmtTemp(detail.temperature)} hot={detail.severity === 'CRITICAL'} />
                 <KV k={t('room.smoke')} v={fmtSmoke(detail.smoke)} />
-                <KV k="AI prediction" v={detail.ai_prediction ? `${detail.ai_prediction} (${((detail.ai_confidence ?? 0) * 100).toFixed(0)}%)` : '—'} />
-                <KV k="Anomaly score" v={detail.anomaly_score != null ? detail.anomaly_score.toFixed(2) : '—'} />
+                <KV k={t('emg.aiPrediction')} v={detail.ai_prediction ? `${detail.ai_prediction} (${((detail.ai_confidence ?? 0) * 100).toFixed(0)}%)` : '—'} />
+                <KV k={t('emg.anomalyScore')} v={detail.anomaly_score != null ? detail.anomaly_score.toFixed(2) : '—'} />
               </div>
               <div>
                 <div className="mb-1 text-xs text-muted">{t('room.risk')}</div>
@@ -245,7 +263,7 @@ export default function EmergencyCenter() {
                       ))}
                     </ul>
                   ) : (
-                    <div className="text-sm text-muted">No safety rule triggered (AI-based early warning).</div>
+                    <div className="text-sm text-muted">{t('emg.noRule')}</div>
                   )}
                 </div>
                 <div className="rounded-lg border border-line/60 bg-panel/60 p-3">
@@ -258,7 +276,7 @@ export default function EmergencyCenter() {
                   <AlertOctagon size={13} /> {t('emg.guidance')}
                 </div>
                 <ol className="list-decimal space-y-1 pl-5 text-sm">
-                  {(GUIDANCE[detail.severity] ?? GUIDANCE.INFO).map((g) => (
+                  {(guidance[detail.severity] ?? guidance.INFO).map((g) => (
                     <li key={g}>{g}</li>
                   ))}
                 </ol>
@@ -266,13 +284,13 @@ export default function EmergencyCenter() {
               </div>
               {canOperate && detail.status !== 'RESOLVED' && (
                 <div>
-                  <label className="label" htmlFor="res-note">Resolution note (optional)</label>
-                  <input id="res-note" className="input" value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Verified on site: overheated UPS, power cycled" maxLength={1000} />
+                  <label className="label" htmlFor="res-note">{t('emg.noteLabel')}</label>
+                  <input id="res-note" className="input" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('emg.notePlaceholder')} maxLength={1000} />
                 </div>
               )}
               {detail.timeline && detail.timeline.length > 0 && (
                 <div>
-                  <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted">Timeline</div>
+                  <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted">{t('emg.timeline')}</div>
                   <ul className="space-y-1 border-l border-line pl-3 text-xs">
                     {detail.timeline.map((e) => (
                       <li key={e.id}>

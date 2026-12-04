@@ -37,7 +37,7 @@ export default function BuildingMonitoring() {
     <div>
       <PageHeader
         title={t('nav.building')}
-        subtitle={`${building?.name ?? ''} · ${building?.floors_count ?? 0} floors · ${rooms.length} monitored rooms · ${sensors} simulated sensors`}
+        subtitle={`${building?.name ?? ''} · ${t('mon.subtitle', { floors: building?.floors_count ?? 0, rooms: rooms.length, sensors })}`}
         actions={
           <div className="flex rounded-lg border border-line bg-panel/70 p-0.5" role="tablist" aria-label="View">
             {([
@@ -71,9 +71,9 @@ export default function BuildingMonitoring() {
           )}
         </Card>
       </div>
-      <Card className="mt-5" title={floor === null ? 'All rooms' : `${t('building.floor')} ${floor}`} bodyClass="overflow-x-auto">
+      <Card className="mt-5" title={floor === null ? t('building.allFloors') : `${t('building.floor')} ${floor}`} bodyClass="overflow-x-auto">
         {list.length === 0 ? (
-          <div className="px-5 py-8 text-center text-sm text-muted">No monitored rooms - the building model has not been published yet.</div>
+          <div className="px-5 py-8 text-center text-sm text-muted">{t('mon.noRooms')}</div>
         ) : (
           <table className="table-base min-w-[760px]">
             <thead>

@@ -59,7 +59,7 @@ export default function AICenter() {
     <div className="space-y-5">
       <PageHeader
         title={t('nav.ai')}
-        subtitle="Real scikit-learn models: Isolation Forest (anomaly detection) + Random Forest (risk classification), alongside an independent safety rule engine."
+        subtitle={t('aic.subtitle')}
       />
 
       {/* A. status */}
@@ -69,13 +69,13 @@ export default function AICenter() {
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-ok blink" />
-                <span className="text-sm font-medium text-ok">Models loaded & serving</span>
+                <span className="text-sm font-medium text-ok">{t('aic.serving')}</span>
               </div>
               <div className="grid grid-cols-2 gap-4">
-                <Stat label="Model version" value={`v${status.model_version}`} />
-                <Stat label="Last training" value={fmtTime(status.trained_at, true)} />
-                <Stat label="Dataset size" value={m.dataset.total_samples.toLocaleString()} sub={`train ${m.dataset.train_samples} · test ${m.dataset.test_samples}`} />
-                <Stat label="Window" value={`${status.window_seconds} s`} sub={`scikit-learn ${status.sklearn_version}`} />
+                <Stat label={t('aic.version')} value={`v${status.model_version}`} />
+                <Stat label={t('aic.lastTraining')} value={fmtTime(status.trained_at, true)} />
+                <Stat label={t('aic.dataset')} value={m.dataset.total_samples.toLocaleString()} sub={t('aic.trainTest', { tr: m.dataset.train_samples, te: m.dataset.test_samples })} />
+                <Stat label={t('aic.window')} value={`${status.window_seconds} s`} sub={`scikit-learn ${status.sklearn_version}`} />
               </div>
               <div className="rounded-lg border border-warn/30 bg-warn/5 p-3 text-xs leading-relaxed text-warn">
                 <Database size={13} className="mr-1 inline" /> {m.dataset.note}
@@ -85,7 +85,7 @@ export default function AICenter() {
             <Empty>{t('common.loading')}</Empty>
           )}
         </Card>
-        <Card title="Pipeline" className="lg:col-span-2">
+        <Card title={t('aic.pipeline')} className="lg:col-span-2">
           <Pipeline />
           {status && (
             <div className="mt-4 grid gap-3 md:grid-cols-2">
@@ -97,7 +97,7 @@ export default function AICenter() {
                   </div>
                   <div className="mt-0.5 text-xs text-muted">{md.purpose}</div>
                   <div className="mt-2 font-mono text-[11px] text-muted">
-                    {Object.entries(md.params).map(([k, v]) => `${k}=${v}`).join(' · ')} · trained on {md.trained_on.toLocaleString()} windows
+                    {Object.entries(md.params).map(([k, v]) => `${k}=${v}`).join(' · ')} · {t('aic.trainedOn', { n: md.trained_on.toLocaleString() })}
                   </div>
                 </div>
               ))}
@@ -110,10 +110,10 @@ export default function AICenter() {
       <Card
         title={`${t('ai.classification')} & ${t('ai.xai')}`}
         actions={
-          <select className="input w-auto py-1.5 text-xs" value={roomId ?? ''} onChange={(e) => setRoomId(Number(e.target.value))} aria-label="Room">
+          <select className="input w-auto py-1.5 text-xs" value={roomId ?? ''} onChange={(e) => setRoomId(Number(e.target.value))} aria-label={t('common.room')}>
             {rooms.map((r) => (
               <option key={r.id} value={r.id}>
-                F{r.floor_number} · {r.name} ({r.status})
+                F{r.floor_number} · {r.name} ({t(`status.${r.status}`)})
               </option>
             ))}
           </select>
@@ -134,20 +134,21 @@ export default function AICenter() {
 }
 
 function Pipeline() {
+  const t = useT();
   const steps = [
-    { t: 'Sensor window', d: '60 s of temperature + smoke readings', c: '#36D5F2' },
-    { t: 'Feature engineering', d: '15 features: rates, averages, max, availability', c: '#168BFF' },
-    { t: 'Isolation Forest', d: 'Anomaly score vs learned normal', c: '#36D5F2' },
+    { t: t('aic.p1'), d: t('aic.p1d'), c: '#36D5F2' },
+    { t: t('aic.p2'), d: t('aic.p2d'), c: '#168BFF' },
+    { t: 'Isolation Forest', d: t('aic.p3d'), c: '#36D5F2' },
     { t: 'Random Forest', d: 'P(NORMAL / WARNING / CRITICAL / FAULT)', c: '#168BFF' },
-    { t: 'Safety rules', d: 'Deterministic thresholds, independent of AI', c: '#FFBD45' },
-    { t: 'Final status', d: 'max(rules, AI) — AI can never cancel an alarm', c: '#FF4B4B' },
+    { t: t('aic.p5'), d: t('aic.p5d'), c: '#FFBD45' },
+    { t: t('aic.p6'), d: t('aic.p6d'), c: '#FF4B4B' },
   ];
   return (
     <ol className="grid gap-2 sm:grid-cols-3 xl:grid-cols-6">
       {steps.map((s, i) => (
         <li key={s.t} className="relative rounded-lg border border-line/60 bg-panel/60 p-3">
           <div className="text-[10px] font-bold" style={{ color: s.c }}>
-            STEP {i + 1}
+            {t('aic.step', { n: i + 1 })}
           </div>
           <div className="mt-0.5 text-sm font-semibold">{s.t}</div>
           <div className="mt-1 text-xs leading-snug text-muted">{s.d}</div>
@@ -158,25 +159,26 @@ function Pipeline() {
 }
 
 function RoomAI({ roomId, labels }: { roomId: number; labels: Record<string, string> }) {
+  const t = useT();
   const { data: d } = useFetch<RoomDetail>(`/api/rooms/${roomId}`, [roomId], { onTick: true });
   const a = d?.analysis;
-  if (!d || !a) return <Empty>Waiting for the first analysis…</Empty>;
+  if (!d || !a) return <Empty>{t('aic.waiting')}</Empty>;
   const probs = ['NORMAL', 'WARNING', 'CRITICAL', 'SENSOR_FAULT'].map((k) => ({ k, v: a.probabilities[k] ?? 0 }));
   return (
     <div className="grid gap-5 lg:grid-cols-3">
       <div className="space-y-4">
         <div className="grid grid-cols-3 gap-2">
-          <Box label="AI prediction"><StatusBadge status={a.ai_prediction} /><div className="mt-1 text-xs text-muted">{fmtPct(a.confidence)} confidence</div></Box>
-          <Box label="Safety rules"><StatusBadge status={a.rule_status} /><div className="mt-1 text-xs text-muted">{a.rule_reasons.length} triggered</div></Box>
-          <Box label="Final status"><StatusBadge status={d.status} /><div className="mt-1 text-xs text-muted">displayed</div></Box>
+          <Box label={t('aic.prediction')}><StatusBadge status={a.ai_prediction} /><div className="mt-1 text-xs text-muted">{t('aic.confidence', { v: fmtPct(a.confidence) })}</div></Box>
+          <Box label={t('aic.p5')}><StatusBadge status={a.rule_status} /><div className="mt-1 text-xs text-muted">{t('aic.triggered', { n: a.rule_reasons.length })}</div></Box>
+          <Box label={t('aic.p6')}><StatusBadge status={d.status} /><div className="mt-1 text-xs text-muted">{t('aic.displayed')}</div></Box>
         </div>
         <div>
-          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">Class probabilities</div>
+          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{t('aic.probs')}</div>
           <div className="space-y-2">
             {probs.map((p) => (
               <div key={p.k} className="text-xs">
                 <div className="mb-1 flex justify-between">
-                  <span>{p.k}</span>
+                  <span>{t(`status.${p.k}`)}</span>
                   <span className="font-mono">{fmtPct(p.v, 1)}</span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-white/5">
@@ -188,7 +190,7 @@ function RoomAI({ roomId, labels }: { roomId: number; labels: Record<string, str
         </div>
         <div>
           <div className="mb-1 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted">
-            Risk score <span className="font-mono normal-case" style={{ color: statusColor(a.risk_score >= 60 ? 'CRITICAL' : a.risk_score >= 30 ? 'WARNING' : 'NORMAL') }}>{a.risk_score.toFixed(1)} / 100</span>
+            {t('aic.riskScore')} <span className="font-mono normal-case" style={{ color: statusColor(a.risk_score >= 60 ? 'CRITICAL' : a.risk_score >= 30 ? 'WARNING' : 'NORMAL') }}>{a.risk_score.toFixed(1)} / 100</span>
           </div>
           <RiskBar value={a.risk_score} />
           <ul className="mt-2 space-y-1 text-[11px] text-muted">
@@ -203,7 +205,7 @@ function RoomAI({ roomId, labels }: { roomId: number; labels: Record<string, str
       </div>
 
       <div>
-        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">Risk factors</div>
+        <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{t('aic.factors')}</div>
         <div className="space-y-1.5">
           {a.factors.map((f) => (
             <div key={f.factor} className="flex items-center justify-between gap-2 rounded-md bg-white/[0.02] px-3 py-2 text-sm">
@@ -215,7 +217,7 @@ function RoomAI({ roomId, labels }: { roomId: number; labels: Record<string, str
             </div>
           ))}
         </div>
-        <div className="mb-2 mt-4 text-xs font-semibold uppercase tracking-wider text-muted">Contributing features</div>
+        <div className="mb-2 mt-4 text-xs font-semibold uppercase tracking-wider text-muted">{t('aic.features')}</div>
         <ul className="space-y-1.5">
           {a.contributions.map((c) => (
             <li key={c.feature} className="text-xs">
@@ -231,20 +233,20 @@ function RoomAI({ roomId, labels }: { roomId: number; labels: Record<string, str
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-[11px] text-muted">Weight = forest feature importance × deviation from typical normal windows (transparent heuristic, not SHAP).</p>
+        <p className="mt-2 text-[11px] text-muted">{t('aic.weightNote')}</p>
       </div>
 
       <div className="space-y-3">
         <div className="rounded-lg border border-line/60 bg-panel/60 p-4">
           <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
-            <Brain size={13} /> Explanation
+            <Brain size={13} /> {t('aic.explanation')}
           </div>
           <p className="text-sm leading-relaxed">{a.explanation}</p>
         </div>
         {a.rule_reasons.length > 0 && (
           <div className="rounded-lg border border-warn/30 bg-warn/5 p-4">
             <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-warn">
-              <ShieldAlert size={13} /> Safety rule engine
+              <ShieldAlert size={13} /> {t('aic.ruleEngine')}
             </div>
             <ul className="space-y-1 text-sm">
               {a.rule_reasons.map((r) => (
@@ -256,7 +258,7 @@ function RoomAI({ roomId, labels }: { roomId: number; labels: Record<string, str
           </div>
         )}
         <div className="rounded-lg border border-line/60 bg-panel/60 p-4 text-xs text-muted">
-          <div className="mb-1 font-semibold uppercase tracking-wider">Input window</div>
+          <div className="mb-1 font-semibold uppercase tracking-wider">{t('aic.inputWindow')}</div>
           <div className="grid grid-cols-2 gap-1 font-mono">
             {Object.entries(a.features).slice(0, 10).map(([k, v]) => (
               <span key={k} className="truncate" title={labels[k]}>
@@ -300,7 +302,7 @@ function AnomalySection() {
   void v;
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-      <Card title={`${t('ai.anomaly')} — score history (all rooms)`}>
+      <Card title={`${t('ai.anomaly')} — ${t('aic.scoreHistory')}`}>
         <div style={{ height: 230 }}>
           {series.length > 1 ? (
             <ResponsiveContainer>
@@ -310,26 +312,26 @@ function AnomalySection() {
                 <YAxis yAxisId="s" domain={[0, 1]} tick={{ fill: '#94A7BC', fontSize: 10 }} />
                 <YAxis yAxisId="n" orientation="right" allowDecimals={false} tick={{ fill: '#94A7BC', fontSize: 10 }} width={28} />
                 <Tooltip {...chartTooltip} />
-                <Line yAxisId="s" type="monotone" dataKey="max" name="Highest anomaly score (any room)" stroke="#FF8A3D" dot={false} strokeWidth={2} isAnimationActive={false} />
-                <Line yAxisId="n" type="stepAfter" dataKey="flagged" name="Flagged analyses" stroke="#36D5F2" dot={false} strokeWidth={1.2} strokeDasharray="4 3" isAnimationActive={false} />
+                <Line yAxisId="s" type="monotone" dataKey="max" name={t('aic.highest')} stroke="#FF8A3D" dot={false} strokeWidth={2} isAnimationActive={false} />
+                <Line yAxisId="n" type="stepAfter" dataKey="flagged" name={t('aic.flagged')} stroke="#36D5F2" dot={false} strokeWidth={1.2} strokeDasharray="4 3" isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           ) : (
-            <Empty>Collecting analysis history…</Empty>
+            <Empty>{t('aic.collecting')}</Empty>
           )}
         </div>
-        <p className="mt-2 text-xs text-muted">An anomaly means “unusual pattern”, not proof of fire. Scores are calibrated 0–1 against the training distribution.</p>
+        <p className="mt-2 text-xs text-muted">{t('aic.anomalyNote')}</p>
       </Card>
-      <Card title="Recent anomaly events" bodyClass="max-h-[300px] overflow-y-auto">
+      <Card title={t('aic.recentAnomalies')} bodyClass="max-h-[300px] overflow-y-auto">
         {anomalies && anomalies.length ? (
           <table className="table-base">
             <thead>
               <tr>
                 <th>{t('common.time')}</th>
                 <th>{t('common.room')}</th>
-                <th>Score</th>
+                <th>{t('aic.score')}</th>
                 <th>°C</th>
-                <th>Smoke</th>
+                <th>{t('sensor.smoke')}</th>
               </tr>
             </thead>
             <tbody>
@@ -345,7 +347,7 @@ function AnomalySection() {
             </tbody>
           </table>
         ) : (
-          <Empty>No anomalies recorded yet. Start the demo to see the detector in action.</Empty>
+          <Empty>{t('aic.noAnomalies')}</Empty>
         )}
       </Card>
     </div>
@@ -356,10 +358,10 @@ function Performance({ m, labels }: { m: Metrics; labels: Record<string, string>
   const t = useT();
   const c = m.classifier;
   const bars = [
-    { name: 'Accuracy', v: c.accuracy },
-    { name: 'Precision', v: c.precision_macro },
-    { name: 'Recall', v: c.recall_macro },
-    { name: 'F1-score', v: c.f1_macro },
+    { name: t('aic.accuracy'), v: c.accuracy },
+    { name: t('aic.precision'), v: c.precision_macro },
+    { name: t('aic.recall'), v: c.recall_macro },
+    { name: 'F1', v: c.f1_macro },
   ];
   const cm = c.confusion_matrix;
   const maxCell = Math.max(...cm.matrix.flat());
@@ -382,15 +384,15 @@ function Performance({ m, labels }: { m: Metrics; labels: Record<string, string>
             </ResponsiveContainer>
           </div>
           <p className="mt-2 text-xs text-muted">
-            Macro-averaged on the held-out test split ({m.dataset.test_samples} windows). 5-fold CV accuracy {fmtPct(c.cv_accuracy_mean, 2)} ± {fmtPct(c.cv_accuracy_std, 2)}.
+            {t('aic.macroNote', { n: m.dataset.test_samples, mean: fmtPct(c.cv_accuracy_mean, 2), std: fmtPct(c.cv_accuracy_std, 2) })}
           </p>
         </Card>
-        <Card title="Confusion matrix (test split)">
+        <Card title={t('aic.confusion')}>
           <div className="overflow-x-auto">
             <table className="w-full text-center text-xs" data-testid="confusion-matrix">
               <thead>
                 <tr>
-                  <th className="p-1 text-left text-[10px] text-muted">true ↓ / pred →</th>
+                  <th className="p-1 text-left text-[10px] text-muted">{t('aic.truePred')}</th>
                   {cm.labels.map((l) => (
                     <th key={l} className="p-1 text-[10px] font-semibold text-muted">{l.replace('SENSOR_', '')}</th>
                   ))}
@@ -415,9 +417,9 @@ function Performance({ m, labels }: { m: Metrics; labels: Record<string, string>
           <table className="mt-3 w-full text-[11px]">
             <thead className="text-muted">
               <tr>
-                <th className="text-left font-medium">Class</th>
-                <th className="font-medium">Precision</th>
-                <th className="font-medium">Recall</th>
+                <th className="text-left font-medium">{t('aic.class')}</th>
+                <th className="font-medium">{t('aic.precision')}</th>
+                <th className="font-medium">{t('aic.recall')}</th>
                 <th className="font-medium">F1</th>
                 <th className="font-medium">n</th>
               </tr>
@@ -435,13 +437,13 @@ function Performance({ m, labels }: { m: Metrics; labels: Record<string, string>
             </tbody>
           </table>
         </Card>
-        <Card title="Isolation Forest evaluation">
+        <Card title={t('aic.ifEval')}>
           <div className="grid grid-cols-3 gap-3">
-            <Stat label="Precision" value={fmtPct(an.precision, 1)} />
-            <Stat label="Recall" value={fmtPct(an.recall, 1)} />
+            <Stat label={t('aic.precision')} value={fmtPct(an.precision, 1)} />
+            <Stat label={t('aic.recall')} value={fmtPct(an.recall, 1)} />
             <Stat label="ROC AUC" value={an.roc_auc.toFixed(3)} />
           </div>
-          <div className="mt-3 text-xs text-muted">Share of test windows flagged as anomalous, by true class:</div>
+          <div className="mt-3 text-xs text-muted">{t('aic.flagShare')}</div>
           <div style={{ height: 130 }}>
             <ResponsiveContainer>
               <BarChart data={flag} layout="vertical" margin={{ top: 6, right: 30, left: 20, bottom: 0 }}>
@@ -456,10 +458,10 @@ function Performance({ m, labels }: { m: Metrics; labels: Record<string, string>
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-[11px] text-muted">Trained on NORMAL windows only (novelty detection). Mild warnings are intentionally not all “anomalous” — the classifier and the rules cover them.</p>
+          <p className="text-[11px] text-muted">{t('aic.ifNote')}</p>
         </Card>
       </div>
-      <Card title="Feature importance (Random Forest, Gini)">
+      <Card title={t('aic.importance')}>
         <div style={{ height: 260 }}>
           <ResponsiveContainer>
             <BarChart data={fi} layout="vertical" margin={{ top: 4, right: 40, left: 40, bottom: 0 }}>
@@ -476,6 +478,7 @@ function Performance({ m, labels }: { m: Metrics; labels: Record<string, string>
 }
 
 function WhatIf() {
+  const t = useT();
   const [p, setP] = useState({ t0: 24, t1: 30, s0: 0.03, s1: 0.03, seconds: 60 });
   const [res, setRes] = useState<Analysis | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -499,30 +502,30 @@ function WhatIf() {
     </label>
   );
   return (
-    <Card title={<span className="flex items-center gap-2"><FlaskConical size={14} /> What-if analysis (live model, nothing stored)</span>}>
+    <Card title={<span className="flex items-center gap-2"><FlaskConical size={14} /> {t('aic.whatIf')}</span>}>
       <div className="grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
         <div className="space-y-3">
-          {field('t0', 'Start temperature °C', 0.5, 15, 80)}
-          {field('t1', 'End temperature °C', 0.5, 15, 130)}
-          {field('s0', 'Start smoke index', 0.01, 0, 1)}
-          {field('s1', 'End smoke index', 0.01, 0, 1)}
-          {field('seconds', 'Window length s', 5, 10, 60)}
-          <button className="btn-primary w-full" onClick={run}>Analyze window</button>
+          {field('t0', t('aic.t0'), 0.5, 15, 80)}
+          {field('t1', t('aic.t1'), 0.5, 15, 130)}
+          {field('s0', t('aic.s0'), 0.01, 0, 1)}
+          {field('s1', t('aic.s1'), 0.01, 0, 1)}
+          {field('seconds', t('aic.len'), 5, 10, 60)}
+          <button className="btn-primary w-full" onClick={run}>{t('aic.analyze')}</button>
           {err && <div className="text-xs text-crit">{err}</div>}
         </div>
         {res ? (
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-3 text-sm">
-              <span className="text-muted">AI:</span> <StatusBadge status={res.ai_prediction} /> <span className="text-xs text-muted">{fmtPct(res.confidence)}</span>
-              <span className="text-muted">Anomaly:</span> <span className="font-mono">{res.anomaly_score.toFixed(2)}{res.is_anomaly ? ' (flagged)' : ''}</span>
-              <span className="text-muted">Rules:</span> <StatusBadge status={res.rule_status} />
-              <span className="text-muted">Final:</span> <StatusBadge status={res.final_status} />
+              <span className="text-muted">{t('ih.ai')}:</span> <StatusBadge status={res.ai_prediction} /> <span className="text-xs text-muted">{fmtPct(res.confidence)}</span>
+              <span className="text-muted">{t('aic.anomaly')}:</span> <span className="font-mono">{res.anomaly_score.toFixed(2)}{res.is_anomaly ? ` (${t('aic.flaggedOne')})` : ''}</span>
+              <span className="text-muted">{t('ih.rules')}:</span> <StatusBadge status={res.rule_status} />
+              <span className="text-muted">{t('aic.final')}:</span> <StatusBadge status={res.final_status} />
             </div>
             <RiskBar value={res.risk_score} />
             <p className="text-sm leading-relaxed">{res.explanation}</p>
           </div>
         ) : (
-          <Empty>Set a scenario and click “Analyze window” to query the trained models directly.</Empty>
+          <Empty>{t('aic.whatIfEmpty')}</Empty>
         )}
       </div>
     </Card>

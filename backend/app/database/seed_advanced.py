@@ -166,6 +166,34 @@ def _seed_location(db: Session, r: Recipient, loc: str, now) -> None:
                               accuracy_m=15.0, location_at=now - timedelta(minutes=2), source="simulated"))
 
 
+def add_simulated_recipients(db: Session, b: Building) -> int:
+    """Admin demo helper for buildings created through the designer: adds the default geofences (if missing)
+    and a set of clearly SIMULATED recipients with fictional numbers (+7 700 bbb iiii) and simulated
+    location states. Idempotent per recipient name. Returns the number of recipients created."""
+    _seed_geofences(db, b)
+    floor_rows = db.scalars(select(Floor).where(Floor.building_id == b.id).order_by(Floor.floor_number)).all()
+    numbers = [f.floor_number for f in floor_rows]
+    by_number = {f.floor_number: f.id for f in floor_rows}
+    existing = set(db.scalars(select(Recipient.full_name).where(Recipient.building_id == b.id)))
+    now, created = utcnow(), 0
+    for i, (name, group, title, lang, fl, consent, channels, loc) in enumerate(DEMO_RECIPIENTS, start=1):
+        if name in existing:
+            continue
+        fl_no = numbers[min(fl, len(numbers)) - 1] if numbers else None
+        failing = name.startswith("Test - Failing")
+        phone = f"+7700{b.id % 1000:03d}{99 if failing else i:04d}"  # ...0099 = simulated failure
+        email = f"b{b.id}-recipient{i:02d}@example.invalid" if "email" in channels else None
+        r = Recipient(building_id=b.id, full_name=name, phone=phone, email=email, floor_id=by_number.get(fl_no),
+                      zone=f"Floor {fl_no}" if fl_no is not None else "", group=group, role_title=title, language=lang, channels=channels,
+                      consent_status=consent, consent_at=now if consent == "GRANTED" else None,
+                      registration_status="REGISTERED", is_simulated=True)
+        db.add(r)
+        db.flush()
+        _seed_location(db, r, loc, now)
+        created += 1
+    return created
+
+
 def run_advanced_seed(db: Session) -> None:
     b = demo_building(db)
     if b is None:

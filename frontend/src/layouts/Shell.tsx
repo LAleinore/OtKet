@@ -51,6 +51,15 @@ const NAV = [
   ] },
 ];
 
+const STATUS_KEY: Record<string, string> = {
+  DRAFT: 'bld.draft',
+  NEEDS_REVIEW: 'bld.needsReview',
+  CHANGES_PENDING: 'bld.changesPending',
+  PROCESSING: 'bld.processing',
+  FAILED: 'bld.failed',
+  PUBLISHED: 'bld.published',
+};
+
 function BuildingSelect() {
   const t = useT();
   const buildings = useStore((s) => s.buildings);
@@ -63,7 +72,7 @@ function BuildingSelect() {
       {buildings.map((b) => (
         <option key={b.id} value={b.id}>
           {b.name}
-          {b.routable ? '' : ` (${b.processing_status.toLowerCase().replace('_', ' ')})`}
+          {b.routable ? '' : ` (${t(STATUS_KEY[b.processing_status] ?? 'bld.draft').toLowerCase()})`}
         </option>
       ))}
     </select>
@@ -71,6 +80,7 @@ function BuildingSelect() {
 }
 
 export function Logo() {
+  const t = useT();
   return (
     <div className="flex items-center gap-2.5">
       <div className="relative grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-cyan/20 to-primary/30 ring-1 ring-primary/40">
@@ -81,7 +91,7 @@ export function Logo() {
         <div className="text-[15px] font-bold tracking-tight">
           FireGuard <span className="text-cyan">360</span>
         </div>
-        <div className="text-[10px] uppercase tracking-[0.14em] text-muted">Smart fire safety</div>
+        <div className="text-[10px] uppercase tracking-[0.14em] text-muted">{t('shell.tagline')}</div>
       </div>
     </div>
   );
@@ -139,7 +149,7 @@ function SystemMini() {
   return (
     <div className="rounded-xl border border-line/70 bg-card/80 p-3 text-xs">
       <div className="flex items-center justify-between">
-        <span className="text-muted">System</span>
+        <span className="text-muted">{t('shell.system')}</span>
         <span className="flex items-center gap-1.5 font-semibold" style={{ color: c }}>
           <span className="h-1.5 w-1.5 rounded-full blink" style={{ background: c }} />
           {t(`status.${st}`)}
@@ -150,7 +160,7 @@ function SystemMini() {
         <span>{sim?.last_tick_ms ? `${sim.last_tick_ms.toFixed(0)} ms` : '—'}</span>
       </div>
       <div className="mt-2 border-t border-line/60 pt-2 text-[10px] leading-snug text-muted/80">
-        Prototype · simulated sensors · not a certified life-safety system
+        {t('shell.disclaimer')}
       </div>
     </div>
   );
@@ -161,7 +171,7 @@ function ConnBadge() {
   const conn = useStore((s) => s.conn);
   const c = conn === 'live' ? '#21C98B' : conn === 'polling' ? '#FFBD45' : conn === 'offline' ? '#FF4B4B' : '#94A7BC';
   return (
-    <span className="hidden items-center gap-1.5 rounded-md border border-line px-2 py-1 text-xs text-muted sm:flex" title="Real-time connection">
+    <span className="hidden items-center gap-1.5 rounded-md border border-line px-2 py-1 text-xs text-muted sm:flex" title={t('shell.realtime')}>
       <span className={`h-1.5 w-1.5 rounded-full ${conn === 'live' ? 'blink' : ''}`} style={{ background: c }} />
       {t(`conn.${conn}`)}
     </span>
@@ -181,7 +191,7 @@ function NotificationsMenu() {
   }, []);
   return (
     <div className="relative" ref={ref}>
-      <button className="relative rounded-lg border border-line p-2 text-muted hover:text-ink" onClick={() => setOpen((o) => !o)} aria-label="Notifications" data-testid="notifications-button">
+      <button className="relative rounded-lg border border-line p-2 text-muted hover:text-ink" onClick={() => setOpen((o) => !o)} aria-label={t('shell.notifications')} data-testid="notifications-button">
         <Bell size={17} />
         {unread > 0 && (
           <span className="absolute -right-1.5 -top-1.5 min-w-[18px] rounded-full bg-crit px-1 text-center text-[10px] font-bold leading-[18px] text-white">{unread > 99 ? '99+' : unread}</span>
@@ -250,7 +260,7 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
     });
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line/70 bg-base/85 px-4 backdrop-blur md:px-6">
-      <button className="rounded-lg p-2 text-muted hover:text-ink lg:hidden" onClick={onMenu} aria-label="Open navigation">
+      <button className="rounded-lg p-2 text-muted hover:text-ink lg:hidden" onClick={onMenu} aria-label={t('shell.openNav')}>
         <Menu size={20} />
       </button>
       <div className="hidden min-w-0 items-center gap-3 md:flex">
@@ -271,7 +281,7 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
         <button className="btn bg-gradient-to-r from-[#FF6B3D] to-crit px-3 text-xs font-bold tracking-wide text-white shadow-[0_0_18px_rgba(255,75,75,0.25)] hover:brightness-110" onClick={startDemo} disabled={busy} data-testid="start-demo">
           <PlayCircle size={15} /> <span className="hidden sm:inline">{t('top.demo')}</span>
         </button>
-        <select className="input w-auto py-1.5 text-xs" value={locale} onChange={(e) => setLocale(e.target.value)} aria-label="Language">
+        <select className="input w-auto py-1.5 text-xs" value={locale} onChange={(e) => setLocale(e.target.value)} aria-label={t('set.language')}>
           {LOCALES.map((l) => (
             <option key={l.code} value={l.code}>
               {l.code.toUpperCase()}

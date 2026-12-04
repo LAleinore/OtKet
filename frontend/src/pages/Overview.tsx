@@ -72,13 +72,13 @@ export default function Overview() {
               ))}
             </ul>
           </Card>
-          <Card title={t('overview.activity')} bodyClass="max-h-[420px] overflow-y-auto px-3 py-2" actions={<Link to="/incidents" className="text-xs text-primary hover:underline">History →</Link>}>
+          <Card title={t('overview.activity')} bodyClass="max-h-[420px] overflow-y-auto px-3 py-2" actions={<Link to="/incidents" className="text-xs text-primary hover:underline">{t('ov.history')}</Link>}>
             <ActivityFeed limit={18} compact />
           </Card>
         </div>
       </div>
 
-      <Drawer open={room !== null} onClose={() => setRoom(null)} title="Room details">
+      <Drawer open={room !== null} onClose={() => setRoom(null)} title={t('ov.roomDetails')}>
         {room !== null && <RoomDetail roomId={room} />}
       </Drawer>
     </div>

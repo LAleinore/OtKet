@@ -38,6 +38,11 @@ export function useT() {
   const dict = (LOCALES.find((l) => l.code === locale)?.dict ?? en) as Record<string, string>;
   const adv = (ADV[locale] ?? {}) as Record<string, string>;
   const advEn = ADV.en as Record<string, string>;
-  return (key: DictKey | string): string =>
-    dict[key] ?? adv[key] ?? (en as Record<string, string>)[key] ?? advEn[key] ?? key;
+  // Optional `{name}` placeholders: t('des.blocking', { n: 3 }).
+  return (key: DictKey | string, vars?: Record<string, string | number>): string => {
+    const s = dict[key] ?? adv[key] ?? (en as Record<string, string>)[key] ?? advEn[key] ?? key;
+    return vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : s;
+  };
 }
+
+export type TFn = ReturnType<typeof useT>;

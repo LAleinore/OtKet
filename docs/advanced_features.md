@@ -190,7 +190,8 @@ Run on 2026-12-04 (Windows 11, Python 3.12 venv, Node 20).
 
 | Suite | Result |
 |---|---|
-| Backend `pytest` (all) | **54 passed**: 32 core plus 22 new in `tests/test_v2_advanced.py` |
+| Backend `pytest` (all) | **56 passed**: 32 core plus 24 in `tests/test_v2_advanced.py` (incl. building deletion rules and simulated demo recipients) |
+| Browser check | All 18 judge steps run end to end on a newly created building (sample PDF → 19 rooms / 38 simulated sensors → simulated fire → verified incident → route → simulated alert to 20 recipients → delivery results → timeline → All Clear) |
 | Frontend `vitest` | **8 passed**, including the alert-activation flow (send disabled until `EVACUATE` is typed) and operator denial |
 | Frontend `tsc` typecheck | clean |
 

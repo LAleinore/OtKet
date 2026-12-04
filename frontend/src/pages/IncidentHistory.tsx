@@ -29,6 +29,7 @@ export default function IncidentHistory() {
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [sel, setSel] = useState<number | null>(null);
+  const floorsList = useMemo(() => [...new Set(rooms.map((r) => r.floor_number))].sort((a, b) => a - b), [rooms]);
 
   const qs = useMemo(() => {
     const p = new URLSearchParams();
@@ -54,7 +55,7 @@ export default function IncidentHistory() {
     <div>
       <PageHeader
         title={t('inc.title')}
-        subtitle="Every alert, AI detection, sensor fault, simulation, acknowledgement and resolution is stored. Resetting the simulation never deletes history."
+        subtitle={t('ih.subtitle')}
         actions={
           <button className="btn-ghost" onClick={() => download(tab === 'incidents' ? `/api/incidents/export?${qs}` : `/api/analytics/export?kind=events${from ? `&start=${toIso(from)}` : ''}${to ? `&end=${toIso(to)}` : ''}`, tab === 'incidents' ? 'fireguard360_incidents.csv' : 'fireguard360_events.csv')}>
             <Download size={15} /> {t('common.export')}
@@ -70,11 +71,11 @@ export default function IncidentHistory() {
       </div>
       <Card bodyClass="p-0">
         <div className="flex flex-wrap items-end gap-2 border-b border-line/60 p-4">
-          <Select value={severity} onChange={setSeverity} label="Severity" options={[['CRITICAL', 'Critical'], ['WARNING', 'Warning'], ['INFO', 'Info']]} />
-          {tab === 'incidents' && <Select value={status} onChange={setStatus} label="Status" options={[['ACTIVE', 'Active'], ['ACKNOWLEDGED', 'Acknowledged'], ['RESOLVED', 'Resolved']]} />}
-          <Select value={floor} onChange={setFloor} label="Floor" options={[['1', 'Floor 1'], ['2', 'Floor 2'], ['3', 'Floor 3']]} />
-          <Select value={room} onChange={setRoom} label="Room" options={rooms.map((r) => [String(r.id), `F${r.floor_number} · ${r.name}`])} />
-          <Select value={type} onChange={setType} label="Event type" options={(tab === 'incidents' ? INCIDENT_TYPES : EVENT_TYPES).map((x) => [x, eventLabel(x)])} />
+          <Select value={severity} onChange={setSeverity} label={t('common.severity')} options={['CRITICAL', 'WARNING', 'INFO'].map((x) => [x, t(`sev.${x}`)])} />
+          {tab === 'incidents' && <Select value={status} onChange={setStatus} label={t('common.status')} options={['ACTIVE', 'ACKNOWLEDGED', 'RESOLVED'].map((x) => [x, t(`inc.${x}`)])} />}
+          <Select value={floor} onChange={setFloor} label={t('common.floor')} options={floorsList.map((n) => [String(n), ` ${n}`])} />
+          <Select value={room} onChange={setRoom} label={t('common.room')} options={rooms.map((r) => [String(r.id), `F${r.floor_number} · ${r.name}`])} />
+          <Select value={type} onChange={setType} label={t('ih.eventType')} options={(tab === 'incidents' ? INCIDENT_TYPES : EVENT_TYPES).map((x) => [x, eventLabel(x)])} />
           <label className="text-xs">
             <span className="label">{t('common.from')}</span>
             <input type="datetime-local" className="input py-1.5" value={from} onChange={(e) => setFrom(e.target.value)} />
@@ -94,10 +95,10 @@ export default function IncidentHistory() {
                   <th>{t('common.time')}</th>
                   <th>{t('common.severity')}</th>
                   <th>{t('common.type')}</th>
-                  <th>Location</th>
-                  <th>°C / smoke</th>
-                  <th>AI</th>
-                  <th>Risk</th>
+                  <th>{t('ih.location')}</th>
+                  <th>{t('ih.tempSmoke')}</th>
+                  <th>{t('ih.ai')}</th>
+                  <th>{t('ih.risk')}</th>
                   <th>{t('common.status')}</th>
                 </tr>
               </thead>
@@ -125,14 +126,14 @@ export default function IncidentHistory() {
                   <th>{t('common.severity')}</th>
                   <th>{t('common.type')}</th>
                   <th>{t('common.room')}</th>
-                  <th>Message</th>
+                  <th>{t('ih.message')}</th>
                 </tr>
               </thead>
               <tbody>
                 {(events ?? []).map((e) => (
                   <tr key={e.id}>
                     <td className="whitespace-nowrap text-xs">{fmtTime(e.timestamp, true)}</td>
-                    <td><span className="chip" style={{ color: SEVERITY_COLOR[e.severity], background: `${SEVERITY_COLOR[e.severity]}18` }}>{e.severity}</span></td>
+                    <td><span className="chip" style={{ color: SEVERITY_COLOR[e.severity], background: `${SEVERITY_COLOR[e.severity]}18` }}>{t(`sev.${e.severity}`)}</span></td>
                     <td className="whitespace-nowrap text-xs">{eventLabel(e.event_type)}</td>
                     <td className="text-xs">{e.room_name ?? '—'}</td>
                     <td className="text-xs">{e.message}</td>
@@ -141,8 +142,8 @@ export default function IncidentHistory() {
               </tbody>
             </table>
           )}
-          {tab === 'incidents' && incidents && !incidents.length && <Empty>No incidents match these filters.</Empty>}
-          {tab === 'events' && events && !events.length && <Empty>No events match these filters.</Empty>}
+          {tab === 'incidents' && incidents && !incidents.length && <Empty>{t('ih.noIncidents')}</Empty>}
+          {tab === 'events' && events && !events.length && <Empty>{t('ih.noEvents')}</Empty>}
           {((tab === 'incidents' && !incidents) || (tab === 'events' && !events)) && <Empty>{t('common.loading')}</Empty>}
         </div>
       </Card>
@@ -156,21 +157,21 @@ export default function IncidentHistory() {
               {detail.is_simulated && <SimTag />}
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <Row k="Location" v={`${detail.building_name}, floor ${detail.floor_number}, ${detail.room_name}`} />
-              <Row k="Raised" v={fmtTime(detail.timestamp, true)} />
-              <Row k="Temperature" v={fmtTemp(detail.temperature)} />
-              <Row k="Smoke index" v={fmtSmoke(detail.smoke)} />
-              <Row k="Acknowledged" v={detail.acknowledged_at ? `${fmtTime(detail.acknowledged_at, true)} by ${detail.acknowledged_by}` : '—'} />
-              <Row k="Resolved" v={detail.resolved_at ? `${fmtTime(detail.resolved_at, true)} by ${detail.resolved_by}` : '—'} />
+              <Row k={t('ih.location')} v={`${detail.building_name}, ${t('common.floor')} ${detail.floor_number}, ${detail.room_name}`} />
+              <Row k={t('ih.raised')} v={fmtTime(detail.timestamp, true)} />
+              <Row k={t('sensor.temperature')} v={fmtTemp(detail.temperature)} />
+              <Row k={t('ih.smokeIndex')} v={fmtSmoke(detail.smoke)} />
+              <Row k={t('ih.acknowledged')} v={detail.acknowledged_at ? t('ih.byWhom', { time: fmtTime(detail.acknowledged_at, true), who: detail.acknowledged_by ?? '' }) : '—'} />
+              <Row k={t('ih.resolved')} v={detail.resolved_at ? t('ih.byWhom', { time: fmtTime(detail.resolved_at, true), who: detail.resolved_by ?? '' }) : '—'} />
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-muted">AI:</span> <StatusBadge status={detail.ai_prediction} />
-              <span className="text-muted">Rules:</span> <StatusBadge status={detail.rule_result} />
+              <span className="text-muted">{t('ih.ai')}:</span> <StatusBadge status={detail.ai_prediction} />
+              <span className="text-muted">{t('ih.rules')}:</span> <StatusBadge status={detail.rule_result} />
             </div>
             <RiskBar value={detail.risk_score ?? 0} />
             <div className="rounded-lg border border-line/60 bg-panel/60 p-3">{detail.explanation}</div>
             <div className="rounded-lg border border-line/60 bg-panel/60 p-3 text-muted">{detail.recommended_action}</div>
-            {detail.resolution_note && <div className="rounded-lg bg-ok/10 p-3 text-ok">Note: {detail.resolution_note}</div>}
+            {detail.resolution_note && <div className="rounded-lg bg-ok/10 p-3 text-ok">{t('ih.note')}: {detail.resolution_note}</div>}
             {detail.timeline && (
               <ul className="space-y-1 border-l border-line pl-3 text-xs">
                 {detail.timeline.map((e) => (

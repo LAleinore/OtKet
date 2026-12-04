@@ -34,7 +34,21 @@ The AI can raise an early warning but can **never cancel** a rule-based CRITICAL
 * Incident history with filters and CSV export; analytics with trends and CSV exports
 * Sensor management (enable/disable, maintenance, health), configurable thresholds
 * Role-based access (ADMIN / OPERATOR / VIEWER), JWT auth
-* English and Russian UI (structure ready for Kazakh)
+* English and Russian UI, partial Kazakh (missing strings fall back to English)
+
+**Advanced modules** (details: [docs/advanced_features.md](docs/advanced_features.md)):
+* **Building Designer** — upload a floor plan (PDF / PNG / JPG / SVG / DXF) or a generated sample; computer
+  vision + vector parsing detect rooms, doors, corridors, stairs and exits with confidence values; every
+  element is reviewed, edited and approved by an administrator before the model is published
+* **Sensor placement suggestions** for temperature and smoke devices (simulated, not a certified design)
+* **2D digital twin and evacuation routing** — A* / Dijkstra on a graph built from the approved geometry,
+  avoiding blocked and caution zones, with an alternative route
+* **Emergency communication** — alert preview, typed confirmation (`EVACUATE`), multilingual messages
+  (kk / ru / en), per-recipient delivery tracking, All Clear / cancellation, full timeline.
+  Delivery is **simulated by default**; no real SMS is sent unless a gateway is explicitly configured
+* **Recipients & geofences** — consent management, CSV import, masked contacts for operators,
+  one-click simulated demo recipients, privacy-preserving location (distance class only)
+* **My Safety** page for employees (consent, latest alert, "I am safe" / "I need help")
 
 ## 4. Architecture
 React SPA ⇄ FastAPI (REST + WebSocket) ⇄ PostgreSQL/SQLite. The sensor simulator, AI pipeline, rule
@@ -127,8 +141,9 @@ If model files are missing at startup they are trained automatically.
 
 ## 11. Running tests
 ```bash
-cd backend && python -m pytest          # 32 tests: API, auth/RBAC, rules, ML, incidents, simulation, validation
-cd frontend && npm test                 # 6 tests: navigation, building model, AI page, alerts, overlay, simulation controls
+cd backend && python -m pytest          # 56 tests: API, auth/RBAC, rules, ML, incidents, simulation, blueprint recognition,
+                                        #   publishing, evacuation routing, notifications, recipients, geofences, privacy
+cd frontend && npm test                 # 8 tests: navigation, building model, AI page, alerts, overlay, simulation controls, …
 cd frontend && npm run typecheck
 ```
 Backend tests use a temporary SQLite database and drive the simulation tick by tick.
@@ -154,7 +169,12 @@ the proxy supports WebSockets (the UI falls back to polling otherwise).
 1. Sign in as **admin**. 2. Click **START DEMO** in the top bar. 3. Watch the Server Room go
 normal → AI early warning → anomaly → rule-confirmed CRITICAL with an emergency overlay (~80 s).
 4. Open the room, the Emergency Center and the AI Center to explain the result. 5. **Reset simulation** to repeat.
-Full presenter script: [docs/demo_guide.md](docs/demo_guide.md).
+
+**Judges' scenario (18 steps):** create a building → import a sample plan → review the AI-detected
+rooms, doors, corridors and exits → approve → publish → simulate a fire → AI + rule engine verify it →
+evacuation route → preview and send a **simulated** evacuation alert → delivery results → timeline.
+For a newly created building use **Recipients & Alerts → Add demo recipients** first (simulated recipients
+with fictional numbers). Step-by-step table: [docs/demo_guide.md](docs/demo_guide.md).
 
 ## 14. Demo credentials
 | Role | Username | Password | Can |

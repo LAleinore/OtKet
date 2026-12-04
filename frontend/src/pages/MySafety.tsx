@@ -55,7 +55,7 @@ export default function MySafety() {
   // Watch position only while the page is open AND consent is granted.
   useEffect(() => {
     if (!granted || !('geolocation' in navigator)) return;
-    watch.current = navigator.geolocation.watchPosition(send, (e) => setGeoState(`Browser location unavailable: ${e.message}`), { enableHighAccuracy: true, maximumAge: 30000, timeout: 20000 });
+    watch.current = navigator.geolocation.watchPosition(send, (e) => setGeoState(t('my.geoUnavailable', { msg: e.message })), { enableHighAccuracy: true, maximumAge: 30000, timeout: 20000 });
     return () => {
       if (watch.current != null) navigator.geolocation.clearWatch(watch.current);
       watch.current = null;
@@ -118,7 +118,7 @@ export default function MySafety() {
           </div>
           {data.active_emergencies.map((i) => (
             <div key={i.id} className="mt-1 text-sm">
-              {i.code} · {i.room_name}, floor {i.floor_number} · {i.verified ? t('emc.verified') : t('emc.unverified')} · {fmtTime(i.timestamp)}
+              {i.code} · {i.room_name}, {t('my.floorN', { n: i.floor_number })} · {i.verified ? t('emc.verified') : t('emc.unverified')} · {fmtTime(i.timestamp)}
             </div>
           ))}
           <p className="mt-2 text-xs text-muted">{t('emc.noEmergencyServices')}</p>
@@ -172,20 +172,20 @@ export default function MySafety() {
                 <div className="font-semibold" style={{ color: GEO_COLOR[cls] }}>{t(`geo.${cls}`)}</div>
                 <div className="text-xs text-muted">
                   {loc.distance_m != null ? `${Math.round(loc.distance_m)} m ± ${Math.round(loc.accuracy_m ?? 0)} m · ` : ''}
-                  {loc.updated_at ? fmtTime(loc.updated_at) : 'no recent fix'}
+                  {loc.updated_at ? fmtTime(loc.updated_at) : t('my.noFix')}
                 </div>
               </div>
             </div>
             <div className="mt-3 text-xs text-muted">
-              {data.building?.name} · {r.group} · floor {r.floor_number ?? '—'} · {r.channels.join(', ')}
+              {data.building?.name} · {r.group} · {t('my.floorN', { n: r.floor_number ?? '—' })} · {r.channels.join(', ')}
             </div>
           </Card>
 
           <Card title={t('my.shareLocation')}>
             <p className="text-xs leading-relaxed text-muted">{t('my.consentExplain')}</p>
             <p className="mt-2 text-[11px] text-muted">{data.privacy?.background}</p>
-            {!data.building?.has_position && <p className="mt-2 text-xs text-warn">This building has no map position configured, so location cannot be classified.</p>}
-            {!('geolocation' in navigator) && <p className="mt-2 text-xs text-warn">This browser does not support geolocation.</p>}
+            {!data.building?.has_position && <p className="mt-2 text-xs text-warn">{t('my.noPosition')}</p>}
+            {!('geolocation' in navigator) && <p className="mt-2 text-xs text-warn">{t('my.noGeo')}</p>}
             {geoState && <p className="mt-2 text-xs text-warn">{geoState}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
               {granted ? (
@@ -203,7 +203,7 @@ export default function MySafety() {
                 </button>
               )}
             </div>
-            <div className="mt-2 text-[11px] text-muted">Permission: {loc.permission}</div>
+            <div className="mt-2 text-[11px] text-muted">{t('my.permission', { p: loc.permission })}</div>
           </Card>
         </div>
       </div>

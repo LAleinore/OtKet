@@ -184,6 +184,22 @@ def import_recipients(building_id: int, body: CsvImport, request: Request, db: S
     return res
 
 
+@router.post("/buildings/{building_id}/recipients/demo", tags=["recipients"])
+def add_demo_recipients(building_id: int, request: Request, db: Session = Depends(get_db),
+                        user: User = Depends(require_role("ADMIN"))):
+    """Demo helper: adds clearly SIMULATED recipients (fictional +7 700 numbers, simulated locations) and default
+    geofences to a building, so the evacuation-alert flow can be demonstrated. Nothing is ever sent to them."""
+    from app.database.seed_advanced import add_simulated_recipients
+
+    b = _building(db, building_id)
+    created = add_simulated_recipients(db, b)
+    total = db.scalar(select(func.count(Recipient.id)).where(Recipient.building_id == building_id))
+    audit(db, user, "recipient.demo_seed", "building", building_id, {"created": created, "simulated": True},
+          _ip(request))
+    db.commit()
+    return {"created": created, "total": total, "simulated": True}
+
+
 # ------------------------------------------------------------------ geofences / geo simulation
 class GeofenceIn(BaseModel):
     zone_type: Literal["INSIDE_BUILDING", "NEAR_BUILDING", "AREA_500M", "AREA_1KM"]

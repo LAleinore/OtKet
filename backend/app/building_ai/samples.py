@@ -45,6 +45,12 @@ def _row(top: bool, items: list[tuple[str, float, float, str]]) -> list[Space]:
     return out
 
 
+def _store_below_lift() -> Space:
+    """Small store room under the lift shaft, entered from the neighbouring office (door in the x=25 wall).
+    Without a door it would be a sealed room with no evacuation route."""
+    return Space("STORE", 25.0, CORR_Y1 + 2.5, 27.5, H, "room", (25.0, (CORR_Y1 + 2.5 + H) / 2, "v"))
+
+
 def floor_specs() -> list[FloorSpec]:
     bottom = [("STAIR A", 0, 4, "stairs"), ("KITCHEN", 4, 10, "room"), ("STORAGE", 10, 15, "room"),
               ("ELECTRICAL ROOM", 15, 20, "room"), ("OFFICE 103", 20, 25, "room"), ("LIFT", 25, 27.5, "elevator"),
@@ -53,6 +59,7 @@ def floor_specs() -> list[FloorSpec]:
     f1.spaces = _row(True, [("RECEPTION", 0, 8, "room"), ("OFFICE 101", 8, 14, "room"), ("OFFICE 102", 14, 20, "room"),
                             ("SERVER ROOM", 20, 25, "room"), ("MEETING ROOM", 25, 30, "room")])
     f1.spaces += _row(False, bottom)
+    f1.spaces.append(_store_below_lift())
     f1.spaces.append(Space("CORRIDOR", 0, CORR_Y0, W, CORR_Y1, "corridor"))
     f1.exits = [(0.0, 7.0, "v", "EXIT"), (W, 7.0, "v", "EXIT"), (3.0, 0.0, "h", "MAIN ENTRANCE")]
 
@@ -62,6 +69,7 @@ def floor_specs() -> list[FloorSpec]:
     f2.spaces = _row(True, [("OFFICE 201", 0, 8, "room"), ("OFFICE 202", 8, 14, "room"),
                             ("OPEN WORKSPACE", 14, 25, "room"), ("CONFERENCE ROOM", 25, 30, "room")])
     f2.spaces += _row(False, bottom2)
+    f2.spaces.append(_store_below_lift())
     f2.spaces.append(Space("CORRIDOR", 0, CORR_Y0, W, CORR_Y1, "corridor"))
     f2.exits = []
     return [f1, f2]
@@ -129,9 +137,13 @@ def _thin_lines(fl: FloorSpec) -> list[tuple[float, float, float, float]]:
         elif s.kind == "elevator":
             lines += [(s.x0 + 0.3, s.y0 + 0.3, s.x1 - 0.3, s.y1 - 0.3), (s.x1 - 0.3, s.y0 + 0.3, s.x0 + 0.3, s.y1 - 0.3)]
         if s.door and s.kind != "corridor":
-            x, y, _ = s.door
-            d = -1 if s.y0 >= CORR_Y1 else 1
-            lines.append((x - DOOR / 2, y - d * 0.0, x - DOOR / 2, y - d * DOOR))  # door leaf
+            x, y, o = s.door
+            if o == "h":
+                d = -1 if s.y0 >= CORR_Y1 else 1
+                lines.append((x - DOOR / 2, y, x - DOOR / 2, y - d * DOOR))  # door leaf
+            else:
+                d = 1 if x <= s.x0 else -1  # leaf swings into the space
+                lines.append((x, y - DOOR / 2, x + d * DOOR, y - DOOR / 2))
     return lines
 
 

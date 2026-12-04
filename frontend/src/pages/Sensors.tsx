@@ -10,6 +10,8 @@ import { api } from '../services/api';
 import type { SensorRow } from '../types';
 import { fmtSmoke, fmtTemp, fmtTime, timeAgo } from '../utils/format';
 
+const HEALTH = ['online', 'offline', 'maintenance', 'disabled', 'malfunction'];
+
 export default function Sensors() {
   const t = useT();
   const { user, requireAuth } = useStore();
@@ -39,6 +41,7 @@ export default function Sensors() {
         (!alert || (alert === 'alert' ? s.room_status !== 'NORMAL' : s.room_status === 'NORMAL')),
     );
   }, [data, q, type, floor, room, health, alert]);
+  const floorsList = useMemo(() => [...new Set((data ?? []).map((s) => s.floor_number))].sort((a, b) => a - b), [data]);
   const roomsList = useMemo(() => {
     const m = new Map<number, string>();
     (data ?? []).forEach((s) => m.set(s.room_id, `F${s.floor_number} · ${s.room_name}`));
@@ -65,11 +68,11 @@ export default function Sensors() {
 
   return (
     <div>
-      <PageHeader title={t('sensors.title')} subtitle="All sensors are simulated IoT devices. Changes are applied to the live simulation and persisted in the database." />
+      <PageHeader title={t('sensors.title')} subtitle={t('sn.subtitle')} />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-5">
         {Object.entries(counts).map(([k, v]) => (
           <button key={k} onClick={() => setHealth(health === k ? '' : k)} className={`card p-3 text-left transition ${health === k ? 'ring-1 ring-primary' : ''}`}>
-            <div className="text-[11px] uppercase tracking-wider text-muted">{k}</div>
+            <div className="text-[11px] uppercase tracking-wider text-muted">{t(`sn.h.${k}`)}</div>
             <div className={`kpi text-xl ${k === 'online' ? 'text-ok' : v ? 'text-warn' : ''}`}>{v}</div>
           </button>
         ))}
@@ -80,26 +83,26 @@ export default function Sensors() {
             <Search size={15} className="absolute left-3 top-2.5 text-muted" />
             <input className="input pl-9" placeholder={`${t('common.search')}: ID, room…`} value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
-          <Select value={type} onChange={setType} label="Type" options={[['temperature', 'Temperature'], ['smoke', 'Smoke']]} />
-          <Select value={floor} onChange={setFloor} label="Floor" options={[['1', 'Floor 1'], ['2', 'Floor 2'], ['3', 'Floor 3']]} />
-          <Select value={room} onChange={setRoom} label="Room" options={roomsList.map(([id, n]) => [String(id), n])} />
-          <Select value={health} onChange={setHealth} label="Health" options={[['online', 'Online'], ['offline', 'Offline'], ['maintenance', 'Maintenance'], ['disabled', 'Disabled'], ['malfunction', 'Malfunction']]} />
-          <Select value={alert} onChange={setAlert} label="Alert status" options={[['alert', 'In alert'], ['ok', 'No alert']]} />
+          <Select value={type} onChange={setType} label={t('common.type')} options={[['temperature', t('sensor.temperature')], ['smoke', t('sensor.smoke')]]} />
+          <Select value={floor} onChange={setFloor} label={t('common.floor')} options={floorsList.map((n) => [String(n), ` ${n}`])} />
+          <Select value={room} onChange={setRoom} label={t('common.room')} options={roomsList.map(([id, n]) => [String(id), n])} />
+          <Select value={health} onChange={setHealth} label={t('sn.health')} options={HEALTH.map((h) => [h, t(`sn.h.${h}`)])} />
+          <Select value={alert} onChange={setAlert} label={t('sn.alertStatus')} options={[['alert', t('sn.inAlert')], ['ok', t('sn.noAlert')]]} />
         </div>
         {err && <div className="border-b border-line/60 bg-crit/10 px-4 py-2 text-sm text-crit">{err}</div>}
         <div className="overflow-x-auto">
           <table className="table-base min-w-[980px]" data-testid="sensor-table">
             <thead>
               <tr>
-                <th>Sensor ID</th>
+                <th>{t('sn.id')}</th>
                 <th>{t('common.type')}</th>
                 <th>{t('common.building')}</th>
                 <th>{t('common.floor')}</th>
                 <th>{t('common.room')}</th>
-                <th>Latest reading</th>
-                <th>Health</th>
-                <th>Last update</th>
-                <th className="text-right">Actions</th>
+                <th>{t('sn.latest')}</th>
+                <th>{t('sn.health')}</th>
+                <th>{t('sn.lastUpdate')}</th>
+                <th className="text-right">{t('sn.actions')}</th>
               </tr>
             </thead>
             <tbody>
@@ -108,7 +111,7 @@ export default function Sensors() {
                 return (
                   <tr key={s.id}>
                     <td className="font-mono text-xs">{s.code}</td>
-                    <td className="capitalize">{s.sensor_type}</td>
+                    <td>{t(`sensor.${s.sensor_type}`)}</td>
                     <td className="text-xs text-muted">{s.building_name}</td>
                     <td>{s.floor_number}</td>
                     <td>
@@ -118,26 +121,26 @@ export default function Sensors() {
                     </td>
                     <td className="font-mono">{s.sensor_type === 'temperature' ? fmtTemp(s.last_value) : fmtSmoke(s.last_value)}</td>
                     <td>
-                      <span className={`chip ${h === 'online' ? 'bg-ok/10 text-ok' : 'bg-warn/10 text-warn'}`}>{h}</span>
+                      <span className={`chip ${h === 'online' ? 'bg-ok/10 text-ok' : 'bg-warn/10 text-warn'}`}>{t(`sn.h.${h}`)}</span>
                     </td>
                     <td className="text-xs text-muted">{timeAgo(s.last_seen)}</td>
                     <td>
                       <div className="flex justify-end gap-1">
-                        <IconBtn title="View details" onClick={() => setDetail(s)}><Eye size={15} /></IconBtn>
+                        <IconBtn title={t('sn.view')} onClick={() => setDetail(s)}><Eye size={15} /></IconBtn>
                         {canAdmin && (
                           <>
                             {s.enabled ? (
-                              <IconBtn title="Disable sensor" onClick={() => act(s, { enabled: false })}><PowerOff size={15} /></IconBtn>
+                              <IconBtn title={t('sn.disable')} onClick={() => act(s, { enabled: false })}><PowerOff size={15} /></IconBtn>
                             ) : (
-                              <IconBtn title="Enable sensor" onClick={() => act(s, { enabled: true })}><Power size={15} /></IconBtn>
+                              <IconBtn title={t('sn.enable')} onClick={() => act(s, { enabled: true })}><Power size={15} /></IconBtn>
                             )}
                             {s.status === 'online' ? (
-                              <IconBtn title="Simulate disconnection" onClick={() => act(s, { status: 'offline' })}><PlugZap size={15} /></IconBtn>
+                              <IconBtn title={t('sn.disconnect')} onClick={() => act(s, { status: 'offline' })}><PlugZap size={15} /></IconBtn>
                             ) : (
-                              <IconBtn title="Restore sensor" onClick={() => act(s, { status: 'online' })}><Plug size={15} /></IconBtn>
+                              <IconBtn title={t('sn.restore')} onClick={() => act(s, { status: 'online' })}><Plug size={15} /></IconBtn>
                             )}
                             {s.status !== 'maintenance' && (
-                              <IconBtn title="Set maintenance" onClick={() => act(s, { status: 'maintenance' })}><Wrench size={15} /></IconBtn>
+                              <IconBtn title={t('sn.maintenance')} onClick={() => act(s, { status: 'maintenance' })}><Wrench size={15} /></IconBtn>
                             )}
                           </>
                         )}
@@ -148,7 +151,7 @@ export default function Sensors() {
               })}
             </tbody>
           </table>
-          {!rows.length && <Empty>{data ? 'No sensors match the filters.' : t('common.loading')}</Empty>}
+          {!rows.length && <Empty>{data ? t('sn.noMatch') : t('common.loading')}</Empty>}
         </div>
       </Card>
       <Drawer open={!!detail} onClose={() => setDetail(null)} title={detail ? `${detail.code} · ${detail.room_name}` : ''}>
@@ -160,19 +163,20 @@ export default function Sensors() {
 
 function SensorDetail({ sensor }: { sensor: SensorRow }) {
   const { data } = useFetch<{ id: number; value: number; timestamp: string }[]>(`/api/sensors/${sensor.id}/readings?limit=150`, [sensor.id], { onTick: true });
-  const unit = sensor.sensor_type === 'temperature' ? '°C' : 'index';
+  const t = useT();
+  const unit = sensor.sensor_type === 'temperature' ? '°C' : t('sn.index');
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 text-sm">
-        <Info k="Type" v={sensor.sensor_type} />
-        <Info k="Unit" v={sensor.unit} />
-        <Info k="Floor / room" v={`${sensor.floor_number} / ${sensor.room_name}`} />
-        <Info k="Status" v={!sensor.enabled ? 'disabled' : sensor.fault ? 'malfunction' : sensor.status} />
-        <Info k="Latest" v={sensor.sensor_type === 'temperature' ? fmtTemp(sensor.last_value) : fmtSmoke(sensor.last_value)} />
-        <Info k="Last seen" v={fmtTime(sensor.last_seen, true)} />
+        <Info k={t('common.type')} v={t(`sensor.${sensor.sensor_type}`)} />
+        <Info k={t('sn.unit')} v={sensor.unit} />
+        <Info k={t('sn.floorRoom')} v={`${sensor.floor_number} / ${sensor.room_name}`} />
+        <Info k={t('common.status')} v={t(`sn.h.${!sensor.enabled ? 'disabled' : sensor.fault ? 'malfunction' : sensor.status}`)} />
+        <Info k={t('sn.latest')} v={sensor.sensor_type === 'temperature' ? fmtTemp(sensor.last_value) : fmtSmoke(sensor.last_value)} />
+        <Info k={t('sn.lastUpdate')} v={fmtTime(sensor.last_seen, true)} />
       </div>
       <div className="card p-3">
-        <div className="mb-2 text-xs text-muted">Recent measurements ({unit}) — stored readings</div>
+        <div className="mb-2 text-xs text-muted">{t('sn.recent', { unit })}</div>
         <div style={{ height: 220 }}>
           {data && data.length > 1 ? (
             <ResponsiveContainer>
@@ -185,7 +189,7 @@ function SensorDetail({ sensor }: { sensor: SensorRow }) {
               </LineChart>
             </ResponsiveContainer>
           ) : (
-            <Empty>No readings yet.</Empty>
+            <Empty>{t('sn.noReadings')}</Empty>
           )}
         </div>
       </div>
@@ -193,8 +197,8 @@ function SensorDetail({ sensor }: { sensor: SensorRow }) {
         <table className="table-base">
           <thead>
             <tr>
-              <th>Timestamp</th>
-              <th>Value</th>
+              <th>{t('common.time')}</th>
+              <th>{t('sn.value')}</th>
             </tr>
           </thead>
           <tbody>
@@ -229,9 +233,10 @@ function IconBtn({ children, title, onClick }: { children: React.ReactNode; titl
 }
 
 export function Select({ value, onChange, label, options }: { value: string; onChange: (v: string) => void; label: string; options: string[][] }) {
+  const t = useT();
   return (
     <select className="input w-auto min-w-[130px]" value={value} onChange={(e) => onChange(e.target.value)} aria-label={label}>
-      <option value="">{label}: all</option>
+      <option value="">{label}: {t('sn.all')}</option>
       {options.map(([v, l]) => (
         <option key={v} value={v}>
           {l}

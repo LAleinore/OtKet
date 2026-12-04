@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Card, Modal, SimTag } from '../ui';
 import { useBuilding, useFetch } from '../../hooks/useData';
 import { roleAtLeast, useStore } from '../../hooks/useStore';
-import { useT } from '../../i18n';
+import { useT, type TFn } from '../../i18n';
 import { api, ApiError } from '../../services/api';
 import type { AlertPreview, EmergencyNotificationItem, EmergencyStatus } from '../../types/advanced';
 import { fmtTime } from '../../utils/format';
@@ -14,14 +14,26 @@ const GROUPS = ['EMPLOYEE', 'ADMINISTRATION', 'SECURITY', 'VISITOR', 'COORDINATO
 const CHANNELS = ['sms', 'push', 'email', 'in_app'];
 const DELIVERY_COLOR: Record<string, string> = { DELIVERED: '#21C98B', SENT: '#36D5F2', QUEUED: '#94A7BC', FAILED: '#FF4B4B', SKIPPED: '#7C8BA1' };
 
-const errMsg = (e: unknown) => {
-  if (!(e instanceof ApiError)) return String(e);
-  try {
-    const d = JSON.parse(e.message);
-    return d.message ?? e.message;
-  } catch {
-    return e.message;
+// Known refusals from the notification safety rules -> translated text (the server message stays English).
+const KNOWN_ERRORS: [string, string][] = [
+  ['All Clear can only be sent after', 'emc.err.notResolved'],
+  ['All Clear must reference', 'emc.err.needIncident'],
+  ['Staff alerts are only sent', 'emc.err.staffVerified'],
+  ['The incident belongs to another building', 'emc.err.otherBuilding'],
+];
+const errMsg = (e: unknown, t?: TFn) => {
+  let m: string;
+  if (!(e instanceof ApiError)) m = String(e);
+  else {
+    try {
+      const d = JSON.parse(e.message);
+      m = d.message ?? d.detail ?? e.message;
+    } catch {
+      m = e.message;
+    }
   }
+  const hit = t && KNOWN_ERRORS.find(([prefix]) => m.includes(prefix));
+  return hit && t ? t(hit[1]) : m;
 };
 
 /** Emergency communication + verified-emergency status for the selected building (Emergency Center). */
@@ -49,10 +61,10 @@ export default function EmergencyComms() {
     requireAuth(async () => {
       try {
         await api(`/api/incidents/${id}/verify`, { method: 'POST' });
-        setMsg({ ok: true, text: 'Emergency verified by operator. Staff alert policy applied.' });
+        setMsg({ ok: true, text: t('emc.verifiedMsg') });
         reload();
       } catch (e) {
-        setMsg({ ok: false, text: errMsg(e) });
+        setMsg({ ok: false, text: errMsg(e, t) });
       }
     });
 
@@ -68,7 +80,7 @@ export default function EmergencyComms() {
             </div>
             <div className="text-xs text-muted">
               {st.building.name}
-              {st.affected_floors.length > 0 && ` · floors ${st.affected_floors.join(', ')}`}
+              {st.affected_floors.length > 0 && ` · ${t('emc.floorsList', { list: st.affected_floors.join(', ') })}`}
               {st.affected_rooms.length > 0 && ` · ${st.affected_rooms.map((r) => r.name).slice(0, 4).join(', ')}`}
             </div>
           </div>
@@ -93,7 +105,7 @@ export default function EmergencyComms() {
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t px-4 py-2 text-[11px] text-muted" style={{ borderColor: `${color}30` }}>
           <span className="flex items-center gap-1.5"><PhoneOff size={12} /> {t('emc.noEmergencyServices')}</span>
-          <span>{st.verification}</span>
+          <span>{t('emc.verification')}</span>
         </div>
       </div>
       {msg && <div className={`rounded-md px-3 py-2 text-sm ${msg.ok ? 'bg-ok/10 text-ok' : 'bg-crit/10 text-crit'}`}>{msg.text}</div>}
@@ -105,39 +117,39 @@ export default function EmergencyComms() {
           ) : (
             <div className="space-y-2 text-sm">
               <div className="grid grid-cols-3 gap-2 text-center">
-                <Mini label="Blocked" value={st.evacuation.blocked_edges} color="#FF4B4B" />
-                <Mini label="Caution" value={st.evacuation.caution_edges} color="#FFBD45" />
-                <Mini label="Exits" value={st.evacuation.exits.length} color="#21C98B" />
+                <Mini label={t('emc.blocked')} value={st.evacuation.blocked_edges} color="#FF4B4B" />
+                <Mini label={t('emc.caution')} value={st.evacuation.caution_edges} color="#FFBD45" />
+                <Mini label={t('emc.exits')} value={st.evacuation.exits.length} color="#21C98B" />
               </div>
               {st.evacuation.danger_rooms.map((d) => <div key={d.room_id} className="text-xs text-crit">⛔ {d.name}: {d.reason}</div>)}
               {st.evacuation.caution_rooms.map((d) => <div key={d.room_id} className="text-xs text-warn">⚠ {d.name}: {d.reason}</div>)}
               <Link to="/building" className="inline-block text-xs text-primary hover:underline" onClick={() => localStorage.setItem('fg360.twin', '2d')}>
-                Open 2D evacuation plan →
+                {t('emc.open2d')}
               </Link>
             </div>
           )}
         </Card>
         <Card title={<span className="flex items-center gap-2"><Users size={14} /> {t('emc.recipients')}</span>}>
           <div className="grid grid-cols-2 gap-2 text-center">
-            <Mini label="Registered" value={st.recipients.total} />
-            <Mini label="Consented" value={st.recipients.consent_granted} color="#21C98B" />
+            <Mini label={t('emc.registered')} value={st.recipients.total} />
+            <Mini label={t('emc.consented')} value={st.recipients.consent_granted} color="#21C98B" />
           </div>
           <div className="mt-3 space-y-1 text-xs text-muted">
             <div>
-              SMS: <b className={st.providers.sms.live ? 'text-ok' : 'text-cyan'}>{st.providers.sms.live ? `live (${st.providers.sms.provider})` : 'simulation mode'}</b> — {st.providers.sms.note}
+              SMS: <b className={st.providers.sms.live ? 'text-ok' : 'text-cyan'}>{st.providers.sms.live ? t('emc.smsLive', { provider: st.providers.sms.provider ?? '' }) : t('emc.simMode')}</b> — {st.providers.sms.live ? st.providers.sms.note : t('emc.smsSimNote')}
             </div>
-            <div>Push: {st.providers.push} · Email: {st.providers.email_live ? 'SMTP' : 'simulation mode'} · In-app: live</div>
+            <div>{t('emc.providersLine', { push: st.providers.push, email: st.providers.email_live ? 'SMTP' : t('emc.simMode') })}</div>
           </div>
-          {isAdmin && <Link to="/recipients" className="mt-2 inline-block text-xs text-primary hover:underline">Manage recipients & policy →</Link>}
+          {isAdmin && <Link to="/recipients" className="mt-2 inline-block text-xs text-primary hover:underline">{t('emc.manage')}</Link>}
         </Card>
         <Card title={t('emc.policy')}>
           <ul className="space-y-1.5 text-xs">
-            <li>{st.policy.auto_staff_alert ? '✓' : '✕'} Auto staff alert on verified emergency ({st.policy.staff_groups.join(', ')})</li>
-            <li>{st.policy.anomaly_staff_notice ? '✓' : '✕'} ML anomaly → in-app notice to security only</li>
+            <li>{st.policy.auto_staff_alert ? '✓' : '✕'} {t('emc.pol.staff', { groups: st.policy.staff_groups.join(', ') })}</li>
+            <li>{st.policy.anomaly_staff_notice ? '✓' : '✕'} {t('emc.pol.anomaly')}</li>
             <li className={st.policy.auto_evacuation_enabled ? 'text-warn' : 'text-muted'}>
-              {st.policy.auto_evacuation_enabled ? `✓ Automatic mass evacuation alert ENABLED (${st.policy.procedure_reference})` : '✕ Automatic mass evacuation alert disabled - manual activation by an administrator'}
+              {st.policy.auto_evacuation_enabled ? `✓ ${t('emc.pol.autoOn', { ref: st.policy.procedure_reference })}` : `✕ ${t('emc.pol.autoOff')}`}
             </li>
-            <li className="text-muted">Rate limit: {st.policy.rate_limit_per_recipient} / recipient / {st.policy.rate_limit_window_minutes} min · duplicates suppressed per incident</li>
+            <li className="text-muted">{t('emc.pol.rate', { n: st.policy.rate_limit_per_recipient, min: st.policy.rate_limit_window_minutes })}</li>
           </ul>
         </Card>
       </div>
@@ -145,7 +157,7 @@ export default function EmergencyComms() {
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <Card title={<span className="flex items-center gap-2"><BellRing size={14} /> {t('emc.notifications')}</span>} bodyClass="max-h-[520px] overflow-y-auto p-3">
           {st.notifications.length === 0 ? (
-            <div className="py-6 text-center text-sm text-muted">No emergency notifications sent for this building.</div>
+            <div className="py-6 text-center text-sm text-muted">{t('emc.noNotifications')}</div>
           ) : (
             <ul className="space-y-2" data-testid="emergency-notifications">
               {st.notifications.map((n) => (
@@ -202,8 +214,8 @@ function NotificationRow({ n, open, onToggle, canSeeDetail }: { n: EmergencyNoti
             <span className="ml-auto text-muted">{fmtTime(n.created_at)}</span>
           </div>
           <div className="mt-1 text-xs text-muted">
-            #{n.id} · {n.incident_code ?? 'no incident'} · by {n.created_by} · {n.recipient_count} recipients · {n.channels.join(', ')}
-            {n.target_zones.floors?.length ? ` · floors ${n.target_zones.floors.join(',')}` : ''}
+            {t('emc.rowMeta', { id: n.id, incident: n.incident_code ?? t('emc.noIncident'), by: n.created_by, count: n.recipient_count, channels: n.channels.join(', ') })}
+            {n.target_zones.floors?.length ? ` · ${t('emc.floorsList', { list: n.target_zones.floors.join(',') })}` : ''}
           </div>
           {s && (
             <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px]">
@@ -221,20 +233,20 @@ function NotificationRow({ n, open, onToggle, canSeeDetail }: { n: EmergencyNoti
       {open && (
         <div className="border-t border-line/60 px-3 py-2">
           {!canSeeDetail ? (
-            <div className="text-xs text-muted">Sign in as an operator to see delivery details.</div>
+            <div className="text-xs text-muted">{t('emc.signInDetail')}</div>
           ) : !data ? (
             <div className="text-xs text-muted">…</div>
           ) : (
             <div className="max-h-64 overflow-y-auto">
               <table className="w-full text-[11px]">
                 <thead className="text-left text-muted">
-                  <tr><th className="py-1">Recipient</th><th>Channel</th><th>To</th><th>Status</th><th>Ack</th></tr>
+                  <tr><th className="py-1">{t('emc.col.recipient')}</th><th>{t('emc.col.channel')}</th><th>{t('emc.col.to')}</th><th>{t('emc.col.status')}</th><th>{t('emc.col.ack')}</th></tr>
                 </thead>
                 <tbody>
                   {data.deliveries.map((d) => (
                     <tr key={d.id} className="border-t border-line/40">
                       <td className="py-1">{d.recipient} <span className="text-muted">{d.group}</span></td>
-                      <td>{d.channel}{d.is_simulated && <span className="text-cyan"> (sim)</span>}</td>
+                      <td>{d.channel}{d.is_simulated && <span className="text-cyan"> ({t('emc.sim')})</span>}</td>
                       <td className="font-mono">{d.to ?? '—'}</td>
                       <td style={{ color: DELIVERY_COLOR[d.status] }} title={d.error ?? ''}>{d.status}{d.error ? ' ⓘ' : ''}</td>
                       <td className={d.ack_status === 'NEED_HELP' ? 'font-semibold text-crit' : d.ack_status === 'SAFE' ? 'text-ok' : 'text-muted'}>{d.ack_status ?? '—'}</td>
@@ -280,7 +292,7 @@ function ActivateModal({ bid, st, onClose, onSent }: { bid: number; st: Emergenc
     setErr(null);
     api<AlertPreview>(`/api/buildings/${bid}/emergency/preview`, { method: 'POST', json: body() })
       .then((p) => alive && setPreview(p))
-      .catch((e) => alive && setErr(errMsg(e)));
+      .catch((e) => alive && setErr(errMsg(e, t)));
     return () => {
       alive = false;
     };
@@ -300,26 +312,24 @@ function ActivateModal({ bid, st, onClose, onSent }: { bid: number; st: Emergenc
             <div>
               <label className="label">{t('emc.messageType')}</label>
               <select className="input" value={form.message_type} onChange={(e) => set('message_type', e.target.value)}>
-                <option value="fire_emergency">Fire emergency - evacuate</option>
-                <option value="evacuation">Evacuation order</option>
-                <option value="smoke_warning">Smoke warning</option>
-                <option value="zone_closure">Zone closure</option>
-                <option value="staff_alert">Staff alert (verified incident)</option>
+                {['fire_emergency', 'evacuation', 'smoke_warning', 'zone_closure', 'staff_alert'].map((m) => (
+                  <option key={m} value={m}>{t(`emc.mt.${m}`)}</option>
+                ))}
               </select>
             </div>
             <div>
-              <label className="label">Incident</label>
+              <label className="label">{t('emc.incident')}</label>
               <select className="input" value={form.incident_id ?? ''} onChange={(e) => set('incident_id', e.target.value ? Number(e.target.value) : null)}>
-                <option value="">— none (manual alert) —</option>
+                <option value="">{t('emc.noneManual')}</option>
                 {st.incidents.map((i) => (
                   <option key={i.id} value={i.id}>
-                    {i.code} · {i.severity} · {i.room_name} {i.verified ? '✓ verified' : '(unverified)'}
+                    {i.code} · {i.severity} · {i.room_name} {i.verified ? t('emc.verifiedMark') : t('emc.unverifiedMark')}
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="label">{t('emc.floors')} (none = whole building)</label>
+              <label className="label">{t('emc.floors')} {t('emc.floorsHint')}</label>
               <div className="flex flex-wrap gap-2">
                 {floors.map((f) => (
                   <label key={f} className="flex items-center gap-1 text-xs"><input type="checkbox" checked={form.floors.includes(f)} onChange={() => toggle('floors', f)} /> F{f}</label>
@@ -327,7 +337,7 @@ function ActivateModal({ bid, st, onClose, onSent }: { bid: number; st: Emergenc
               </div>
             </div>
             <div>
-              <label className="label">{t('emc.groups')} (none = everyone)</label>
+              <label className="label">{t('emc.groups')} {t('emc.groupsHint')}</label>
               <div className="flex flex-wrap gap-2">
                 {GROUPS.map((g) => (
                   <label key={g} className="flex items-center gap-1 text-xs"><input type="checkbox" checked={form.groups.includes(g)} onChange={() => toggle('groups', g)} /> {g}</label>
@@ -361,35 +371,45 @@ function ActivateModal({ bid, st, onClose, onSent }: { bid: number; st: Emergenc
               <>
                 {preview.simulation.any_simulated && (
                   <div className="rounded-md border border-cyan/40 bg-cyan/10 px-3 py-2 text-xs text-cyan">
-                    SIMULATION: {preview.simulation.simulated_recipients} simulated recipient(s); SMS provider: {preview.simulation.sms_provider.live ? preview.simulation.sms_provider.provider : 'simulated'} - {preview.simulation.sms_provider.note}
+                    {t('emc.simBanner', { n: preview.simulation.simulated_recipients, provider: preview.simulation.sms_provider.live ? preview.simulation.sms_provider.provider ?? '' : t('emc.simulatedWord'), note: preview.simulation.sms_provider.live ? preview.simulation.sms_provider.note : t('emc.smsSimNote') })}
                   </div>
                 )}
-                {preview.duplicate_of && <div className="rounded-md bg-warn/10 px-3 py-2 text-xs text-warn">Already sent for this incident (notification #{preview.duplicate_of}) - a repeat will be refused.</div>}
-                {preview.incident && !preview.incident.verified && <div className="rounded-md bg-warn/10 px-3 py-2 text-xs text-warn">Incident {preview.incident.code} is not verified. You are activating this alert manually on your own authority.</div>}
+                {preview.duplicate_of && <div className="rounded-md bg-warn/10 px-3 py-2 text-xs text-warn">{t('emc.duplicate', { id: preview.duplicate_of })}</div>}
+                {preview.incident && !preview.incident.verified && <div className="rounded-md bg-warn/10 px-3 py-2 text-xs text-warn">{t('emc.unverifiedWarn', { code: preview.incident.code })}</div>}
                 <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
-                  <KV k="Building" v={preview.building.name} />
-                  <KV k="Incident" v={preview.incident ? `${preview.incident.code} · ${preview.incident.room} F${preview.incident.floor_number}` : '—'} />
-                  <KV k={t('emc.floors')} v={preview.floors.length ? preview.floors.join(', ') : 'all'} />
-                  <KV k={t('emc.groups')} v={preview.groups === 'all' ? 'all' : preview.groups.join(', ')} />
+                  <KV k={t('emc.building')} v={preview.building.name} />
+                  <KV k={t('emc.incident')} v={preview.incident ? `${preview.incident.code} · ${preview.incident.room} F${preview.incident.floor_number}` : '—'} />
+                  <KV k={t('emc.floors')} v={preview.floors.length ? preview.floors.join(', ') : t('emc.all')} />
+                  <KV k={t('emc.groups')} v={preview.groups === 'all' ? t('emc.all') : preview.groups.join(', ')} />
                 </div>
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                   <span className="kpi text-2xl text-crit" data-testid="estimated-recipients">{preview.estimated_recipients}</span>
                   <span className="text-xs text-muted">{t('emc.recipients')}</span>
                   <span className="text-xs text-muted">{Object.entries(preview.by_channel).map(([k, v]) => `${k}: ${v}`).join(' · ')}</span>
                 </div>
+                {preview.estimated_recipients === 0 && st.recipients.total === 0 && (
+                  <div className="rounded-lg bg-warn/10 px-3 py-2 text-xs text-warn" data-testid="no-recipients-hint">
+                    {t('emc.noRecipients')}{' '}
+                    <Link to="/recipients" className="font-semibold underline">{t('emc.openRecipients')}</Link>
+                  </div>
+                )}
                 <div className="text-xs text-muted">
-                  By location: {Object.entries(preview.by_location).map(([k, v]) => `${t(`geo.${k}`)} ${v}`).join(' · ') || '—'}
+                  {t('emc.byLocation')}: {Object.entries(preview.by_location).map(([k, v]) => `${t(`geo.${k}`)} ${v}`).join(' · ') || '—'}
                 </div>
                 {Object.keys(preview.excluded).length > 0 && (
                   <div className="text-xs text-muted">
-                    {t('emc.excluded')}: {Object.entries(preview.excluded).map(([k, v]) => `${k.replace(/_/g, ' ')} ${v}`).join(' · ')}
+                    {t('emc.excluded')}: {Object.entries(preview.excluded).map(([k, v]) => {
+                      const key = `emc.ex.${k.replace(/[^a-z]+/gi, '_').replace(/^_|_$/g, '')}`;
+                      const label = t(key);
+                      return `${label === key ? k.replace(/_/g, ' ') : label} ${v}`;
+                    }).join(' · ')}
                   </div>
                 )}
                 {Object.entries(preview.sms_preview).map(([lang, p]) => (
                   <div key={lang} className="rounded-md bg-panel px-3 py-2">
                     <div className="mb-1 flex justify-between text-[10px] uppercase tracking-wider text-muted">
                       <span>SMS · {lang}</span>
-                      <span>{p.text.length} chars · {p.segments} segment(s)</span>
+                      <span>{t('emc.chars', { n: p.text.length, s: p.segments })}</span>
                     </div>
                     <div className="whitespace-pre-line text-xs">{p.text}</div>
                   </div>
@@ -400,14 +420,14 @@ function ActivateModal({ bid, st, onClose, onSent }: { bid: number; st: Emergenc
                     <b>{p.title}</b> — {p.body}
                   </div>
                 ))}
-                {preview.near_warning_preview && <div className="text-[11px] text-muted">People near (not inside) the building receive a warning to stay away instead of the evacuation order.</div>}
+                {preview.near_warning_preview && <div className="text-[11px] text-muted">{t('emc.nearNote')}</div>}
               </>
             )}
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3 border-t border-line px-5 py-3">
           {!isAdmin ? (
-            <span className="text-sm text-warn">Only an administrator can activate an evacuation alert. Operators can preview it.</span>
+            <span className="text-sm text-warn">{t('emc.adminOnly')}</span>
           ) : (
             <>
               <input className="input w-48 font-mono tracking-widest" placeholder="EVACUATE" value={word} onChange={(e) => setWord(e.target.value)} aria-label={t('emc.confirmType')} data-testid="evacuate-word" />
@@ -426,9 +446,9 @@ function ActivateModal({ bid, st, onClose, onSent }: { bid: number; st: Emergenc
                   setErr(null);
                   try {
                     const r = await api<EmergencyNotificationItem>(`/api/buildings/${bid}/emergency/activate`, { method: 'POST', json: { ...body(), confirm: true, confirmation_text: word } });
-                    onSent(`Alert #${r.id} queued for ${r.recipient_count} recipients${r.is_simulated ? ' (SIMULATED delivery - no real SMS sent)' : ''}.`);
+                    onSent(t(r.is_simulated ? 'emc.queuedSim' : 'emc.queued', { id: r.id, n: r.recipient_count }));
                   } catch (e) {
-                    setErr(errMsg(e));
+                    setErr(errMsg(e, t));
                   } finally {
                     setBusy(false);
                   }
@@ -458,7 +478,7 @@ function AllClearModal({ bid, st, onClose, onSent }: { bid: number; st: Emergenc
   useEffect(() => {
     setErr(null);
     setPreview(null);
-    api<AlertPreview>(`/api/buildings/${bid}/emergency/preview`, { method: 'POST', json: body }).then(setPreview, (e) => setErr(errMsg(e)));
+    api<AlertPreview>(`/api/buildings/${bid}/emergency/preview`, { method: 'POST', json: body }).then(setPreview, (e) => setErr(errMsg(e, t)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [type, incident]);
   return (
@@ -472,14 +492,14 @@ function AllClearModal({ bid, st, onClose, onSent }: { bid: number; st: Emergenc
           <div>
             <label className="label">{t('emc.messageType')}</label>
             <select className="input" value={type} onChange={(e) => setType(e.target.value as 'all_clear' | 'cancellation')}>
-              <option value="all_clear">All clear - emergency over</option>
-              <option value="cancellation">Cancel previous alert (false alarm)</option>
+              <option value="all_clear">{t('emc.mt.all_clear')}</option>
+              <option value="cancellation">{t('emc.mt.cancellation')}</option>
             </select>
           </div>
           <div>
-            <label className="label">Incident</label>
+            <label className="label">{t('emc.incident')}</label>
             <select className="input" value={incident ?? ''} onChange={(e) => setIncident(e.target.value ? Number(e.target.value) : null)}>
-              <option value="">— none —</option>
+              <option value="">{t('emc.none')}</option>
               {sentFor.map(([id, code]) => <option key={id} value={id}>{code}</option>)}
             </select>
           </div>
@@ -487,16 +507,17 @@ function AllClearModal({ bid, st, onClose, onSent }: { bid: number; st: Emergenc
         {err && <div className="rounded-md bg-crit/10 px-3 py-2 text-crit">{err}</div>}
         {preview && (
           <div className="rounded-md bg-panel px-3 py-2 text-xs">
-            <div className="mb-1 text-muted">{preview.estimated_recipients} recipients</div>
+            <div className="mb-1 text-muted">{t('emc.recipientsN', { n: preview.estimated_recipients })}</div>
             {Object.entries(preview.sms_preview).slice(0, 2).map(([l, p]) => <div key={l} className="mt-1"><b className="uppercase">{l}:</b> {p.text}</div>)}
           </div>
         )}
         {isAdmin ? (
           <label className="flex items-start gap-2 text-xs">
-            <input type="checkbox" className="mt-0.5" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} />I am authorised and confirm that the emergency has ended (or the alert was false).
+            <input type="checkbox" className="mt-0.5" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} />
+            {t('emc.clearConfirm')}
           </label>
         ) : (
-          <div className="text-xs text-warn">Only an administrator can send All Clear / cancellation messages.</div>
+          <div className="text-xs text-warn">{t('emc.clearAdminOnly')}</div>
         )}
         <div className="flex justify-end gap-2">
           <button className="btn-ghost" onClick={onClose}>{t('common.cancel')}</button>
@@ -506,8 +527,8 @@ function AllClearModal({ bid, st, onClose, onSent }: { bid: number; st: Emergenc
               disabled={!confirm || !preview}
               onClick={() =>
                 api<EmergencyNotificationItem>(`/api/buildings/${bid}/emergency/all-clear`, { method: 'POST', json: { ...body, confirm: true } }).then(
-                  (r) => onSent(`${type === 'all_clear' ? 'All Clear' : 'Cancellation'} #${r.id} queued for ${r.recipient_count} recipients${r.is_simulated ? ' (SIMULATED)' : ''}.`),
-                  (e) => setErr(errMsg(e)),
+                  (r) => onSent(t(r.is_simulated ? 'emc.clearQueuedSim' : 'emc.clearQueued', { kind: t(`emc.kind.${type}`), id: r.id, n: r.recipient_count })),
+                  (e) => setErr(errMsg(e, t)),
                 )
               }
             >

@@ -113,6 +113,7 @@ export default function PlanEditor(p: Props) {
   const walls = objs.filter((o) => o.object_type === 'wall');
   const points = objs.filter((o) => o.object_type === 'door' || o.object_type === 'exit');
   const sel = objs.find((o) => o.id === p.selectedId);
+  const labelShift = p.showRecs && floor.recommendations.length > 0 ? fs * 0.95 : 0;
 
   return (
     <svg
@@ -150,16 +151,17 @@ export default function PlanEditor(p: Props) {
               strokeDasharray={o.verification_status === 'AI_DETECTED' ? '6 3' : undefined}
               vectorEffect="non-scaling-stroke"
             />
-            <text x={c[0]} y={c[1]} fontSize={fs} textAnchor="middle" dominantBaseline="middle" fill={occ ? '#F4F7FC' : '#7F9BBD'} fontWeight={600} pointerEvents="none">
+            {/* with sensor suggestions visible, labels move off the centroid where the markers sit */}
+            <text x={c[0]} y={c[1] - labelShift} fontSize={fs} textAnchor="middle" dominantBaseline="middle" fill={occ ? '#F4F7FC' : '#7F9BBD'} fontWeight={600} pointerEvents="none" stroke="#0B1626" strokeWidth={fs * 0.18} strokeOpacity={0.7} paintOrder="stroke">
               {o.properties.name ?? o.object_type}
             </text>
             {o.object_type === 'stairs' && o.properties.stair_group && (
-              <text x={c[0]} y={c[1] + fs * 1.15} fontSize={fs * 0.8} textAnchor="middle" fill="#9DB4D0" pointerEvents="none">
-                group {o.properties.stair_group}
+              <text x={c[0]} y={c[1] + fs * 1.15 + (labelShift ? fs * 0.2 : 0)} fontSize={fs * 0.8} textAnchor="middle" fill="#9DB4D0" pointerEvents="none">
+                {o.properties.stair_group}
               </text>
             )}
-            {o.confidence != null && o.verification_status === 'AI_DETECTED' && (
-              <text x={c[0]} y={c[1] + fs * 1.15} fontSize={fs * 0.7} textAnchor="middle" fill={col} pointerEvents="none">
+            {o.confidence != null && o.verification_status === 'AI_DETECTED' && o.object_type !== 'stairs' && (
+              <text x={c[0]} y={c[1] + fs * 1.15 + (labelShift ? fs * 0.2 : 0)} fontSize={fs * 0.7} textAnchor="middle" fill={col} pointerEvents="none">
                 {(o.confidence * 100).toFixed(0)}%
               </text>
             )}

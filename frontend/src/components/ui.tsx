@@ -20,26 +20,29 @@ export function StatusBadge({ status, size = 'sm' }: { status: string | null | u
 }
 
 export function SeverityBadge({ severity }: { severity: string }) {
+  const t = useT();
   const c = SEVERITY_COLOR[severity] ?? '#94A7BC';
   return (
     <span className="chip" style={{ color: c, background: `${c}1a`, boxShadow: `inset 0 0 0 1px ${c}50` }}>
-      {severity}
+      {t(`sev.${severity}`)}
     </span>
   );
 }
 
 export function IncidentStatusBadge({ status }: { status: string }) {
+  const t = useT();
   const map: Record<string, string> = { ACTIVE: '#FF4B4B', ACKNOWLEDGED: '#FFBD45', RESOLVED: '#21C98B' };
   const c = map[status] ?? '#94A7BC';
   return (
     <span className="chip" style={{ color: c, background: `${c}14`, boxShadow: `inset 0 0 0 1px ${c}40` }}>
-      {status}
+      {t(`inc.${status}`)}
     </span>
   );
 }
 
 export function SimTag() {
-  return <span className="chip bg-cyan/10 text-cyan ring-1 ring-inset ring-cyan/30">SIMULATED</span>;
+  const t = useT();
+  return <span className="chip bg-cyan/10 text-cyan ring-1 ring-inset ring-cyan/30">{t('common.simulatedTag')}</span>;
 }
 
 export function Card({ title, actions, children, className = '', bodyClass = 'p-5' }: { title?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; bodyClass?: string }) {

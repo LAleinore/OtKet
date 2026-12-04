@@ -1,5 +1,5 @@
 import { CheckCircle2, DoorOpen, FileUp, Lock, LogOut, MousePointer2, Plus, ShieldCheck, Square, Trash2, TriangleAlert, Waypoints } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PlanEditor, { type Tool } from '../components/plan/PlanEditor';
 import { usePlanImage, VER_COLOR } from '../components/plan/planUtils';
 import { Card, Empty, PageHeader } from '../components/ui';
@@ -30,8 +30,8 @@ export function BuildingStatusChip({ b }: { b: Pick<BuildingSummary, 'processing
     PUBLISHED: ['#21C98B', t('bld.published')],
     CHANGES_PENDING: ['#FFBD45', t('bld.changesPending')],
     NEEDS_REVIEW: ['#FFBD45', t('bld.needsReview')],
-    PROCESSING: ['#36D5F2', 'Processing'],
-    FAILED: ['#FF4B4B', 'Failed'],
+    PROCESSING: ['#36D5F2', t('bld.processing')],
+    FAILED: ['#FF4B4B', t('bld.failed')],
     DRAFT: ['#94A7BC', t('bld.draft')],
   };
   const [c, label] = map[b.processing_status] ?? ['#94A7BC', b.processing_status];
@@ -74,22 +74,33 @@ export default function BuildingDesigner() {
   const [publishConfirm, setPublishConfirm] = useState(false);
 
   const bid = buildingId;
+  // The selected building can change while a request is in flight (e.g. right after "Create building");
+  // responses for a building that is no longer selected are dropped so they cannot overwrite the new one.
+  const bidRef = useRef(bid);
+  bidRef.current = bid;
   const load = useCallback(async () => {
     if (!bid) return;
     try {
       const m = await api<BuildingModel>(`/api/buildings/${bid}/model`);
+      if (bidRef.current !== bid) return;
       setModel(m);
       setFloorIdx((i) => Math.min(i, Math.max(0, m.floors.length - 1)));
     } catch (e) {
-      setErr(errText(e));
+      if (bidRef.current === bid) setErr(errText(e));
     }
     if (isOperator) {
-      api<Blueprint[]>(`/api/buildings/${bid}/blueprints`).then(setBlueprints).catch(() => setBlueprints([]));
+      api<Blueprint[]>(`/api/buildings/${bid}/blueprints`)
+        .then((list) => bidRef.current === bid && setBlueprints(list))
+        .catch(() => bidRef.current === bid && setBlueprints([]));
+    } else {
+      setBlueprints([]);
     }
   }, [bid, isOperator]);
 
   useEffect(() => {
     setModel(null);
+    setBlueprints([]);
+    setErr(null);
     setValidation(null);
     setSelId(null);
     setSelRec(null);
@@ -176,7 +187,7 @@ export default function BuildingDesigner() {
 
       {!user && (
         <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-line bg-panel px-4 py-3 text-sm">
-          <span className="text-muted">Sign in as an administrator to import and edit building plans.</span>
+          <span className="text-muted">{t('des.signInHint')}</span>
           <button className="btn-primary" onClick={() => requireAuth(() => undefined)}>{t('top.signIn')}</button>
         </div>
       )}
@@ -205,7 +216,7 @@ export default function BuildingDesigner() {
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
                       <BuildingStatusChip b={x} />
-                      <span>{x.floors_count} fl · {x.monitored_rooms} rooms</span>
+                      <span>{t('bld.flRooms', { floors: x.floors_count, rooms: x.monitored_rooms })}</span>
                     </div>
                   </button>
                 </li>
@@ -271,12 +282,12 @@ export default function BuildingDesigner() {
                     fd.append('assumed_width_m', String(assumedWidth));
                     if (floorNo !== '') fd.append('floor_number', floorNo);
                     run('upload', () => api(`/api/buildings/${b.id}/blueprints`, { method: 'POST', body: fd }), (r) => {
-                      setMsg(`${r.blueprint.file_name}: ${r.blueprint.processing_status}. Review every floor before approving.`);
+                      setMsg(t('des.uploaded', { file: r.blueprint.file_name, status: r.blueprint.processing_status }));
                       setImgVer((v) => v + 1);
                     });
                   }}
                 >
-                  <FileUp size={15} /> {busy === 'upload' ? 'Analysing…' : t('des.upload')}
+                  <FileUp size={15} /> {busy === 'upload' ? t('des.analysing') : t('des.upload')}
                 </button>
                 <div className="border-t border-line pt-2.5">
                   <div className="mb-1.5 text-xs text-muted">{t('des.sample')}</div>
@@ -287,7 +298,7 @@ export default function BuildingDesigner() {
                         className="btn-ghost justify-center px-2 py-1.5 text-xs uppercase"
                         disabled={!!busy}
                         onClick={() => run('sample', () => api(`/api/buildings/${b.id}/blueprints/sample`, { method: 'POST', json: { kind: k } }), (r) => {
-                          setMsg(`Sample ${k.toUpperCase()} imported: ${r.blueprint.processing_status}. The sample is a synthetic drawing for demonstration.`);
+                          setMsg(t('des.sampleImported', { kind: k.toUpperCase(), status: r.blueprint.processing_status }));
                           setImgVer((v) => v + 1);
                         })}
                       >
@@ -295,7 +306,7 @@ export default function BuildingDesigner() {
                       </button>
                     ))}
                   </div>
-                  {busy === 'sample' && <div className="mt-2 text-xs text-cyan">Analysing sample drawing…</div>}
+                  {busy === 'sample' && <div className="mt-2 text-xs text-cyan">{t('des.analysingSample')}</div>}
                 </div>
               </div>
             </Card>
@@ -349,7 +360,7 @@ export default function BuildingDesigner() {
               </div>
             )}
             {!model ? (
-              <Empty>Loading…</Empty>
+              <Empty>{t('common.loading')}</Empty>
             ) : !floor ? (
               <Empty>{t('des.noFloors')}</Empty>
             ) : (
@@ -407,13 +418,13 @@ export default function BuildingDesigner() {
                     </span>
                   ))}
                   <span className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#B48CFF]" /> Suggested sensor
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#B48CFF]" /> {t('des.suggestedSensor')}
                   </span>
                   <span className="ml-auto">
-                    {floor.plan_width.toFixed(1)} × {floor.plan_height.toFixed(1)} m · scale: {floor.scale_source}
+                    {floor.plan_width.toFixed(1)} × {floor.plan_height.toFixed(1)} m · {t('des.scale')}: {floor.scale_source}
                   </span>
                 </div>
-                <p className="mt-2 text-[11px] text-muted">{model.notice}</p>
+                <p className="mt-2 text-[11px] text-muted">{t('des.modelNotice')}</p>
               </>
             )}
           </Card>
@@ -427,8 +438,8 @@ export default function BuildingDesigner() {
               {rec && (
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center justify-between">
-                    <span className="font-medium capitalize">{rec.sensor_type.replace(/_/g, ' ')}</span>
-                    <span className="chip bg-white/5">{rec.approval_status}</span>
+                    <span className="font-medium">{t(`sensor.${rec.sensor_type}`)}</span>
+                    <span className="chip bg-white/5">{t(`rec.${rec.approval_status}`)}</span>
                   </div>
                   <p className="text-xs text-muted">{rec.reason}</p>
                   <p className="font-mono text-xs text-muted">
@@ -440,7 +451,7 @@ export default function BuildingDesigner() {
                         {t('des.approve')}
                       </button>
                       <button className="btn-ghost flex-1" onClick={() => api<Recommendation>(`/api/recommendations/${rec.id}`, { method: 'PATCH', json: { approval_status: 'REJECTED' } }).then((r) => { patchRecLocal(r); setSelRec(null); }, (e) => setErr(errText(e)))}>
-                        Reject
+                        {t('des.reject')}
                       </button>
                     </div>
                   )}
@@ -471,7 +482,7 @@ export default function BuildingDesigner() {
                     className="btn-ghost w-full"
                     disabled={!approveConfirm || !!busy}
                     onClick={() => run('approveAll', () => api(`/api/buildings/${b!.id}/approve-all`, { method: 'POST', json: { floor_id: floor.id, include_recommendations: true, confirm: true } }), (r) => {
-                      setMsg(`${r.approved} elements approved on ${floor.name || 'this floor'}.`);
+                      setMsg(t('des.approvedOn', { n: r.approved, floor: floor.name || `F${floor.floor_number}` }));
                       setApproveConfirm(false);
                     })}
                   >
@@ -489,15 +500,15 @@ export default function BuildingDesigner() {
                 {floor.recommendations.map((r) => (
                   <li key={r.id}>
                     <button className={`flex w-full items-center justify-between gap-2 rounded px-2 py-1 text-left ${r.id === selRec ? 'bg-primary/15' : 'hover:bg-white/5'}`} onClick={() => { setSelRec(r.id); setSelId(null); }}>
-                      <span className="capitalize">{r.sensor_type.replace(/_/g, ' ')}</span>
-                      <span className={r.approval_status === 'APPROVED' ? 'text-ok' : r.approval_status === 'REJECTED' ? 'text-muted line-through' : 'text-[#B48CFF]'}>{r.approval_status}</span>
+                      <span>{t(`sensor.${r.sensor_type}`)}</span>
+                      <span className={r.approval_status === 'APPROVED' ? 'text-ok' : r.approval_status === 'REJECTED' ? 'text-muted line-through' : 'text-[#B48CFF]'}>{t(`rec.${r.approval_status}`)}</span>
                     </button>
                   </li>
                 ))}
               </ul>
               {!locked && (
-                <button className="btn-ghost mt-2 w-full text-xs" disabled={!!busy} onClick={() => run('regen', () => api(`/api/buildings/${b!.id}/recommendations/regenerate`, { method: 'POST' }), (r) => setMsg(`${r.created} suggestions regenerated from the current geometry.`))}>
-                  Regenerate suggestions
+                <button className="btn-ghost mt-2 w-full text-xs" disabled={!!busy} onClick={() => run('regen', () => api(`/api/buildings/${b!.id}/recommendations/regenerate`, { method: 'POST' }), (r) => setMsg(t('des.regenerated', { n: r.created })))}>
+                  {t('des.regenerate')}
                 </button>
               )}
             </Card>
@@ -510,7 +521,7 @@ export default function BuildingDesigner() {
               </button>
               {validation && (
                 <div className="mt-3 space-y-2 text-xs">
-                  <div className={`font-medium ${validation.ok ? 'text-ok' : 'text-crit'}`}>{validation.ok ? 'Ready to publish' : `${validation.errors.length} blocking issue(s)`}</div>
+                  <div className={`font-medium ${validation.ok ? 'text-ok' : 'text-crit'}`}>{validation.ok ? t('des.ready') : t('des.blocking', { n: validation.errors.length })}</div>
                   {validation.errors.map((e, i) => <div key={`e${i}`} className="text-crit">✕ {e}</div>)}
                   {validation.warnings.map((w, i) => <div key={`w${i}`} className="text-warn">! {w}</div>)}
                   <div className="flex flex-wrap gap-x-3 gap-y-0.5 pt-1 text-muted">
@@ -528,18 +539,34 @@ export default function BuildingDesigner() {
                     className="btn-primary w-full"
                     disabled={!publishConfirm || !!busy}
                     onClick={() => run('publish', () => api(`/api/buildings/${b.id}/publish`, { method: 'POST', json: { confirm: true } }), (r) => {
-                      setMsg(`Published: ${r.created_rooms} rooms, ${r.created_sensors} simulated sensors, evacuation graph ${r.graph_nodes} nodes / ${r.graph_edges} edges. Monitoring has started.`);
+                      setMsg(t('des.publishedMsg', { rooms: r.created_rooms, sensors: r.created_sensors, nodes: r.graph_nodes, edges: r.graph_edges }));
                       setPublishConfirm(false);
                       setValidation(null);
                     })}
                     data-testid="publish"
                   >
-                    {busy === 'publish' ? 'Publishing…' : t('des.publish')}
+                    {busy === 'publish' ? t('des.publishing') : t('des.publish')}
                   </button>
-                  <p className="text-[11px] leading-snug text-muted">
-                    Publishing makes the approved geometry the monitored model and the basis for evacuation routing. It is not a certification of the building or its fire-safety design.
-                  </p>
+                  <p className="text-[11px] leading-snug text-muted">{t('des.publishNote')}</p>
                 </div>
+              )}
+              {isAdmin && !b.is_demo && (
+                <button
+                  className="btn-ghost mt-3 w-full border-crit/40 text-xs text-crit"
+                  disabled={!!busy}
+                  data-testid="delete-building"
+                  onClick={() => {
+                    if (!window.confirm(t('des.confirmDeleteBuilding', { name: b.name }))) return;
+                    const name = b.name;
+                    run('deleteB', () => api(`/api/buildings/${b.id}`, { method: 'DELETE' }), () => {
+                      const other = buildings.find((x) => x.id !== b.id);
+                      if (other) selectBuilding(other.id);
+                      setMsg(t('des.buildingDeleted', { name }));
+                    });
+                  }}
+                >
+                  <Trash2 size={14} /> {t('des.deleteBuilding')}
+                </button>
               )}
             </Card>
           )}
@@ -578,7 +605,7 @@ function ObjectPanel({ o, locked, onSave, onApprove, onDelete }: { o: BObject; l
         <div className="text-sm">{o.properties.name ?? o.object_type}</div>
       ) : (
         <>
-          {o.object_type !== 'wall' && <input className="input w-full" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name / label" />}
+          {o.object_type !== 'wall' && <input className="input w-full" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('des.nameLabel')} />}
           {isSpace && (
             <select className="input w-full" value={type} onChange={(e) => setType(e.target.value as BObject['object_type'])}>
               {['room', 'corridor', 'stairs', 'elevator'].map((x) => <option key={x} value={x}>{x}</option>)}
@@ -619,7 +646,7 @@ function ObjectPanel({ o, locked, onSave, onApprove, onDelete }: { o: BObject; l
             <button className="btn-primary flex-1" disabled={o.verification_status === 'APPROVED'} onClick={onApprove}>
               {t('des.approve')}
             </button>
-            <button className="btn-ghost px-2.5 text-crit" title={t('des.delete')} onClick={() => window.confirm(`Delete ${o.properties.name ?? o.object_type}?`) && onDelete()}>
+            <button className="btn-ghost px-2.5 text-crit" title={t('des.delete')} onClick={() => window.confirm(t('des.confirmDelete', { name: o.properties.name ?? o.object_type })) && onDelete()}>
               <Trash2 size={15} />
             </button>
           </div>
@@ -646,7 +673,7 @@ function FloorSettings({ floor, onSave }: { floor: { floor_number: number; name:
           <input type="number" step="0.1" className="input mt-1 w-full" value={height} onChange={(e) => setHeight(Number(e.target.value))} />
         </label>
         <label className="col-span-2">
-          Name
+          {t('des.floorName')}
           <input className="input mt-1 w-full" value={name} onChange={(e) => setName(e.target.value)} />
         </label>
         <label className="col-span-2">
