@@ -19,6 +19,8 @@ import {
   Settings as SettingsIcon,
   ShieldCheck,
   Users,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
@@ -27,6 +29,7 @@ import { roleAtLeast, useStore } from '../hooks/useStore';
 import { LOCALES, useLocale, useT } from '../i18n';
 import { api } from '../services/api';
 import { fmtSmoke, fmtTemp, fmtTime, SEVERITY_COLOR, statusColor, timeAgo } from '../utils/format';
+import { startAlarmLoop, stopAlarmLoop, unlockAudio } from '../utils/sound';
 import { Modal, SimTag, StatusBadge } from '../components/ui';
 
 const NAV = [
@@ -241,7 +244,7 @@ function NotificationsMenu() {
 
 function TopBar({ onMenu }: { onMenu: () => void }) {
   const t = useT();
-  const { user, logout, requireAuth, simulation, summary } = useStore();
+  const { user, logout, requireAuth, simulation, summary, soundEnabled, toggleSound } = useStore();
   const { locale, setLocale } = useLocale();
   const demoActive = !!simulation?.demo.active;
   const [busy, setBusy] = useState(false);
@@ -288,6 +291,15 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
             </option>
           ))}
         </select>
+        <button
+          className={`rounded-lg border border-line p-2 transition ${soundEnabled ? 'text-cyan hover:text-ink' : 'text-muted/60 hover:text-ink'}`}
+          onClick={toggleSound}
+          title={soundEnabled ? 'Звук тревоги включён (нажмите, чтобы выключить)' : 'Звук тревоги выключен (нажмите, чтобы включить)'}
+          aria-label={soundEnabled ? 'Mute alert sound' : 'Unmute alert sound'}
+          data-testid="sound-toggle"
+        >
+          {soundEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />}
+        </button>
         <NotificationsMenu />
         {user ? (
           <div className="flex items-center gap-2 border-l border-line pl-3">
@@ -360,8 +372,13 @@ function LoginModal() {
 
 function EmergencyOverlay() {
   const t = useT();
-  const { emergency, dismissEmergency, requireAuth, user } = useStore();
+  const { emergency, dismissEmergency, requireAuth, user, soundEnabled } = useStore();
   const navigate = useNavigate();
+  useEffect(() => {
+    if (emergency && soundEnabled) startAlarmLoop();
+    else stopAlarmLoop();
+    return () => stopAlarmLoop();
+  }, [emergency?.id, soundEnabled]);
   if (!emergency) return null;
   const i = emergency;
   const ack = () =>
@@ -435,6 +452,15 @@ function Mini({ label, value }: { label: string; value: string }) {
 export default function Shell({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const emergencyActive = useStore((s) => s.summary?.system_status === 'EMERGENCY');
+  useEffect(() => {
+    const unlock = () => unlockAudio();
+    window.addEventListener('pointerdown', unlock, { once: true });
+    window.addEventListener('keydown', unlock, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, []);
   return (
     <div className="flex min-h-full">
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-line/70 bg-panel/70 lg:block">

@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { api, getToken, setToken } from '../services/api';
 import type { EventItem, Incident, NotificationItem, RoomState, SimulationStatus, Summary, TickMessage, User } from '../types';
 import type { BuildingSummary } from '../types/advanced';
+import { isSoundEnabled, playAlert, setSoundEnabled, stopAlarmLoop, unlockAudio } from '../utils/sound';
 
 const BKEY = 'fg360.building';
 
@@ -24,6 +25,8 @@ interface State {
   buildings: BuildingSummary[];
   buildingId: number | null; // building selected in the UI
   advVersion: number; // bump on evacuation / emergency-notification / model changes
+  soundEnabled: boolean;
+  toggleSound: () => void;
   loadBuildings: () => Promise<void>;
   selectBuilding: (id: number) => void;
   bumpAdv: () => void;
@@ -65,6 +68,17 @@ export const useStore = create<State>((set, get) => ({
     }
   })(),
   advVersion: 0,
+  soundEnabled: isSoundEnabled(),
+
+  toggleSound: () => {
+    const next = !get().soundEnabled;
+    setSoundEnabled(next);
+    set({ soundEnabled: next });
+    if (next) {
+      unlockAudio();
+      playAlert('info', true);
+    }
+  },
 
   loadBuildings: async () => {
     try {
@@ -87,13 +101,20 @@ export const useStore = create<State>((set, get) => ({
 
   bumpAdv: () => set((s) => ({ advVersion: s.advVersion + 1 })),
 
-  applyTick: (m) =>
+  applyTick: (m) => {
+    const prevStatus = get().summary?.system_status;
+    const nextStatus = m.summary?.system_status;
+    if (prevStatus && nextStatus && prevStatus !== nextStatus) {
+      if (nextStatus === 'EMERGENCY') playAlert('critical');
+      else if (nextStatus === 'WARNING' && prevStatus === 'NORMAL') playAlert('warning');
+    }
     set((s) => ({
       rooms: m.rooms,
       summary: { ...(s.summary ?? {}), ...m.summary },
       simulation: m.simulation,
       lastTick: m.ts,
-    })),
+    }));
+  },
 
   pushEvents: (items) =>
     set((s) => {
@@ -103,22 +124,33 @@ export const useStore = create<State>((set, get) => ({
       return { events: [...fresh.reverse(), ...s.events].slice(0, 120) };
     }),
 
-  pushNotification: (n) =>
+  pushNotification: (n) => {
+    if (!get().notifications.some((x) => x.id === n.id) && !n.is_read) {
+      if (n.severity === 'CRITICAL' || n.category === 'critical') playAlert('critical');
+      else if (n.severity === 'WARNING' || n.category === 'warning') playAlert('warning');
+      else playAlert('info');
+    }
     set((s) => {
       if (s.notifications.some((x) => x.id === n.id)) return {};
       return { notifications: [n, ...s.notifications].slice(0, 100), unread: s.unread + (n.is_read ? 0 : 1) };
-    }),
+    });
+  },
 
-  onIncident: (i) =>
+  onIncident: (i) => {
+    const isFresh = Date.now() - new Date(i.timestamp).getTime() < 15000;
+    if (i.status === 'ACTIVE' && isFresh) {
+      if (i.severity === 'CRITICAL') playAlert('critical');
+      else if (i.severity === 'WARNING') playAlert('warning');
+    }
     set((s) => {
       const isNewCritical =
-        i.severity === 'CRITICAL' && i.status === 'ACTIVE' && (!s.emergency || s.emergency.id !== i.id) &&
-        Date.now() - new Date(i.timestamp).getTime() < 15000;
+        i.severity === 'CRITICAL' && i.status === 'ACTIVE' && (!s.emergency || s.emergency.id !== i.id) && isFresh;
       return {
         incidentsVersion: s.incidentsVersion + 1,
         emergency: isNewCritical ? i : s.emergency && s.emergency.id === i.id ? (i.status === 'ACTIVE' ? i : null) : s.emergency,
       };
-    }),
+    });
+  },
 
   setConn: (conn) => set({ conn }),
 
@@ -188,7 +220,10 @@ export const useStore = create<State>((set, get) => ({
   },
 
   closeLogin: () => set({ loginOpen: false, pendingAction: null }),
-  dismissEmergency: () => set({ emergency: null }),
+  dismissEmergency: () => {
+    stopAlarmLoop();
+    set({ emergency: null });
+  },
 }));
 
 export const roleAtLeast = (user: User | null, role: 'VIEWER' | 'OPERATOR' | 'ADMIN') => {
