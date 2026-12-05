@@ -31,6 +31,7 @@ import { api } from '../services/api';
 import { fmtSmoke, fmtTemp, fmtTime, SEVERITY_COLOR, statusColor, timeAgo } from '../utils/format';
 import { startAlarmLoop, stopAlarmLoop, unlockAudio } from '../utils/sound';
 import { Modal, SimTag, StatusBadge } from '../components/ui';
+import QuickCallBar from '../components/emergency/QuickCallBar';
 
 const NAV = [
   { section: 'nav.section.monitor', items: [
@@ -433,6 +434,9 @@ function EmergencyOverlay() {
                 )}
               </div>
             </div>
+          </div>
+          <div className="px-4 pb-4">
+            <QuickCallBar incident={i} compact />
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import DemoProgress from '../components/DemoProgress';
 import EmergencyComms from '../components/emergency/EmergencyComms';
+import QuickCallBar from '../components/emergency/QuickCallBar';
 import { Card, Empty, IncidentStatusBadge, PageHeader, RiskBar, SeverityBadge, SimTag, StatusBadge } from '../components/ui';
 import { useFetch } from '../hooks/useData';
 import { roleAtLeast, useStore } from '../hooks/useStore';
@@ -47,7 +48,7 @@ export default function EmergencyCenter() {
   const t = useT();
   const locale = useLocale((s) => s.locale);
   const guidance = locale === 'ru' ? GUIDANCE_RU : GUIDANCE;
-  const { user, requireAuth, incidentsVersion, rooms: allRooms, simulation, buildingId } = useStore();
+  const { user, requireAuth, incidentsVersion, rooms: allRooms, simulation, buildingId, summary } = useStore();
   const rooms = useMemo(() => allRooms.filter((r) => r.building_id == null || buildingId == null || r.building_id === buildingId), [allRooms, buildingId]);
   useEffect(() => setRoomId(null), [buildingId]);
   const [params, setParams] = useSearchParams();
@@ -91,6 +92,7 @@ export default function EmergencyCenter() {
   return (
     <div className="space-y-5">
       <PageHeader title={t('nav.emergency')} subtitle={t('sim.subtitle')} actions={<SimTag />} />
+      <QuickCallBar incident={detail ?? sorted[0] ?? null} buildingName={summary?.building_name} />
       <EmergencyComms />
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
